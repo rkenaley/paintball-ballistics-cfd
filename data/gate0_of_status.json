@@ -1,0 +1,40 @@
+{
+  "w0_of_g1_ddes": {
+    "case": "w0_of_g1_ddes",
+    "solver": "pimpleFoam",
+    "n_procs": 4,
+    "returncode": 0,
+    "status": "done",
+    "wall_min": 18.26,
+    "checkMesh": {
+      "cells": 107672,
+      "max_non_ortho": 35.25298,
+      "avg_non_ortho": 7.165921,
+      "max_skewness": 0.5420795,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "yPlus": {
+      "yplus_min": 0.45123501,
+      "yplus_max": 10.049936,
+      "yplus_mean": 5.8948629
+    },
+    "aero": {
+      "t_star_end": 55.000144,
+      "Cd_mean": 0.3604173977517655,
+      "Cl_mean": 0.020369009097203076,
+      "Cs_mean": 0.00021986127016691205,
+      "Cl_rms": 0.0965707810037731,
+      "Cs_rms": 0.10854071812617914,
+      "Clat_rms": 0.1452824945925192,
+      "Cmy_mean": 6.213470658127126e-05,
+      "Cmz_mean": -2.1056599690270783e-06,
+      "St1": 0.11698807321382634,
+      "low_freq_power": 0.011267518541079862,
+      "low_freq_frac": 0.4213182438666281,
+      "stationarity_drift_pct": 2.609414069527736,
+      "n_samples": 677
+    }
+  }
+}

@@ -1,0 +1,24 @@
+# Exclude CAD/mesh geometry files
+*.stl
+*.STL
+*.step
+*.STEP
+*.stp
+*.STP
+*.iges
+*.igs
+
+# Exclude OpenFOAM runtime & large mesh directories
+*.foam
+processor*/
+postProcessing/
+constant/polyMesh/
+constant/triSurface/
+log.*
+
+# Python & OS artifacts
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+Thumbs.db

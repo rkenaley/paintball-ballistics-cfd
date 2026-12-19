@@ -11,6 +11,14 @@ Companion internal-ballistics study: [`rkenaley/paragon-dls-cfd`](https://github
 
 ---
 
+## Optimization Hierarchy (Locked)
+
+- **Priority #1 — Maximize Accuracy (Minimize Target-Plane Stochastic Drift):** Minimize `CEP50` / `R95` at `50–150 ft` by optimizing **both** paintball-side levers (caliber/mass damping, seam/step/oblong tolerances, boundary-layer transition) and barrel/launcher-side levers (muzzle-blast elimination, idealized 3-rail/air-bearing/sabot, and controlled spin wake-regularization).
+- **Priority #2 — Secondary Gains:** Ballistic coefficient ($BC$) improvements and slight, repeatable aerodynamic lift (flatter trajectory without triggering Inverse Magnus or horizontal spread).
+- **Cinema-Grade Vortex-Shedding Movies:** Dense `Δt* = 0.25` (`~600–800` frames @ 30 FPS) dual-plane renders syncing the streamwise `z = 0` vorticity/velocity plane, cross-wake `x = x_c + 2.5 D` azimuthal wake-centroid wandering, and live target-plane drift Lissajous traces.
+
+---
+
 ## The Four Research Pillars
 
 1. **Size, Weight & Scaling/Damping Laws:** Physics-based scaling of $BC$, $L_{\text{drag}}$, $Re(x)$, and disturbance damping across `.43`, `.50`, `.60`, `.68`, and `.75` calibers at both fixed muzzle velocity (`290 fps`) and fixed kinetic energy (`12.5 J` ASTM ceiling).
@@ -37,7 +45,7 @@ Companion internal-ballistics study: [`rkenaley/paragon-dls-cfd`](https://github
 | Engine | Hardware | Hard Cap | Role |
 | :--- | :--- | :---: | :--- |
 | **OpenFOAM v2606 + MS-MPI** | i7-4820K (4 cores / 8 threads, 32 GB RAM) | `≤ 20 GB` RAM, `4` ranks (`BELOW_NORMAL`) | Body-fitted prism layers (`WALE` LES & `kOmegaSSTLM` transition), `cyclicAMI` rotating seams, compressible `rhoPimpleFoam` muzzle blast, internal Ekman fill wedge |
-| **NVIDIA Warp D3Q27 RR-LBM-LES** | **RTX 3060 12 GB** (`sm_86`, CUDA 13.4/13.5) | `≤ 7.5 GB` VRAM (`fp32`) | Long-horizon 3D unsteady wake chaos (`t* = 200–300`, `1,112 MLUPS`), dense spin & seam phase maps, `100k`-shot GPU 6-DoF Monte Carlo |
+| **NVIDIA Warp D3Q27 RR-LBM-LES** | **RTX 3060 12 GB** (`sm_86`, CUDA 13.4/13.5) | `1` GPU job at a time (`≤ 7.5 GB` VRAM, `fp32`; single job saturates `98%` / `169.8 W` TDP) | Long-horizon 3D unsteady wake chaos (`t* = 200–300`, `1,112 MLUPS`), dense spin & seam phase maps, `100k`-shot GPU 6-DoF Monte Carlo |
 
 ---
 

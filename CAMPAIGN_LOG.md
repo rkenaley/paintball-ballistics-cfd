@@ -25,3 +25,6 @@
 
 ### 5. OpenFOAM `maxCo = 4.0` Timestep Calibration
 - On `G2` (`279k` cells, `maxNonOrtho = 40.8°`, `avgNonOrtho = 6.2°`), switching from `maxCo = 0.85, nNonOrthogonalCorrectors = 1` (`~11 hr` projected) to `maxCo = 4.0, nNonOrthogonalCorrectors = 0` kept cumulative continuity error at `1.15×10^-9` and cut runtime by **`~10×`** (`~85 s/t*` on DDES; even faster on `WALE` LES).
+
+### 6. Permanent Visualization Standard (Locked)
+- **All spatial CFD flowfield images & videos MUST use `aspect='equal'` (TRUE 1:1 geometry — never distend axes).** Spheres and paintballoids always render at true physical proportions in every dashboard and movie frame.

@@ -72,20 +72,17 @@ def build_external_sphere_case(
 
     if grid_level == "G1":
         nx, ny, nz = 44, 22, 22
-        n_layers, first_th, min_th = 6, 4.0e-5, 1.2e-5
+        n_layers, first_th, min_th = 8, 2.0e-5, 6.0e-6
     elif grid_level == "G2":
         nx, ny, nz = 60, 30, 30
-        if turb_model == "kOmegaSSTLM":
-            n_layers, first_th, min_th = 10, 1.2e-5, 4.0e-6
-        else:
-            n_layers, first_th, min_th = 8, 2.0e-5, 6.0e-6
+        n_layers, first_th, min_th = 10, 1.0e-5, 3.0e-6
     elif grid_level == "G3":
         nx, ny, nz = 84, 42, 42
-        n_layers, first_th, min_th = 10, 1.2e-5, 4.0e-6
+        n_layers, first_th, min_th = 12, 8.0e-6, 2.5e-6
     else:
         raise ValueError(f"Unknown grid_level: {grid_level}")
     surf_lvl = "(4 4)"
-    far_lvl, near_lvl, core_lvl, halo_lvl = 1, 2, 3, 3
+    far_lvl, near_lvl, core_lvl, halo_lvl = 1, 2, 3, 4
 
     write_text(
         case_dir / "system/blockMeshDict",
@@ -151,7 +148,7 @@ geometry
     {{
         type searchableSphere;
         centre (0 0 0);
-        radius {0.90*D:.6f};
+        radius {0.72*D:.6f};
     }}
 }};
 
@@ -260,8 +257,12 @@ method scotch;
     t_conv = D / U_inf
     end_time = t_star_end * t_conv
     dt_init = 0.02 * t_conv
-    max_dt = 6.0e-6 if compressible else 8.0e-6
-    max_co = 2.5 if compressible else 4.0
+    if compressible:
+        max_dt, max_co = 5.0e-6, 2.0
+    elif turb_model == "WALE":
+        max_dt, max_co = 5.0e-6, 2.0
+    else:
+        max_dt, max_co = 8.0e-6, 4.0
     write_interval = 10.0 * t_conv
     solver = "rhoPimpleFoam" if compressible else "pimpleFoam"
     A_ref = math.pi * (D ** 2) / 4.0
@@ -314,7 +315,12 @@ boundaryField
 """,
     )
 
-    pb_nut = "type nutUSpaldingWallFunction; value uniform 0;" if turb_model == "WALE" else "type nutkWallFunction; value uniform 0;"
+    if turb_model == "WALE":
+        pb_nut = "type fixedValue; value uniform 0;"
+    elif turb_model == "kOmegaSSTLM":
+        pb_nut = "type nutLowReWallFunction; value uniform 0;"
+    else:
+        pb_nut = "type nutkWallFunction; value uniform 0;"
     write_text(
         case_dir / "0/nut",
         f"""
@@ -331,6 +337,11 @@ boundaryField
 """,
     )
 
+    pb_k = (
+        "type fixedValue; value uniform 1e-10;"
+        if turb_model == "kOmegaSSTLM"
+        else f"type kqRWallFunction; value uniform {k_in:.6e};"
+    )
     write_text(
         case_dir / "0/k",
         f"""
@@ -342,7 +353,7 @@ boundaryField
     inlet     {{ type fixedValue; value uniform {k_in:.6e}; }}
     outlet    {{ type inletOutlet; inletValue uniform {k_in:.6e}; value uniform {k_in:.6e}; }}
     sides     {{ type slip; }}
-    paintball {{ type kqRWallFunction; value uniform {k_in:.6e}; }}
+    paintball {{ {pb_k} }}
 }}
 """,
     )
@@ -479,8 +490,15 @@ simulationType LES;
 LES
 {
     LESModel WALE;
-    delta cubeRootVol;
-    cubeRootVolCoeffs { deltaCoeff 1; }
+    delta vanDriest;
+    vanDriestCoeffs
+    {
+        delta cubeRootVol;
+        cubeRootVolCoeffs { deltaCoeff 1; }
+        kappa 0.41;
+        Aplus 26;
+        Cdelta 0.158;
+    }
 }
 """
     elif turb_model == "kOmegaSSTLM":
@@ -520,7 +538,7 @@ RAS
         f"""
 FoamFile {{ version 2.0; format ascii; class dictionary; object fvSchemes; }}
 ddtSchemes       {{ default backward; }}
-gradSchemes      {{ default cellLimited Gauss linear 1; }}
+gradSchemes      {{ default cellMDLimited Gauss linear 0.5; }}
 divSchemes
 {{
     default            none;
@@ -558,7 +576,7 @@ PIMPLE
 {
     nOuterCorrectors    2;
     nCorrectors         2;
-    nNonOrthogonalCorrectors 0;
+    nNonOrthogonalCorrectors 1;
     pRefCell            0;
     pRefValue           0;
 }""" if not compressible else """
@@ -566,7 +584,7 @@ PIMPLE
 {
     nOuterCorrectors    2;
     nCorrectors         2;
-    nNonOrthogonalCorrectors 0;
+    nNonOrthogonalCorrectors 1;
 }"""
 
     write_text(
@@ -602,7 +620,7 @@ potentialFlow
 {pimple_block}
 relaxationFactors
 {{
-    equations {{ ".*" 0.9; }}
+    equations {{ ".*" 0.9; ".*Final" 1.0; }}
 }}
 """,
     )
@@ -1092,7 +1110,10 @@ def run_cpu_lane() -> dict:
     for cname, kw, t_avg in of_cases:
         done = load_status(W0_STATUS_PATH).get(cname, {}).get("status") == "done"
         cdir = (W0_OF_DIR / cname) if done else build_external_sphere_case(cname, stl_smooth, **kw)
-        g2_poly_src = next((p for p in g2_poly_candidates if p.exists()), None)
+        g2_poly_src = next(
+            (p for p in g2_poly_candidates if p.exists() and parse_checkmesh(p.parent.parent / "log.cm").get("cells", 0) > 200000),
+            None,
+        )
         reuse_g2 = (
             (not done)
             and (kw["grid_level"] == "G2")

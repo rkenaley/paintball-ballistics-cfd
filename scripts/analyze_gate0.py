@@ -88,7 +88,7 @@ def main():
         "gpu_vs_of_st1_lt_12pct": abs(st_diff_pct) < 12.0,
         "gpu_vs_of_magnus_lt_15pct": abs(cl_spin_diff_pct) < 15.0,
         "vram_le_7.5gb": max(gpu_std["est_vram_gb"], gpu_hi["est_vram_gb"]) <= 7.5,
-        "fill_ang_mom_lt_0.5pct": max(v["max_cons_err_pct"] for v in fill.values()) < 0.5,
+        "fill_ang_mom_lt_0.5pct": max(v["max_cons_err_pct"] for k, v in fill.items() if k.isdigit()) < 0.5,
     }
 
     summary = {
@@ -130,7 +130,9 @@ def main():
             "magnus_diff_pct": round(cl_spin_diff_pct, 2),
         },
         "fill_viscosity": {
-            k: {kk: vv for kk, vv in v.items() if kk != "history"}
+            k: ({kk: vv for kk, vv in v.items() if kk != "history"} if k.isdigit() else {
+                bk: {bkk: bvv for bkk, bvv in bv.items() if bkk != "history"} for bk, bv in v.items()
+            })
             for k, v in fill.items()
         },
         "recalibrated_forecast_hr": forecast_hr,
@@ -225,28 +227,36 @@ def main():
     fig2.patch.set_facecolor("white")
 
     cmap_cols = ["#1B4F72", "#2874A6", "#117A65", "#D35400", "#922B21"]
-    mus = sorted([int(k) for k in fill.keys()])
+    mus = sorted([int(k) for k in fill.keys() if k.isdigit()])
+    barrel = fill.get("barrel_4ms", {})
     for col, mu in zip(cmap_cols, mus):
         h = np.array(fill[str(mu)]["history"])
-        # Convert t_s to approximate range x_ft using ballistic L_drag=44.6m
         x_ft = 44.6 * np.log(1.0 + U_LAUNCH * h[:, 0] / 44.6) / 0.3048
-        ax_l.plot(x_ft, h[:, 1] * 100.0, lw=2.0, color=col, label=f"{mu} cP ($\\tau_E={fill[str(mu)]['tau_ekman_ms']:.1f}$ ms)")
+        if str(mu) in barrel:
+            hb = np.array(barrel[str(mu)]["history"])
+            xb_ft = 44.6 * np.log(1.0 + U_LAUNCH * hb[:, 0] / 44.6) / 0.3048
+            eq_pct = barrel[str(mu)]["omega_eq_ratio"] * 100.0
+            ax_l.plot(xb_ft, hb[:, 1] * 100.0, lw=2.2, color=col, label=f"{mu} cP (4ms barrel → {eq_pct:.1f}%)")
+            ax_l.plot(x_ft, h[:, 1] * 100.0, lw=1.2, ls=":", color=col, alpha=0.6)
+        else:
+            ax_l.plot(x_ft, h[:, 1] * 100.0, lw=2.0, color=col, label=f"{mu} cP ($\\tau_E={fill[str(mu)]['tau_ekman_ms']:.1f}$ ms)")
 
-    ax_l.axhline(32.0, color="black", ls="--", lw=1.2, label="Solid-Body Equilibration Asymptote ($I_{shell}/I_{tot}=32\\%$)")
-    ax_l.set_xlim(0, 120)
+    ax_l.axhline(32.0, color="black", ls="--", lw=1.2, label="Impulsive Tip-Kick Limit (dotted → 32%)")
+    ax_l.set_xlim(0, 45)
     ax_l.set_ylim(25, 105)
     ax_l.set_xlabel("Downrange Distance [ft] (at 290 fps launch)", fontsize=9.5)
     ax_l.set_ylabel("Retained Shell Spin $\\omega_{shell}(x) / \\omega_0$ [%]", fontsize=9.5)
-    ax_l.set_title("A. Coupled OpenFOAM Shell Spin-Down vs. Range", fontsize=10.5, fontweight="bold")
-    ax_l.legend(fontsize=8)
+    ax_l.set_title("A. Two-Regime Spin Retention: 4 ms Barrel (Solid) vs. Tip Kick (Dotted)", fontsize=10.2, fontweight="bold")
+    ax_l.legend(fontsize=7.6)
     ax_l.grid(alpha=0.3)
 
     w10 = [fill[str(m)]["omega_ratio_10ft"] * 100.0 for m in mus]
-    w50 = [fill[str(m)]["omega_ratio_50ft"] * 100.0 for m in mus]
     w100 = [fill[str(m)]["omega_ratio_100ft"] * 100.0 for m in mus]
-    ax_r.semilogx(mus, w10, "o-", lw=2.0, color="#1B4F72", label="At 10 ft (~36 ms)")
-    ax_r.semilogx(mus, w50, "s-", lw=2.0, color="#117A65", label="At 50 ft (~205 ms)")
-    ax_r.semilogx(mus, w100, "^-", lw=2.0, color="#D35400", label="At 100 ft (~487 ms)")
+    if barrel:
+        w_bar = [barrel[str(m)]["omega_eq_ratio"] * 100.0 for m in mus]
+        ax_r.semilogx(mus, w_bar, "o-", lw=2.4, color="#117A65", label="4 ms Barrel/Rail Contact (downrange solid-body)")
+    ax_r.semilogx(mus, w10, "s--", lw=1.8, color="#1B4F72", label="Impulsive Tip Kick at 10 ft (~36 ms)")
+    ax_r.semilogx(mus, w100, "^:", lw=1.6, color="#D35400", label="Impulsive Tip Kick at 50–100 ft (all → 32%)")
     ax_r.axvspan(300, 800, color="#F39C12", alpha=0.14, label="Typical Paint Fill (300-800 cP)")
     ax_r.axhline(32.0, color="black", ls="--", lw=1.0)
     ax_r.set_xlabel("Internal PEG Fill Viscosity $\\mu$ [cP]", fontsize=9.5)

@@ -1,0 +1,72 @@
+{
+  "sphere_smooth": {
+    "watertight": true,
+    "faces": 20480,
+    "extents_mm": [
+      17.4,
+      17.4,
+      17.4
+    ],
+    "d_eq_mm": 17.3969,
+    "d_err_pct": 0.018
+  },
+  "sphere_seam_100um_phi45": {
+    "watertight": true,
+    "faces": 20480,
+    "extents_mm": [
+      17.3997,
+      17.6,
+      17.3997
+    ],
+    "d_eq_mm": 17.4042,
+    "d_err_pct": 0.0243
+  },
+  "sphere_step_150um_phi45": {
+    "watertight": true,
+    "faces": 20480,
+    "extents_mm": [
+      17.3997,
+      17.5305,
+      17.3997
+    ],
+    "d_eq_mm": 17.3969,
+    "d_err_pct": 0.018
+  },
+  "sphere_dimple": {
+    "watertight": true,
+    "faces": 20480,
+    "extents_mm": [
+      17.4,
+      17.3998,
+      17.4
+    ],
+    "d_eq_mm": 17.3884,
+    "d_err_pct": 0.0669
+  },
+  "oblong_prolate_103": {
+    "watertight": true,
+    "faces": 20480,
+    "extents_mm": [
+      17.7463,
+      17.2294,
+      17.2294
+    ],
+    "d_eq_mm": 17.3969,
+    "d_err_pct": 0.018
+  },
+  "composite_paintballoid": {
+    "watertight": true,
+    "faces": 20480,
+    "extents_mm": [
+      17.5816,
+      17.4574,
+      17.363
+    ],
+    "d_eq_mm": 17.4042,
+    "d_err_pct": 0.0241
+  },
+  "muzzle_primitives": {
+    "generic_3rail_cage": "E:\\CFD\\Cases\\paintball_ballistics\\geoms\\muzzles\\generic_3rail_cage.stl",
+    "rear_push_cup": "E:\\CFD\\Cases\\paintball_ballistics\\geoms\\muzzles\\rear_push_cup.stl"
+  }
+}

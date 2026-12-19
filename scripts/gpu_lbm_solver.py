@@ -630,6 +630,40 @@ def extract_slice_z_fp16s(
     out_uz[ix, iy] = jz * inv_r
 
 
+@wp.kernel
+def extract_slice_x_fp32(
+    f_src: wp.array2d(dtype=wp.float32),
+    c_x: wp.array1d(dtype=wp.int32),
+    c_y: wp.array1d(dtype=wp.int32),
+    c_z: wp.array1d(dtype=wp.int32),
+    nx: int,
+    ny: int,
+    nz: int,
+    ix_slice: int,
+    out_ux: wp.array2d(dtype=wp.float32),
+    out_uy: wp.array2d(dtype=wp.float32),
+    out_uz: wp.array2d(dtype=wp.float32),
+):
+    tid = wp.tid()
+    iy = tid // nz
+    iz = tid - iy * nz
+    idx = ix_slice * (ny * nz) + iy * nz + iz
+    rho = float(0.0)
+    jx = float(0.0)
+    jy = float(0.0)
+    jz = float(0.0)
+    for q in range(27):
+        fq = f_src[q, idx]
+        rho += fq
+        jx += fq * float(c_x[q])
+        jy += fq * float(c_y[q])
+        jz += fq * float(c_z[q])
+    inv_r = 1.0 / wp.max(rho, 1e-4)
+    out_ux[iy, iz] = jx * inv_r
+    out_uy[iy, iz] = jy * inv_r
+    out_uz[iy, iz] = jz * inv_r
+
+
 def build_bouzidi_links(
     nx: int,
     ny: int,
@@ -773,6 +807,8 @@ def run_gpu_lbm_case(
     Cs_smag: float = 0.15,
     out_dir: Path | None = None,
     save_snapshots: bool = True,
+    movie_dt_star: float | None = None,
+    movie_start_tstar: float = 30.0,
     force_rerun: bool = False,
 ) -> dict:
     """Execute one 3D D3Q27 RR-LBM LES simulation on RTX 3060 with strict VRAM cap."""
@@ -810,6 +846,8 @@ def run_gpu_lbm_case(
     n_steps = int(math.ceil(t_star_max * D_vox / U_lb))
     sample_every = max(1, int(round(0.10 * D_vox / U_lb)))  # sample every ~0.10 t*
     snap_every = max(1, int(round(20.0 * D_vox / U_lb)))
+    movie_every = max(1, int(round(movie_dt_star * D_vox / U_lb))) if (movie_dt_star is not None and movie_dt_star > 0) else 0
+    ix_wake = min(nx - 20, int(round(xc + 2.5 * D_vox)))
 
     A_ref_vox = math.pi * (D_vox ** 2) / 4.0
     q_dyn = 0.5 * 1.0 * (U_lb ** 2) * A_ref_vox
@@ -838,6 +876,9 @@ def run_gpu_lbm_case(
     out_ux = wp.zeros((nx, ny), dtype=wp.float32, device="cuda:0")
     out_uy = wp.zeros((nx, ny), dtype=wp.float32, device="cuda:0")
     out_uz = wp.zeros((nx, ny), dtype=wp.float32, device="cuda:0")
+    wx_ux = wp.zeros((ny, nz), dtype=wp.float32, device="cuda:0") if movie_every > 0 else None
+    wx_uy = wp.zeros((ny, nz), dtype=wp.float32, device="cuda:0") if movie_every > 0 else None
+    wx_uz = wp.zeros((ny, nz), dtype=wp.float32, device="cuda:0") if movie_every > 0 else None
 
     if precision == "fp16s":
         wp.launch(init_channel_fp16s, dim=n_cells, inputs=[f0, solid_wp, c_x_wp, c_y_wp, c_z_wp, w_wp, nx, ny, nz, U_lb], device="cuda:0")
@@ -851,6 +892,7 @@ def run_gpu_lbm_case(
 
     hist = []
     snaps = {}
+    mv_times, mv_z, mv_x = [], [], []
     t0 = time.time()
     src, dst = f0, f1
 
@@ -906,6 +948,13 @@ def run_gpu_lbm_case(
                 wp.launch(extract_slice_z_fp32, dim=nx * ny, inputs=[dst, c_x_wp, c_y_wp, c_z_wp, nx, ny, nz, int(zc), out_ux, out_uy, out_uz], device="cuda:0")
             snaps[f"t_{t_star_cur:.1f}"] = np.stack([out_ux.numpy(), out_uy.numpy(), out_uz.numpy()], axis=0)
 
+        if movie_every > 0 and precision == "fp32" and t_star_cur >= movie_start_tstar and (step % movie_every == 0):
+            wp.launch(extract_slice_z_fp32, dim=nx * ny, inputs=[dst, c_x_wp, c_y_wp, c_z_wp, nx, ny, nz, int(zc), out_ux, out_uy, out_uz], device="cuda:0")
+            wp.launch(extract_slice_x_fp32, dim=ny * nz, inputs=[dst, c_x_wp, c_y_wp, c_z_wp, nx, ny, nz, ix_wake, wx_ux, wx_uy, wx_uz], device="cuda:0")
+            mv_times.append(t_star_cur)
+            mv_z.append(np.stack([out_ux.numpy(), out_uy.numpy(), out_uz.numpy()], axis=0).astype(np.float16))
+            mv_x.append(np.stack([wx_ux.numpy(), wx_uy.numpy(), wx_uz.numpy()], axis=0).astype(np.float16))
+
         src, dst = dst, src
 
     wp.synchronize()
@@ -922,6 +971,20 @@ def run_gpu_lbm_case(
     )
     if snaps:
         np.savez_compressed(case_dir / "midplane_snapshots.npz", **snaps, solid_z=solid_np.reshape(nx, ny, nz)[:, :, int(zc)])
+    if mv_times:
+        np.savez_compressed(
+            case_dir / "movie_frames.npz",
+            t_star=np.array(mv_times, dtype=np.float32),
+            z_frames=np.stack(mv_z, axis=0),
+            x_frames=np.stack(mv_x, axis=0),
+            solid_z=solid_np.reshape(nx, ny, nz)[:, :, int(zc)],
+            xc_vox=np.float32(xc),
+            yc_vox=np.float32(yc),
+            zc_vox=np.float32(zc),
+            D_vox=np.float32(D_vox),
+            U_lb=np.float32(U_lb),
+            ix_wake=np.int32(ix_wake),
+        )
 
     t_s = arr[:, 1]
     mask = t_s >= t_star_avg_start if t_s[-1] > t_star_avg_start + 15.0 else (t_s >= 0.5 * t_s[-1])

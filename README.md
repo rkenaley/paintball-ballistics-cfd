@@ -3,7 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![CPU Engine: OpenFOAM v2606](https://img.shields.io/badge/CPU-OpenFOAM%20v2606%20%2B%20MS--MPI-0F2942.svg)]()
 [![GPU Engine: RTX 3060 Warp LBM](https://img.shields.io/badge/GPU-NVIDIA%20Warp%20D3Q27%20RR--LBM--LES-76B900.svg)]()
-[![Status: Gate 0 In Progress](https://img.shields.io/badge/Status-Gate%200%20In%20Progress-D35400.svg)]()
+[![Status: Gate 0 Review](https://img.shields.io/badge/Status-Gate%200%20Review-D35400.svg)]()
 
 > **Living engineering repository** extending the legendary *Have Blue / Automag* technical archive into full 3D scale-resolving external, rotational, and transitional paintball ballistics — combining **body-fitted prism-layer OpenFOAM v2606** with an **NVIDIA RTX 3060 D3Q27 RR-LBM-LES GPU solver (`1,112 MLUPS`)** and a **100,000-shot 6-DoF Monte Carlo dispersion engine**.
 
@@ -32,7 +32,7 @@ Companion internal-ballistics study: [`rkenaley/paragon-dls-cfd`](https://github
 
 | Gate | Waves | Scope | Status | Key Headline Metric |
 | :---: | :---: | :--- | :---: | :--- |
-| **Gate 0** | Wave 0 | Verification, GCI, GPU LBM calibration & Fill-Viscosity Curve | **In Progress** | GPU `w0_gpu_smooth_std`: **`Cd = 0.5002`**, **`1,112.2 MLUPS`**, **`4.88 GB` VRAM** (`drift = 0.39%`) |
+| **Gate 0** | Wave 0 | Verification, GCI, GPU LBM calibration & Fill-Viscosity Curve | **Review** | GPU `w0_gpu_smooth_std`: **`Cd = 0.5002`**, **`1,112.2 MLUPS`**, **`4.88 GB` VRAM** (`drift = 0.39%`) |
 | **Gate 1** | Waves 1–2 | Caliber/Weight Scaling + Paint Quality, Seams & Tumbling | Pending | — |
 | **Gate 2** | Waves 3–4 | Transverse vs. Longitudinal Spin Regularization + Seam × Spin | Pending | — |
 | **Gate 3** | Wave 5 | 3D Compressible Muzzle Blast, Air Bearing, 3-Rail & Sabot Optimization | Pending | — |
@@ -52,14 +52,20 @@ Companion internal-ballistics study: [`rkenaley/paragon-dls-cfd`](https://github
 ## Live Gate 0 Checkpoints (Auto-Updated)
 
 <!-- GATE0_RESULTS_START -->
-| Case | Engine / Model | Grid / Cells | Wall Time | `Cd` | `Clat_rms` | `St1` | Status |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| `w0_gpu_bench_fp32` | Warp D3Q27 `fp32` | `384×192×192` (`14.2M`) | `4.30 min` | `0.5081` | `0.0530` | `0.100*` | Done (`1,111.4 MLUPS`) |
-| `w0_gpu_bench_fp16s` | Warp D3Q27 `fp16s` | `384×192×192` (`14.2M`) | `4.68 min` | `0.5058` | `0.0459` | `0.100*` | Done (`0.46%` vs `fp32`) |
-| **`w0_gpu_smooth_std`** | **Warp D3Q27 `fp32`** | **`448×224×224` (`22.5M`)** | **`34.87 min`** | **`0.5002`** | **`0.0615`** | **`0.156`** | **Done (`1,112.2 MLUPS`, `0.39%` drift)** |
-| `w0_of_g1_ddes` | OpenFOAM `kOmegaSSTDDES` | `107,672` (`G1`) | `18.26 min` | `0.3604` | `0.1453` | `0.117` | Done (over-tripped front BL contrast) |
+| Metric | OpenFOAM v2606 (`WALE` LES) | RTX 3060 GPU (`D3Q27 RR-LBM`) | Delta / Check |
+| :--- | :---: | :---: | :---: |
+| **GCI (`G1 → G2 → G3`)** | `0.3579 → 0.3775 → 0.2455` | Std `0.5002` / HiRes `0.497` | `GCI_23 = 28.39%` |
+| **Smooth Sphere `C_D`** | `0.3775` (`G2`) | `0.5002` (`1112.2 MLUPS`) | `32.49%` |
+| **Primary Shedding `St_1`** | `0.177` | `0.156` | `-11.91%` |
+| **Magnus `C_L` (`Ω*_⊥ = 0.25`)** | `-0.1367` | `0.2463` | `280.13%` |
+| **Transition / Model Audit** | `WALE=0.3775` / `SSTLM=0.2806` / `DDES_G1=0.3604` | `fp16s vs fp32 = 0.456%` | `M=0.26 comp Δ = 4.52%` |
 
-*\*Short `t*=40` startup benchmark; `w0_gpu_smooth_std` ran full `t*=200`.*
+- **Recalibrated Remaining Wall-Clock (Gates 1–4):** **`61.7 hr`** (`G1: 14.2h`, `G2: 29.4h`, `G3: 13.6h`, `G4: 4.5h`).
+- **Peak GPU VRAM:** `4.88 GB` (std) / `6.4 GB` (hi-res) — strictly `≤ 7.5 GB` cap.
+
+![Gate 0 Verification Dashboard](figures/w0_gate0_verification_dashboard.png)
+
+![Internal Liquid-Fill Viscosity Intuition Curve](figures/w0_liquid_fill_viscosity_curve.png)
 <!-- GATE0_RESULTS_END -->
 
 ---

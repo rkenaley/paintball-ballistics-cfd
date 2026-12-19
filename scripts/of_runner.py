@@ -257,7 +257,11 @@ def run_of_case(
 
     bm_cmd = "blockMesh > log.bm 2>&1 || exit 1\n" if run_blockmesh else ""
     snappy_cmd = "snappyHexMesh -overwrite > log.snappy 2>&1 || exit 2\n" if run_snappy else ""
-    pot_cmd = "potentialFoam -noFunctionObjects -writep > log.pot 2>&1 || true\n" if run_potential else ""
+    pot_cmd = (
+        ("potentialFoam -noFunctionObjects > log.pot 2>&1 || true\n" if solver == "rhoPimpleFoam" else "potentialFoam -noFunctionObjects -writep > log.pot 2>&1 || true\n")
+        if run_potential
+        else ""
+    )
     sf_cmd = "setFields > log.sf 2>&1 || exit 4\n" if run_setfields else ""
     recon_flag = "-latestTime" if reconstruct_latest else ""
     cc_cmd = (

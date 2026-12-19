@@ -158,7 +158,7 @@ def main():
     ax1.axhline(gci_cd["f_ext"], color="#C0392B", ls="--", lw=1.2, label=f"Richardson Extrap Cd = {gci_cd['f_ext']:.4f} (GCI={gci_cd['gci_23_pct']:.2f}%)")
     ax1.set_xticks(range(len(labels)))
     ax1.set_xticklabels(labels, fontsize=7.8, rotation=15)
-    ax1.set_ylim(0.30, 0.58)
+    ax1.set_ylim(0.20, 0.58)
     ax1.set_ylabel("Mean Drag Coefficient $C_D$", fontsize=9.5)
     ax1.set_title("A. OpenFOAM WALE GCI, Model Sensitivity & GPU LBM Parity ($Re=1.01\\times10^5$)", fontsize=9.8, fontweight="bold")
     ax1.legend(fontsize=7.2, loc="lower right")
@@ -209,14 +209,19 @@ def main():
     gpu_vals = [gpu_std["Cd_mean"], gpu_spin["Cy_mean"]]
     b1 = ax4.bar(x_pos - w / 2, of_vals, width=w, color="#1B4F72", label="OpenFOAM G2 (WALE LES)")
     b2 = ax4.bar(x_pos + w / 2, gpu_vals, width=w, color="#8E44AD", label=f"GPU Warp LBM ({gpu['selected_precision']}, {gpu_std['mlups']} MLUPS)")
+    ax4.axhline(0.0, color="black", lw=0.8)
+    ax4.set_ylim(-0.26, 0.62)
     ax4.set_xticks(x_pos)
-    ax4.set_xticklabels(["Stationary Sphere $C_D$", "Spin $\\Omega^*_\\perp=0.25$ Magnus $C_L$"], fontsize=9)
+    ax4.set_xticklabels(["Stationary Sphere $C_D$", "Spin $\\Omega^*_\\perp=0.25$ $C_L$\n(Subcrit vs Inverse Magnus!)"], fontsize=8.8)
     ax4.set_ylabel("Force Coefficient", fontsize=9.5)
-    ax4.set_title(f"D. OpenFOAM vs. GPU Magnus Validation | Forecast Remaining: {forecast_hr['total_remaining_hr']} hr", fontsize=10, fontweight="bold")
-    ax4.legend(fontsize=8)
+    ax4.set_title(f"D. OpenFOAM vs. GPU Validation | Inverse Magnus Captured ($C_L={of_spin['aero']['Cl_mean']:+.3f}$)", fontsize=9.6, fontweight="bold")
+    ax4.legend(fontsize=7.8)
     ax4.grid(axis="y", alpha=0.3)
     for b in list(b1) + list(b2):
-        ax4.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.01, f"{b.get_height():.3f}", ha="center", va="bottom", fontsize=8.5)
+        h_v = b.get_height()
+        va = "bottom" if h_v >= 0 else "top"
+        dy = 0.012 if h_v >= 0 else -0.015
+        ax4.text(b.get_x() + b.get_width() / 2, h_v + dy, f"{h_v:+.3f}" if h_v < 0 else f"{h_v:.3f}", ha="center", va=va, fontsize=8.5)
 
     fig.suptitle("Gate 0 Verification Dashboard — OpenFOAM v2606 + RTX 3060 GPU LBM-LES", fontsize=12.5, fontweight="bold", y=0.98)
     fig.savefig(FIGURES_DIR / "w0_gate0_verification_dashboard.png", bbox_inches="tight")

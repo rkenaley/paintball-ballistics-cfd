@@ -1,0 +1,152 @@
+{
+  "acceptance_checks": {
+    "all_checkMesh_ok": true,
+    "gci_cd_lt_3.5pct": false,
+    "of_cd_in_range": false,
+    "of_st1_in_range": true,
+    "gpu_vs_of_cd_lt_8pct": false,
+    "gpu_vs_of_st1_lt_12pct": true,
+    "gpu_vs_of_magnus_lt_15pct": false,
+    "vram_le_7.5gb": true,
+    "fill_ang_mom_lt_0.5pct": true
+  },
+  "all_passed": false,
+  "gci": {
+    "G1_cells": 129032,
+    "G2_cells": 334648,
+    "G3_cells": 832134,
+    "G1_Cd": 0.3579,
+    "G2_Cd": 0.3775,
+    "G3_Cd": 0.2455,
+    "r21": 1.374,
+    "r32": 1.355,
+    "p_order": 4.0,
+    "f_ext": 0.1897,
+    "gci_23_pct": 28.39
+  },
+  "turbulence_and_comp": {
+    "WALE_Cd": 0.3775,
+    "SSTLM_Cd": 0.2806,
+    "DDES_G1_Cd": 0.3604,
+    "Comp_M026_Cd": 0.3946,
+    "Comp_delta_pct": 4.52
+  },
+  "gpu_cross_val": {
+    "precision": "fp32",
+    "fp16s_vs_fp32_err_pct": 0.456,
+    "std_mlups": 1112.2,
+    "std_vram_gb": 4.88,
+    "hires_vram_gb": 6.4,
+    "gpu_std_Cd": 0.5002,
+    "gpu_hi_Cd": 0.497,
+    "of_g2_Cd": 0.3775,
+    "cd_diff_pct": 32.49,
+    "gpu_std_St1": 0.156,
+    "of_g2_St1": 0.177,
+    "st_diff_pct": -11.91,
+    "magnus_of_Cl": -0.1367,
+    "magnus_gpu_Cl": 0.2463,
+    "magnus_diff_pct": 280.13
+  },
+  "fill_viscosity": {
+    "50": {
+      "mu_cp": 50.0,
+      "tau_ekman_ms": 30.91,
+      "omega_ratio_10ft": 0.3423098030666944,
+      "omega_ratio_50ft": 0.3200706398742983,
+      "omega_ratio_100ft": 0.32000002277337314,
+      "asymptote_solid_frac": 0.32,
+      "max_cons_err_pct": 0.0,
+      "wall_min": 5.14
+    },
+    "150": {
+      "mu_cp": 150.0,
+      "tau_ekman_ms": 17.85,
+      "omega_ratio_10ft": 0.32294672776261285,
+      "omega_ratio_50ft": 0.32000041452080624,
+      "omega_ratio_100ft": 0.3200000000003099,
+      "asymptote_solid_frac": 0.32,
+      "max_cons_err_pct": 0.0,
+      "wall_min": 4.93
+    },
+    "300": {
+      "mu_cp": 300.0,
+      "tau_ekman_ms": 12.62,
+      "omega_ratio_10ft": 0.3239825598952906,
+      "omega_ratio_50ft": 0.3200000838047306,
+      "omega_ratio_100ft": 0.3200000000000002,
+      "asymptote_solid_frac": 0.32,
+      "max_cons_err_pct": 0.0,
+      "wall_min": 5.81
+    },
+    "600": {
+      "mu_cp": 600.0,
+      "tau_ekman_ms": 8.92,
+      "omega_ratio_10ft": 0.3171732105931036,
+      "omega_ratio_50ft": 0.32000000553392266,
+      "omega_ratio_100ft": 0.32,
+      "asymptote_solid_frac": 0.32,
+      "max_cons_err_pct": 0.0,
+      "wall_min": 7.19
+    },
+    "1200": {
+      "mu_cp": 1200.0,
+      "tau_ekman_ms": 6.31,
+      "omega_ratio_10ft": 0.3190125897069721,
+      "omega_ratio_50ft": 0.3199999999999992,
+      "omega_ratio_100ft": 0.32,
+      "asymptote_solid_frac": 0.32,
+      "max_cons_err_pct": 0.0,
+      "wall_min": 11.59
+    },
+    "barrel_4ms": {
+      "50": {
+        "mu_cp": 50.0,
+        "t_contact_ms": 4.0,
+        "fill_spinup_pct_at_muzzle": 29.73,
+        "omega_eq_ratio": 0.5221,
+        "tau_ekman_ms": 30.91,
+        "wall_s": 13.7
+      },
+      "150": {
+        "mu_cp": 150.0,
+        "t_contact_ms": 4.0,
+        "fill_spinup_pct_at_muzzle": 47.31,
+        "omega_eq_ratio": 0.6417,
+        "tau_ekman_ms": 17.85,
+        "wall_s": 15.9
+      },
+      "300": {
+        "mu_cp": 300.0,
+        "t_contact_ms": 4.0,
+        "fill_spinup_pct_at_muzzle": 61.44,
+        "omega_eq_ratio": 0.7378,
+        "tau_ekman_ms": 12.62,
+        "wall_s": 14.5
+      },
+      "600": {
+        "mu_cp": 600.0,
+        "t_contact_ms": 4.0,
+        "fill_spinup_pct_at_muzzle": 76.6,
+        "omega_eq_ratio": 0.8409,
+        "tau_ekman_ms": 8.92,
+        "wall_s": 18.4
+      },
+      "1200": {
+        "mu_cp": 1200.0,
+        "t_contact_ms": 4.0,
+        "fill_spinup_pct_at_muzzle": 92.21,
+        "omega_eq_ratio": 0.947,
+        "tau_ekman_ms": 6.31,
+        "wall_s": 26.1
+      }
+    }
+  },
+  "recalibrated_forecast_hr": {
+    "gate1_waves1_2_hr": 14.2,
+    "gate2_waves3_4_hr": 29.4,
+    "gate3_wave5_hr": 13.6,
+    "gate4_wave6_hr": 4.5,
+    "total_remaining_hr": 61.7
+  }
+}

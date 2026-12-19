@@ -258,9 +258,10 @@ method scotch;
     end_time = t_star_end * t_conv
     dt_init = 0.02 * t_conv
     if compressible:
-        max_dt, max_co = 5.0e-6, 2.0
+        max_dt, max_co = 4.0e-6, 1.5
+        dt_init = 5.0e-7
     elif turb_model == "WALE":
-        max_dt, max_co = 5.0e-6, 2.0
+        max_dt, max_co = 6.0e-6, 2.8
     else:
         max_dt, max_co = 8.0e-6, 4.0
     write_interval = 10.0 * t_conv
@@ -434,7 +435,7 @@ boundaryField
     inlet     { type calculated; value uniform 0; }
     outlet    { type calculated; value uniform 0; }
     sides     { type slip; }
-    paintball { type compressible::alphatWallFunction; Prt 0.85; value uniform 0; }
+    paintball { type fixedValue; value uniform 0; }
 }
 """,
         )
@@ -484,7 +485,19 @@ LES
 }
 """
     elif turb_model == "WALE":
-        turb_dict = """
+        if compressible:
+            turb_dict = """
+FoamFile { version 2.0; format ascii; class dictionary; object turbulenceProperties; }
+simulationType LES;
+LES
+{
+    LESModel WALE;
+    delta cubeRootVol;
+    cubeRootVolCoeffs { deltaCoeff 1; }
+}
+"""
+        else:
+            turb_dict = """
 FoamFile { version 2.0; format ascii; class dictionary; object turbulenceProperties; }
 simulationType LES;
 LES
@@ -556,27 +569,29 @@ wallDist         {{ method meshWave; }}
     p_solver = """
     p
     {
-        solver           PBiCGStab;
-        preconditioner   DILU;
-        tolerance        1e-6;
+        solver           PCG;
+        preconditioner   DIC;
+        tolerance        1e-5;
         relTol           0.05;
+        maxIter          80;
     }
-    pFinal { $p; relTol 0; }""" if compressible else """
+    pFinal { $p; tolerance 1e-5; relTol 0.01; maxIter 80; }""" if compressible else """
     p
     {
         solver           GAMG;
-        smoother         GaussSeidel;
-        tolerance        1e-6;
+        smoother         DICGaussSeidel;
+        tolerance        1e-5;
         relTol           0.05;
+        maxIter          35;
     }
-    pFinal { $p; relTol 0; }"""
+    pFinal { $p; tolerance 1e-5; relTol 0.01; maxIter 35; }"""
 
     pimple_block = """
 PIMPLE
 {
     nOuterCorrectors    2;
     nCorrectors         2;
-    nNonOrthogonalCorrectors 1;
+    nNonOrthogonalCorrectors 0;
     pRefCell            0;
     pRefValue           0;
 }""" if not compressible else """
@@ -584,7 +599,7 @@ PIMPLE
 {
     nOuterCorrectors    2;
     nCorrectors         2;
-    nNonOrthogonalCorrectors 1;
+    nNonOrthogonalCorrectors 0;
 }"""
 
     write_text(
@@ -593,6 +608,10 @@ PIMPLE
 FoamFile {{ version 2.0; format ascii; class dictionary; object fvSolution; }}
 solvers
 {{{p_solver}
+    "rho.*"
+    {{
+        solver           diagonal;
+    }}
     "(U|k|omega|gammaInt|ReThetat|h|e).*"
     {{
         solver           PBiCGStab;
@@ -620,12 +639,13 @@ potentialFlow
 {pimple_block}
 relaxationFactors
 {{
+    fields    {{ p {0.5 if compressible else 1.0}; pFinal 1.0; }}
     equations {{ ".*" 0.9; ".*Final" 1.0; }}
 }}
 """,
     )
 
-    rho_entry = "rho rho;" if compressible else f"rho rhoInf;\n        rhoInf {RHO_AIR};"
+    rho_entry = f"rho rho;\n        rhoInf {RHO_AIR};" if compressible else f"rho rhoInf;\n        rhoInf {RHO_AIR};"
     write_text(
         case_dir / "system/controlDict",
         f"""
@@ -1089,22 +1109,22 @@ def run_cpu_lane() -> dict:
 
     stl_smooth = GEOMS_DIR / "sphere_smooth.stl"
     of_cases = [
-        ("w0_of_g1_wale",         dict(grid_level="G1", turb_model="WALE",        compressible=False, t_star_end=55.0, omega_vec=None), 20.0),
-        ("w0_of_g2_wale",         dict(grid_level="G2", turb_model="WALE",        compressible=False, t_star_end=55.0, omega_vec=None), 20.0),
-        ("w0_of_g3_wale",         dict(grid_level="G3", turb_model="WALE",        compressible=False, t_star_end=45.0, omega_vec=None), 18.0),
-        ("w0_of_g2_sstlm",        dict(grid_level="G2", turb_model="kOmegaSSTLM", compressible=False, t_star_end=45.0, omega_vec=None), 18.0),
-        ("w0_of_g2_m026_comp",    dict(grid_level="G2", turb_model="WALE",        compressible=True,  t_star_end=35.0, omega_vec=None), 15.0),
+        ("w0_of_g1_wale",         dict(grid_level="G1", turb_model="WALE",        compressible=False, t_star_end=35.0, omega_vec=None), 15.0),
+        ("w0_of_g2_wale",         dict(grid_level="G2", turb_model="WALE",        compressible=False, t_star_end=35.0, omega_vec=None), 15.0),
+        ("w0_of_g3_wale",         dict(grid_level="G3", turb_model="WALE",        compressible=False, t_star_end=35.0, omega_vec=None), 15.0),
+        ("w0_of_g2_sstlm",        dict(grid_level="G2", turb_model="kOmegaSSTLM", compressible=False, t_star_end=22.0, omega_vec=None), 14.0),
+        ("w0_of_g2_m026_comp",    dict(grid_level="G2", turb_model="WALE",        compressible=True,  t_star_end=30.0, omega_vec=None), 14.0),
         # Negative z-omega gives +y Magnus lift in +x freestream!
-        ("w0_of_g2_spin025_wale", dict(grid_level="G2", turb_model="WALE",        compressible=False, t_star_end=45.0, omega_vec=(0.0, 0.0, -2540.0)), 18.0),
+        ("w0_of_g2_spin025_wale", dict(grid_level="G2", turb_model="WALE",        compressible=False, t_star_end=35.0, omega_vec=(0.0, 0.0, -2540.0)), 15.0),
     ]
     st_cur = load_status(W0_STATUS_PATH)
     of_res = {}
     if "w0_of_g1_ddes" in st_cur:
         of_res["w0_of_g1_ddes"] = st_cur["w0_of_g1_ddes"]
 
-    # Reuse already-meshed G2 constant/polyMesh (8-layer, 20 um) from w0_of_g2_ddes if present, else from w0_of_g2_wale
+    # Reuse already-meshed G2 constant/polyMesh (10-layer, 10 um, level-4 halo, 335k cells)
     g2_poly_candidates = [
-        W0_OF_DIR / "w0_of_g2_ddes/constant/polyMesh",
+        W0_OF_DIR / "w0_of_g2_sstlm/constant/polyMesh",
         W0_OF_DIR / "w0_of_g2_wale/constant/polyMesh",
     ]
     for cname, kw, t_avg in of_cases:
@@ -1130,7 +1150,7 @@ def run_cpu_lane() -> dict:
             n_procs=MAX_MPI_PROCS,
             run_blockmesh=not reuse_g2,
             run_snappy=not reuse_g2,
-            run_potential=not kw["compressible"],
+            run_potential=True,
             D_ref=D_68,
             U_ref=U_LAUNCH,
             t_star_avg_start=t_avg,

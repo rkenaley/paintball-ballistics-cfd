@@ -338,6 +338,17 @@ boundaryField
     paintball { type nutkWallFunction; value uniform 0; }
 }
 """)
+    write_text(cdir / "constant/fvOptions", """
+FoamFile { version 2.0; format ascii; class dictionary; object fvOptions; }
+limitT
+{
+    type            limitTemperature;
+    active          yes;
+    selectionMode   all;
+    min             180;
+    max             700;
+}
+""")
     write_text(cdir / "system/fvSchemes", """
 FoamFile { version 2.0; format ascii; class dictionary; object fvSchemes; }
 ddtSchemes { default steadyState; }
@@ -488,8 +499,8 @@ def build_muzzle_blast_case(cname: str, config: str, p_res_psig: float = 20.0, e
     mz_mesh = trimesh.util.concatenate(muzzle_parts)
     mz_mesh.export(str(cdir / "constant/triSurface/muzzle.stl"))
 
-    # Domain [-0.055, +0.110] x [-0.055, +0.055]^2
-    xmin, xmax, ymax = -0.055, 0.110, 0.055
+    # Extended far/outlet boundaries prevent acoustic reflection/blow-up during 0.45 ms blast!
+    xmin, xmax, ymax = -0.055, 0.135, 0.075
     write_text(cdir / "system/blockMeshDict", f"""
 FoamFile {{ version 2.0; format ascii; class dictionary; object blockMeshDict; }}
 scale 1;
@@ -545,7 +556,7 @@ castellatedMeshControls
     {{
         jetBox {{ mode inside; levels ((1E15 1)); }}
     }}
-    locationInMesh (0.080 0.038 0.038);
+    locationInMesh (0.095 0.052 0.052);
     allowFreeStandingZoneFaces true;
 }}
 snapControls
@@ -633,8 +644,8 @@ internalField uniform {P_ATM:.1f};
 boundaryField
 {{
     inlet     {{ type zeroGradient; }}
-    outlet    {{ type waveTransmissive; field p; psi thermo_psi; gamma 1.4; fieldInf {P_ATM:.1f}; lInf 0.05; value uniform {P_ATM:.1f}; }}
-    far       {{ type waveTransmissive; field p; psi thermo_psi; gamma 1.4; fieldInf {P_ATM:.1f}; lInf 0.05; value uniform {P_ATM:.1f}; }}
+    outlet    {{ type fixedValue; value uniform {P_ATM:.1f}; }}
+    far       {{ type fixedValue; value uniform {P_ATM:.1f}; }}
     paintball {{ type zeroGradient; }}
     muzzle    {{ type zeroGradient; }}
 }}
@@ -701,6 +712,17 @@ mixture
 FoamFile { version 2.0; format ascii; class dictionary; object turbulenceProperties; }
 simulationType laminar;
 """)
+    write_text(cdir / "constant/fvOptions", """
+FoamFile { version 2.0; format ascii; class dictionary; object fvOptions; }
+limitT
+{
+    type            limitTemperature;
+    active          yes;
+    selectionMode   all;
+    min             180;
+    max             700;
+}
+""")
     write_text(cdir / "system/fvSchemes", """
 FoamFile { version 2.0; format ascii; class dictionary; object fvSchemes; }
 ddtSchemes { default Euler; }
@@ -708,10 +730,10 @@ gradSchemes { default cellLimited Gauss linear 1; }
 divSchemes
 {
     default none;
-    div(phi,U) Gauss limitedLinearV 1;
-    div(phi,h) bounded Gauss limitedLinear 1;
-    div(phi,K) bounded Gauss limitedLinear 1;
-    div(phid,p) Gauss limitedLinear 1;
+    div(phi,U) Gauss upwind;
+    div(phi,h) bounded Gauss upwind;
+    div(phi,K) bounded Gauss upwind;
+    div(phid,p) Gauss upwind;
     div(((rho*nuEff)*dev2(T(grad(U))))) Gauss linear;
 }
 laplacianSchemes { default Gauss linear limited corrected 0.5; }
@@ -725,8 +747,8 @@ solvers
     "rho.*" { solver diagonal; }
     p
     {
-        solver PCG;
-        preconditioner DIC;
+        solver PBiCGStab;
+        preconditioner DILU;
         tolerance 1e-5;
         relTol 0.05;
         maxIter 60;
@@ -741,8 +763,8 @@ solvers
     }
     "(U|h|e).*Final" { $U; relTol 0; }
 }
-PIMPLE { nOuterCorrectors 2; nCorrectors 2; nNonOrthogonalCorrectors 0; }
-relaxationFactors { fields { p 0.5; pFinal 1.0; } equations { ".*" 0.85; ".*Final" 1.0; } }
+PIMPLE { nOuterCorrectors 3; nCorrectors 2; nNonOrthogonalCorrectors 0; transonic yes; }
+relaxationFactors { fields { p 0.4; pFinal 1.0; rho 0.6; } equations { ".*" 0.8; ".*Final" 1.0; } }
 """)
     write_text(cdir / "system/decomposeParDict", f"""
 FoamFile {{ version 2.0; format ascii; class dictionary; object decomposeParDict; }}
@@ -766,8 +788,8 @@ writePrecision 7;
 writeCompression off;
 runTimeModifiable yes;
 adjustTimeStep yes;
-maxCo 25.0;
-maxDeltaT 1.500000e-06;
+maxCo 4.0;
+maxDeltaT 1.000000e-06;
 functions
 {{
     forces

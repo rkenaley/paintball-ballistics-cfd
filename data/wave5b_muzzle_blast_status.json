@@ -1,0 +1,164 @@
+{
+  "w5b_smoothbore_20psig": {
+    "config": "smoothbore",
+    "p_res_psig": 20.0,
+    "ecc_mm": 0.15,
+    "status": "done",
+    "wall_min": 2.4,
+    "checkMesh": {
+      "cells": 90416,
+      "max_non_ortho": 40.78268,
+      "avg_non_ortho": 8.900554,
+      "max_skewness": 2.127788,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "forces": {
+      "t_end_ms": 0.45,
+      "Fx_mean_N": 5.249633736659934,
+      "Fy_mean_N": -0.12221135773708611,
+      "Fz_mean_N": -0.012125791150953642,
+      "F_lat_peak_N": 0.49646061175191336,
+      "F_lat_rms_N": 0.25274231253765295,
+      "dv_lat_fps": 0.108,
+      "dv_y_fps": -0.061,
+      "n_samples": 302
+    }
+  },
+  "w5b_smoothbore_40psig": {
+    "config": "smoothbore",
+    "p_res_psig": 40.0,
+    "ecc_mm": 0.15,
+    "status": "done",
+    "wall_min": 2.27,
+    "checkMesh": {
+      "cells": 90416,
+      "max_non_ortho": 40.78268,
+      "avg_non_ortho": 8.900554,
+      "max_skewness": 2.127788,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "forces": {
+      "t_end_ms": 0.45,
+      "Fx_mean_N": 11.0140442447351,
+      "Fy_mean_N": -0.7122178983672187,
+      "Fz_mean_N": -0.35535083859460426,
+      "F_lat_peak_N": 2.0501043430011068,
+      "F_lat_rms_N": 1.0384692221236937,
+      "dv_lat_fps": 0.412,
+      "dv_y_fps": -0.352,
+      "n_samples": 302
+    }
+  },
+  "w5b_ported_std_20psig": {
+    "config": "ported_std",
+    "p_res_psig": 20.0,
+    "ecc_mm": 0.15,
+    "status": "done",
+    "wall_min": 4.28,
+    "checkMesh": {
+      "cells": 89856,
+      "max_non_ortho": 47.1288,
+      "avg_non_ortho": 9.655628,
+      "max_skewness": 3.097879,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "forces": {
+      "t_end_ms": 0.45,
+      "Fx_mean_N": 0.522220787567184,
+      "Fy_mean_N": -0.3449943175087361,
+      "Fz_mean_N": 0.008171867859545455,
+      "F_lat_peak_N": 0.861311581092649,
+      "F_lat_rms_N": 0.4880226287426303,
+      "dv_lat_fps": 0.18,
+      "dv_y_fps": -0.17,
+      "n_samples": 451
+    }
+  },
+  "w5b_generic_3rail_20": {
+    "config": "generic_3rail",
+    "p_res_psig": 20.0,
+    "ecc_mm": 0.15,
+    "status": "done",
+    "wall_min": 1.82,
+    "checkMesh": {
+      "cells": 70198,
+      "max_non_ortho": 42.18954,
+      "avg_non_ortho": 8.743259,
+      "max_skewness": 2.166232,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "forces": {
+      "t_end_ms": 0.45,
+      "Fx_mean_N": -1.6697762166887418,
+      "Fy_mean_N": 0.012671644779827814,
+      "Fz_mean_N": 0.00037449552957847685,
+      "F_lat_peak_N": 0.08741573884399957,
+      "F_lat_rms_N": 0.017977702612487524,
+      "dv_lat_fps": 0.007,
+      "dv_y_fps": 0.006,
+      "n_samples": 302
+    }
+  },
+  "w5b_coaxial_strip_20": {
+    "config": "coaxial_stripper",
+    "p_res_psig": 20.0,
+    "ecc_mm": 0.15,
+    "status": "done",
+    "wall_min": 4.59,
+    "checkMesh": {
+      "cells": 95080,
+      "max_non_ortho": 50.96945,
+      "avg_non_ortho": 10.207,
+      "max_skewness": 2.280263,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "forces": {
+      "t_end_ms": 0.45,
+      "Fx_mean_N": 1.8855368184745014,
+      "Fy_mean_N": -0.17000276790266078,
+      "Fz_mean_N": 0.06278307304589578,
+      "F_lat_peak_N": 0.6101802962376489,
+      "F_lat_rms_N": 0.29078669962884757,
+      "dv_lat_fps": 0.107,
+      "dv_y_fps": -0.084,
+      "n_samples": 451
+    }
+  },
+  "w5b_push_cup_sabot_20": {
+    "config": "rear_push_cup",
+    "p_res_psig": 20.0,
+    "ecc_mm": 0.15,
+    "status": "done",
+    "wall_min": 75.3,
+    "checkMesh": {
+      "cells": 99040,
+      "max_non_ortho": 67.44754,
+      "avg_non_ortho": 9.534772,
+      "max_skewness": 2.172992,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": true
+    },
+    "forces": {
+      "t_end_ms": 0.25,
+      "Fx_mean_N": 19.652463632296826,
+      "Fy_mean_N": -0.7518885532160423,
+      "Fz_mean_N": 0.04359930081019583,
+      "F_lat_peak_N": 0.7909036699471009,
+      "F_lat_rms_N": 0.7627571030185727,
+      "dv_lat_fps": 0.106,
+      "dv_y_fps": -0.071,
+      "n_samples": 8783
+    }
+  }
+}

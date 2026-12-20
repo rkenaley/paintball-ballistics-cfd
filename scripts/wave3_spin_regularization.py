@@ -296,7 +296,77 @@ def analyze_wave3() -> dict:
     out_png = FIGURES_DIR / "w3_spin_regularization_dashboard.png"
     fig.savefig(out_png, bbox_inches="tight", facecolor=fig.get_facecolor())
     plt.close(fig)
-    print(f"[W3 ANALYZE OK] {out_png} & {W3_SUMMARY_PATH}", flush=True)
+
+    # --- Duplicate Spin Phase Diagram with Physical RPM on X-Axis (.68" @ 290 fps) ---
+    rpm_per_omega = (2.0 * U_LAUNCH / D_68) * (60.0 / (2.0 * math.pi))  # ~97,021 rpm per unit Omega*
+    fig_r = plt.figure(figsize=(16.0, 9.6), dpi=160, facecolor="#0B1220")
+    gs_r = GridSpec(2, 2, figure=fig_r, hspace=0.33, wspace=0.25)
+
+    # Panel A (RPM): Transverse Magnus Lift vs Inverse Magnus
+    ax1r = fig_r.add_subplot(gs_r[0, 0]); style(ax1r)
+    if po:
+        ax1r.plot(np.array(po) * rpm_per_omega / 1000.0, pcl, "o-", lw=2.3, color="#FB923C", label="GPU D3Q27 LBM (Subcritical Magnus $C_L$)")
+    if of_po:
+        order = np.argsort(of_po)
+        ax1r.plot(np.array(of_po)[order] * rpm_per_omega / 1000.0, np.array(of_pcl)[order], "s--", lw=2.0, color="#38BDF8", label="OpenFOAM G2 WALE (Inverse Magnus Cliff!)")
+    ax1r.axhline(0, color="#64748B", ls=":", lw=1.0)
+    ax1r.axvspan(0.45 * rpm_per_omega / 1000.0, 0.65 * rpm_per_omega / 1000.0, color="#EF4444", alpha=0.13, label="Gelatin Shell Burst Risk (~44–63k rpm)")
+    ax1r.set_xlabel("Transverse Spin Rate [kRPM] (.68\" @ 290 fps)", fontsize=9.5)
+    ax1r.set_ylabel("Mean Lift Coefficient $C_L$", fontsize=9.5)
+    ax1r.set_title("A. Transverse Spin: Magnus Lift vs. Inverse Magnus Crisis", fontsize=10, fontweight="bold")
+    ax1r.legend(fontsize=7.8, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
+
+    # Panel B (RPM): Low-Freq Wake Wandering Suppression
+    ax2r = fig_r.add_subplot(gs_r[0, 1]); style(ax2r)
+    if po:
+        ax2r.plot(np.array(po) * rpm_per_omega / 1000.0, plf, "o-", lw=2.3, color="#FB923C", label="Transverse Spin (Fastball)")
+    if ao:
+        ax2r.plot(np.array(ao) * rpm_per_omega / 1000.0, alfw, "s-", lw=2.3, color="#34D399", label="Longitudinal Spin (Rifled/Axial)")
+    ax2r.axvspan(2.0, 10.0, color="#F59E0B", alpha=0.10, label="Slow-Rub Knuckleball Spike (~2–10k rpm)")
+    ax2r.axvline(0.40 * rpm_per_omega / 1000.0, color="#34D399", ls="--", lw=1.1, alpha=0.75, label="Axial Sweet Spot (~39k rpm)")
+    ax2r.set_xlabel("Spin Rate [kRPM] (.68\" @ 290 fps)", fontsize=9.5)
+    ax2r.set_ylabel("Low-Freq Wandering Power Fraction ($St < 0.05$) [%]", fontsize=9.2)
+    ax2r.set_title("B. Chaotic Wake-Wandering Suppression (Lower = More Accurate!)", fontsize=10, fontweight="bold")
+    ax2r.legend(fontsize=7.8, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
+
+    # Panel C (RPM): Drag Penalty
+    ax3r = fig_r.add_subplot(gs_r[1, 0]); style(ax3r)
+    if po:
+        ax3r.plot(np.array(po) * rpm_per_omega / 1000.0, pcd, "o-", lw=2.1, color="#FB923C", label="Transverse $C_D$ (Fastball)")
+    if ao:
+        ax3r.plot(np.array(ao) * rpm_per_omega / 1000.0, acd, "s-", lw=2.1, color="#34D399", label="Longitudinal $C_D$ (Rifled/Axial)")
+    ax3r.set_xlabel("Spin Rate [kRPM] (.68\" @ 290 fps)", fontsize=9.5)
+    ax3r.set_ylabel("Drag Coefficient $C_D$", fontsize=9.5)
+    ax3r.set_title("C. Drag Penalty of Transverse vs. Axial Spin", fontsize=10, fontweight="bold")
+    ax3r.legend(fontsize=8, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
+
+    # Panel D (RPM): Oblique Spin Tilt Parasitic Magnus Lift (labeled in kRPM)
+    ax4r = fig_r.add_subplot(gs_r[1, 1]); style(ax4r)
+    for om, col, tag in [(0.15, "#38BDF8", "o15"), (0.25, "#F472B6", "o25")]:
+        t_ok, cl_ok = [], []
+        k_par = f"par_{int(round(om * 100)):03d}"
+        if k_par in gpu:
+            t_ok.append(0.0); cl_ok.append(gpu[k_par]["Cy_mean"])
+        for tdeg in (15, 30):
+            ko = f"w3_gpu_obl_{tag}_t{tdeg}"
+            if ko in gpu:
+                t_ok.append(float(tdeg)); cl_ok.append(gpu[ko]["Cy_mean"])
+        k_perp = f"perp_{int(round(om * 100)):03d}"
+        if k_perp in gpu:
+            t_ok.append(90.0); cl_ok.append(gpu[k_perp]["Cy_mean"])
+        if t_ok:
+            krpm_lbl = om * rpm_per_omega / 1000.0
+            ax4r.plot(t_ok, cl_ok, "o-", lw=2.2, color=col, label=f"{krpm_lbl:.1f} kRPM ($\\Omega^*={om:.2f}$) Parasitic $C_L$")
+    ax4r.set_xlabel("Spin Axis Tilt Off Flight Path $\\theta_{\\text{tilt}}$ [deg]", fontsize=9.5)
+    ax4r.set_ylabel("Parasitic Magnus Lift $C_L$", fontsize=9.5)
+    ax4r.set_title("D. Oblique Spin Alignment Error → Parasitic Drift", fontsize=10, fontweight="bold")
+    ax4r.legend(fontsize=8, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
+
+    fig_r.suptitle("Wave 3 (Pillar 4A) — Spin Regularization Phase Diagram in Physical RPM (.68\" Paintball @ 290 fps | 1 kRPM ≈ Ω* = 0.0103)", fontsize=11.8, fontweight="bold", color="#F8FAFC", y=0.97)
+    out_rpm = FIGURES_DIR / "w3_spin_regularization_dashboard_rpm.png"
+    fig_r.savefig(out_rpm, bbox_inches="tight", facecolor=fig_r.get_facecolor())
+    plt.close(fig_r)
+    print(f"[W3 ANALYZE OK] {out_png}, {out_rpm} & {W3_SUMMARY_PATH}", flush=True)
     return summary
 
 

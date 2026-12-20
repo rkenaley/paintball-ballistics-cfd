@@ -1,0 +1,170 @@
+{
+  "w5a_smooth_d025_e10": {
+    "dD_mm": 0.25,
+    "ecc_mm": 0.1,
+    "fluted": false,
+    "status": "done",
+    "wall_min": 2.9,
+    "checkMesh": {
+      "cells": 100000,
+      "max_non_ortho": 67.91373,
+      "avg_non_ortho": 13.99256,
+      "max_skewness": 3.947136,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": true
+    },
+    "forces": {
+      "t_end_ms": 350000.0,
+      "Fx_mean_N": 3.4728014571428574,
+      "Fy_mean_N": 0.15807295000000002,
+      "Fz_mean_N": -0.00043100865285714294,
+      "F_lat_peak_N": 0.18192283375115456,
+      "F_lat_rms_N": 0.1581011900860436,
+      "dv_lat_fps": 60202.092,
+      "dv_y_fps": 60033.721,
+      "n_samples": 35
+    },
+    "verdict": "WALL-SUCTION (Bernoulli)"
+  },
+  "w5a_smooth_d050_e10": {
+    "dD_mm": 0.5,
+    "ecc_mm": 0.1,
+    "fluted": false,
+    "status": "done",
+    "wall_min": 3.17,
+    "checkMesh": {
+      "cells": 102168,
+      "max_non_ortho": 67.82496,
+      "avg_non_ortho": 13.62253,
+      "max_skewness": 3.95687,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": true
+    },
+    "forces": {
+      "t_end_ms": 350000.0,
+      "Fx_mean_N": 3.4772782000000007,
+      "Fy_mean_N": -1.5077118642857141,
+      "Fz_mean_N": 0.018425055735714284,
+      "F_lat_peak_N": 1.7006541669075734,
+      "F_lat_rms_N": 1.5082385112347358,
+      "dv_lat_fps": 565947.185,
+      "dv_y_fps": -565914.363,
+      "n_samples": 35
+    },
+    "verdict": "CENTERING (Lomakin)"
+  },
+  "w5a_smooth_d050_e20": {
+    "dD_mm": 0.5,
+    "ecc_mm": 0.2,
+    "fluted": false,
+    "status": "done",
+    "wall_min": 2.56,
+    "checkMesh": {
+      "cells": 101876,
+      "max_non_ortho": 67.96783,
+      "avg_non_ortho": 13.6,
+      "max_skewness": 3.862839,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": true
+    },
+    "forces": {
+      "t_end_ms": 350000.0,
+      "Fx_mean_N": 3.4149158571428573,
+      "Fy_mean_N": -1.5809289785714282,
+      "Fz_mean_N": -0.00036467664142857137,
+      "F_lat_peak_N": 1.658636721393519,
+      "F_lat_rms_N": 1.580941411013467,
+      "dv_lat_fps": 575106.903,
+      "dv_y_fps": -575101.893,
+      "n_samples": 35
+    },
+    "verdict": "CENTERING (Lomakin)"
+  },
+  "w5a_smooth_d100_e25": {
+    "dD_mm": 1.0,
+    "ecc_mm": 0.25,
+    "fluted": false,
+    "status": "done",
+    "wall_min": 2.4,
+    "checkMesh": {
+      "cells": 101974,
+      "max_non_ortho": 67.28719,
+      "avg_non_ortho": 12.99132,
+      "max_skewness": 3.928001,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": true
+    },
+    "forces": {
+      "t_end_ms": 350000.0,
+      "Fx_mean_N": 3.1093121857142854,
+      "Fy_mean_N": -1.698930842857143,
+      "Fz_mean_N": -0.04997364207142856,
+      "F_lat_peak_N": 1.7849933592348455,
+      "F_lat_rms_N": 1.6997798080193622,
+      "dv_lat_fps": 602447.297,
+      "dv_y_fps": -602270.54,
+      "n_samples": 35
+    },
+    "verdict": "CENTERING (Lomakin)"
+  },
+  "w5a_fluted6_d050_e10": {
+    "dD_mm": 0.5,
+    "ecc_mm": 0.1,
+    "fluted": true,
+    "status": "done",
+    "wall_min": 2.42,
+    "checkMesh": {
+      "cells": 102188,
+      "max_non_ortho": 60.17939,
+      "avg_non_ortho": 12.69749,
+      "max_skewness": 2.709413,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "forces": {
+      "t_end_ms": 350000.0,
+      "Fx_mean_N": 3.27883475,
+      "Fy_mean_N": -1.6978602142857144,
+      "Fz_mean_N": 0.007214185378571427,
+      "F_lat_peak_N": 2.590763883259661,
+      "F_lat_rms_N": 1.703942172360672,
+      "dv_lat_fps": 725521.752,
+      "dv_y_fps": -725482.286,
+      "n_samples": 35
+    },
+    "verdict": "CENTERING (Lomakin)"
+  },
+  "w5a_fluted6_d050_e20": {
+    "dD_mm": 0.5,
+    "ecc_mm": 0.2,
+    "fluted": true,
+    "status": "done",
+    "wall_min": 2.41,
+    "checkMesh": {
+      "cells": 101904,
+      "max_non_ortho": 62.93233,
+      "avg_non_ortho": 12.83487,
+      "max_skewness": 3.919283,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "forces": {
+      "t_end_ms": 350000.0,
+      "Fx_mean_N": 3.212383528571429,
+      "Fy_mean_N": -2.741595521428571,
+      "Fz_mean_N": 0.0027485437150000006,
+      "F_lat_peak_N": 2.7435306451929313,
+      "F_lat_rms_N": 2.7416083010747423,
+      "dv_lat_fps": 930953.309,
+      "dv_y_fps": -930934.958,
+      "n_samples": 35
+    },
+    "verdict": "CENTERING (Lomakin)"
+  }
+}

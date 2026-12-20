@@ -203,7 +203,7 @@ castellatedMeshControls
         bore      {{ level (2 3); patchInfo {{ type wall; }} }}
     }}
     resolveFeatureAngle 30;
-    refinementRegions ( );
+    refinementRegions {{ }}
     locationInMesh (-0.018 0.0 0.0);
     allowFreeStandingZoneFaces false;
 }}
@@ -221,7 +221,7 @@ snapControls
 addLayersControls
 {{
     relativeSizes false;
-    layers ( );
+    layers {{ }}
     expansionRatio 1.2;
     finalLayerThickness 1e-4;
     minThickness 1e-5;
@@ -562,7 +562,7 @@ snapControls
 addLayersControls
 {{
     relativeSizes false;
-    layers ( );
+    layers {{ }}
     expansionRatio 1.2;
     finalLayerThickness 1e-4;
     minThickness 1e-5;
@@ -756,17 +756,18 @@ application rhoPimpleFoam;
 startFrom startTime;
 startTime 0;
 stopAt endTime;
-endTime 8.500000e-04;
+endTime 4.500000e-04;
 deltaT 5.000000e-07;
 writeControl adjustableRunTime;
-writeInterval 2.125000e-04;
+writeInterval 1.500000e-04;
 purgeWrite 3;
 writeFormat ascii;
 writePrecision 7;
 writeCompression off;
+runTimeModifiable yes;
 adjustTimeStep yes;
-maxCo 1.2;
-maxDeltaT 3.000000e-06;
+maxCo 25.0;
+maxDeltaT 1.500000e-06;
 functions
 {{
     forces
@@ -774,7 +775,7 @@ functions
         type forces;
         libs (forces);
         writeControl timeStep;
-        writeInterval 4;
+        writeInterval 1;
         log no;
         patches (paintball);
         rho rho;
@@ -918,7 +919,7 @@ def analyze_wave5() -> dict:
 
     # Panel C: Peak Lateral Blast Force (N)
     ax3 = fig.add_subplot(gs[1, 0]); style(ax3)
-    fp_b = [st_b[k]["forces"].get("F_lat_peak_N", 0.0) for k in st_b if st_b[k].get("status") == "done" and "forces" in st_b]
+    fp_b = [st_b[k]["forces"].get("F_lat_peak_N", 0.0) for k in st_b if st_b[k].get("status") == "done" and "forces" in st_b[k]]
     if lbl_b and fp_b:
         bars = ax3.bar(range(len(lbl_b)), fp_b, color="#FB923C")
         for b, y in zip(bars, fp_b):

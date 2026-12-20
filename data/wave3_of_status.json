@@ -1,0 +1,116 @@
+{
+  "w3_of_perp_006": {
+    "case": "w3_of_perp_006",
+    "solver": "pimpleFoam",
+    "n_procs": 4,
+    "returncode": 0,
+    "status": "done",
+    "wall_min": 39.05,
+    "checkMesh": {
+      "cells": 334648,
+      "max_non_ortho": 40.35451,
+      "avg_non_ortho": 6.057544,
+      "max_skewness": 0.5411296,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "yPlus": {
+      "yplus_min": 0.14287876,
+      "yplus_max": 3.154635,
+      "yplus_mean": 1.5940064
+    },
+    "aero": {
+      "t_star_end": 34.9667576,
+      "Cd_mean": 0.3687366743584518,
+      "Cl_mean": -0.05115934404574875,
+      "Cs_mean": -0.016798144840301593,
+      "Cl_rms": 0.12162428227544941,
+      "Cs_rms": 0.06110281897551056,
+      "Clat_rms": 0.13611032483163138,
+      "Cmy_mean": -0.0004013239564814801,
+      "Cmz_mean": 1.6866555309154458e-05,
+      "St1": 0.15014170048139397,
+      "low_freq_power": 0.0,
+      "low_freq_frac": 0.0,
+      "stationarity_drift_pct": 4.1356090997624175,
+      "n_samples": 786
+    }
+  },
+  "w3_of_perp_012": {
+    "case": "w3_of_perp_012",
+    "solver": "pimpleFoam",
+    "n_procs": 4,
+    "returncode": 0,
+    "status": "done",
+    "wall_min": 39.17,
+    "checkMesh": {
+      "cells": 334648,
+      "max_non_ortho": 40.35451,
+      "avg_non_ortho": 6.057544,
+      "max_skewness": 0.5411296,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "yPlus": {
+      "yplus_min": 0.13210124,
+      "yplus_max": 2.7071971,
+      "yplus_mean": 1.5910049
+    },
+    "aero": {
+      "t_star_end": 34.9728536,
+      "Cd_mean": 0.3941264819739203,
+      "Cl_mean": -0.0659344539716229,
+      "Cs_mean": -0.0020284599056388324,
+      "Cl_rms": 0.06758033354016055,
+      "Cs_rms": 0.12491705377791464,
+      "Clat_rms": 0.14202595469122453,
+      "Cmy_mean": -0.0006957949300378575,
+      "Cmz_mean": 3.775204731724847e-05,
+      "St1": 0.15013596369283166,
+      "low_freq_power": 0.0,
+      "low_freq_frac": 0.0,
+      "stationarity_drift_pct": 2.635498644208387,
+      "n_samples": 792
+    }
+  },
+  "w3_of_perp_040": {
+    "case": "w3_of_perp_040",
+    "solver": "pimpleFoam",
+    "n_procs": 4,
+    "returncode": 0,
+    "status": "done",
+    "wall_min": 39.05,
+    "checkMesh": {
+      "cells": 334648,
+      "max_non_ortho": 40.35451,
+      "avg_non_ortho": 6.057544,
+      "max_skewness": 0.5411296,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "yPlus": {
+      "yplus_min": 0.20832847,
+      "yplus_max": 2.6447087,
+      "yplus_mean": 1.6067163
+    },
+    "aero": {
+      "t_star_end": 34.964217600000005,
+      "Cd_mean": 0.3731111658327017,
+      "Cl_mean": -0.11715654761238957,
+      "Cs_mean": -0.02751726410513796,
+      "Cl_rms": 0.08765090412545204,
+      "Cs_rms": 0.14784770135150102,
+      "Clat_rms": 0.1718767691950597,
+      "Cmy_mean": -0.0020507372310776305,
+      "Cmz_mean": 4.475710962381158e-05,
+      "St1": 0.1502507828230023,
+      "low_freq_power": 0.0,
+      "low_freq_frac": 0.0,
+      "stationarity_drift_pct": 6.129087786966643,
+      "n_samples": 789
+    }
+  }
+}

@@ -171,7 +171,7 @@ def main():
     rpm_hover_solid = om_hover * RPM_PER_OMEGA
 
     # Benchmark matrix: exact RPM sweeps for both Flatline (4ms barrel) and Apex (impulsive tip ramp)
-    rpm_sweep = np.linspace(0, 20000, 101)
+    rpm_sweep = np.linspace(0, 30000, 151)
     flat_bar = [simulate_2d_rk4(curves, r, fill_mode="barrel_4ms") for r in rpm_sweep]
     flat_imp = [simulate_2d_rk4(curves, r, fill_mode="impulsive") for r in rpm_sweep]
 

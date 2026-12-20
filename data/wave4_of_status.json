@@ -1,0 +1,116 @@
+{
+  "w4_of_seam_par_015": {
+    "case": "w4_of_seam_par_015",
+    "solver": "pimpleFoam",
+    "n_procs": 4,
+    "returncode": 0,
+    "status": "done",
+    "wall_min": 39.62,
+    "checkMesh": {
+      "cells": 306852,
+      "max_non_ortho": 51.22852,
+      "avg_non_ortho": 6.623692,
+      "max_skewness": 0.6687856,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "yPlus": {
+      "yplus_min": 0.43419463,
+      "yplus_max": 47.774044,
+      "yplus_mean": 9.035396
+    },
+    "aero": {
+      "t_star_end": 34.990024000000005,
+      "Cd_mean": 0.3013226950248841,
+      "Cl_mean": -0.03874399799543495,
+      "Cs_mean": 0.0021324691231864533,
+      "Cl_rms": 0.054040479991034285,
+      "Cs_rms": 0.09037039320445277,
+      "Clat_rms": 0.10529568578811185,
+      "Cmy_mean": -6.40271722776614e-05,
+      "Cmz_mean": 0.0005881237704617445,
+      "St1": 0.0999732443895073,
+      "low_freq_power": 0.0008995861681330629,
+      "low_freq_frac": 0.1828768232677145,
+      "stationarity_drift_pct": 11.180080881628912,
+      "n_samples": 878
+    }
+  },
+  "w4_of_seam_par_040": {
+    "case": "w4_of_seam_par_040",
+    "solver": "pimpleFoam",
+    "n_procs": 4,
+    "returncode": 0,
+    "status": "done",
+    "wall_min": 42.33,
+    "checkMesh": {
+      "cells": 306852,
+      "max_non_ortho": 51.22852,
+      "avg_non_ortho": 6.623692,
+      "max_skewness": 0.6687856,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "yPlus": {
+      "yplus_min": 0.47510322,
+      "yplus_max": 48.579031,
+      "yplus_mean": 9.1967549
+    },
+    "aero": {
+      "t_star_end": 34.996374,
+      "Cd_mean": 0.3417551700453898,
+      "Cl_mean": -0.031055585923732035,
+      "Cs_mean": 0.06865560954512151,
+      "Cl_rms": 0.07347478952833152,
+      "Cs_rms": 0.08446082857439081,
+      "Clat_rms": 0.11194720300081305,
+      "Cmy_mean": -8.533298472800923e-05,
+      "Cmz_mean": 0.0003132400294728191,
+      "St1": 0.09983683895561829,
+      "low_freq_power": 0.002862496764772734,
+      "low_freq_frac": 0.2726116697595336,
+      "stationarity_drift_pct": 1.6839766295469274,
+      "n_samples": 883
+    }
+  },
+  "w4_of_seam_perp_015": {
+    "case": "w4_of_seam_perp_015",
+    "solver": "pimpleFoam",
+    "n_procs": 4,
+    "returncode": 0,
+    "status": "done",
+    "wall_min": 41.0,
+    "checkMesh": {
+      "cells": 306852,
+      "max_non_ortho": 51.22852,
+      "avg_non_ortho": 6.623692,
+      "max_skewness": 0.6687856,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "yPlus": {
+      "yplus_min": 0.52456977,
+      "yplus_max": 49.214312,
+      "yplus_mean": 8.9987859
+    },
+    "aero": {
+      "t_star_end": 34.989160399999996,
+      "Cd_mean": 0.3305381727006076,
+      "Cl_mean": 0.025104137224052223,
+      "Cs_mean": 0.12007799461930645,
+      "Cl_rms": 0.07163969884884647,
+      "Cs_rms": 0.06854277827300877,
+      "Clat_rms": 0.099148166420445,
+      "Cmy_mean": -0.0007317805608582711,
+      "Cmz_mean": 0.0003036519727194943,
+      "St1": 0.09992951345243499,
+      "low_freq_power": 0.0037080047823594827,
+      "low_freq_frac": 0.2338702967963746,
+      "stationarity_drift_pct": 8.554145963933646,
+      "n_samples": 884
+    }
+  }
+}

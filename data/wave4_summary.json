@@ -1,0 +1,400 @@
+{
+  "gpu": {
+    "w4_gpu_seam_par_000": {
+      "case": "w4_gpu_seam_par_000",
+      "Re": 101450.0,
+      "U_lb": 0.085,
+      "grid": [
+        448,
+        224,
+        224
+      ],
+      "D_vox": 44.0,
+      "n_cells_M": 22.48,
+      "n_links": 56186,
+      "precision": "fp32",
+      "omega_star": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "t_star_end": 200.0011363636364,
+      "n_steps": 103530,
+      "wall_min": 33.48,
+      "mlups": 1158.7,
+      "est_vram_gb": 4.88,
+      "device_vram_used_gb": 4.88,
+      "Cd_mean": 0.4938206807742385,
+      "Cy_mean": 0.009371860167829558,
+      "Cz_mean": -0.01088909937307844,
+      "Cy_rms": 0.039662920870784026,
+      "Cz_rms": 0.042901495140795776,
+      "Clat_rms": 0.05842675395157426,
+      "St1": 0.09721671519952474,
+      "low_freq_power": 0.0004722040180128819,
+      "low_freq_frac": 0.15295662235013668,
+      "stationarity_drift_pct": 0.16043151810444523
+    },
+    "w4_gpu_seam_par_015": {
+      "case": "w4_gpu_seam_par_015",
+      "Re": 101450.0,
+      "U_lb": 0.085,
+      "grid": [
+        448,
+        224,
+        224
+      ],
+      "D_vox": 44.0,
+      "n_cells_M": 22.48,
+      "n_links": 56186,
+      "precision": "fp32",
+      "omega_star": [
+        0.15,
+        0.0,
+        0.0
+      ],
+      "t_star_end": 200.0011363636364,
+      "n_steps": 103530,
+      "wall_min": 33.37,
+      "mlups": 1162.3,
+      "est_vram_gb": 4.88,
+      "device_vram_used_gb": 4.88,
+      "Cd_mean": 0.4861434939629015,
+      "Cy_mean": 0.00409294577425273,
+      "Cz_mean": -0.007663403137349266,
+      "Cy_rms": 0.04110251807491103,
+      "Cz_rms": 0.03922858773795715,
+      "Clat_rms": 0.05681812288357466,
+      "St1": 0.13610340127933465,
+      "low_freq_power": 0.00044038304344718604,
+      "low_freq_frac": 0.13656336821871315,
+      "stationarity_drift_pct": 0.12487111206352783
+    },
+    "w4_gpu_seam_par_040": {
+      "case": "w4_gpu_seam_par_040",
+      "Re": 101450.0,
+      "U_lb": 0.085,
+      "grid": [
+        448,
+        224,
+        224
+      ],
+      "D_vox": 44.0,
+      "n_cells_M": 22.48,
+      "n_links": 56186,
+      "precision": "fp32",
+      "omega_star": [
+        0.4,
+        0.0,
+        0.0
+      ],
+      "t_star_end": 200.0011363636364,
+      "n_steps": 103530,
+      "wall_min": 33.42,
+      "mlups": 1160.6,
+      "est_vram_gb": 4.88,
+      "device_vram_used_gb": 4.88,
+      "Cd_mean": 0.4796061474649845,
+      "Cy_mean": -0.0073450989966874275,
+      "Cz_mean": 0.012540282148623889,
+      "Cy_rms": 0.03776644117100859,
+      "Cz_rms": 0.03747790260860662,
+      "Clat_rms": 0.0532061769220779,
+      "St1": 0.09721671519952474,
+      "low_freq_power": 0.00030887870623903856,
+      "low_freq_frac": 0.1113919894420759,
+      "stationarity_drift_pct": 0.03211663366966691
+    },
+    "w4_gpu_dimp_par_015": {
+      "case": "w4_gpu_dimp_par_015",
+      "Re": 101450.0,
+      "U_lb": 0.085,
+      "grid": [
+        448,
+        224,
+        224
+      ],
+      "D_vox": 44.0,
+      "n_cells_M": 22.48,
+      "n_links": 55628,
+      "precision": "fp32",
+      "omega_star": [
+        0.15,
+        0.0,
+        0.0
+      ],
+      "t_star_end": 200.0011363636364,
+      "n_steps": 103530,
+      "wall_min": 33.29,
+      "mlups": 1165.2,
+      "est_vram_gb": 4.88,
+      "device_vram_used_gb": 4.88,
+      "Cd_mean": 0.49809754946212387,
+      "Cy_mean": -0.014209246087545072,
+      "Cz_mean": -0.0025723143060991755,
+      "Cy_rms": 0.041837124309846194,
+      "Cz_rms": 0.042591764028890734,
+      "Clat_rms": 0.05970262417691733,
+      "St1": 0.13610340127933465,
+      "low_freq_power": 0.0006715362784598266,
+      "low_freq_frac": 0.19128046506099558,
+      "stationarity_drift_pct": 0.1562077658286448
+    },
+    "w4_gpu_dimp_par_040": {
+      "case": "w4_gpu_dimp_par_040",
+      "Re": 101450.0,
+      "U_lb": 0.085,
+      "grid": [
+        448,
+        224,
+        224
+      ],
+      "D_vox": 44.0,
+      "n_cells_M": 22.48,
+      "n_links": 55628,
+      "precision": "fp32",
+      "omega_star": [
+        0.4,
+        0.0,
+        0.0
+      ],
+      "t_star_end": 200.0011363636364,
+      "n_steps": 103530,
+      "wall_min": 33.28,
+      "mlups": 1165.5,
+      "est_vram_gb": 4.88,
+      "device_vram_used_gb": 4.88,
+      "Cd_mean": 0.48111095023619177,
+      "Cy_mean": -0.012083122232729379,
+      "Cz_mean": -0.0013396356812504732,
+      "Cy_rms": 0.03501351881596253,
+      "Cz_rms": 0.03461562645914132,
+      "Clat_rms": 0.049236044672928046,
+      "St1": 0.17499008735914454,
+      "low_freq_power": 0.0001881255958051719,
+      "low_freq_frac": 0.0804890223753731,
+      "stationarity_drift_pct": 0.6402876407947163
+    },
+    "w4_gpu_seam_perp_015": {
+      "case": "w4_gpu_seam_perp_015",
+      "Re": 101450.0,
+      "U_lb": 0.085,
+      "grid": [
+        448,
+        224,
+        224
+      ],
+      "D_vox": 44.0,
+      "n_cells_M": 22.48,
+      "n_links": 56186,
+      "precision": "fp32",
+      "omega_star": [
+        0.0,
+        0.0,
+        -0.15
+      ],
+      "t_star_end": 200.0011363636364,
+      "n_steps": 103530,
+      "wall_min": 33.3,
+      "mlups": 1164.9,
+      "est_vram_gb": 4.88,
+      "device_vram_used_gb": 4.88,
+      "Cd_mean": 0.504442232514206,
+      "Cy_mean": 0.16374621271376183,
+      "Cz_mean": -0.0003266422117106277,
+      "Cy_rms": 0.03511497697233794,
+      "Cz_rms": 0.03896488761288574,
+      "Clat_rms": 0.052453065443810246,
+      "St1": 0.13610340127933465,
+      "low_freq_power": 0.00025974598357211864,
+      "low_freq_frac": 0.10244313728487725,
+      "stationarity_drift_pct": 0.3464583641634154
+    },
+    "w4_gpu_seam_perp_025": {
+      "case": "w4_gpu_seam_perp_025",
+      "Re": 101450.0,
+      "U_lb": 0.085,
+      "grid": [
+        448,
+        224,
+        224
+      ],
+      "D_vox": 44.0,
+      "n_cells_M": 22.48,
+      "n_links": 56186,
+      "precision": "fp32",
+      "omega_star": [
+        0.0,
+        0.0,
+        -0.25
+      ],
+      "t_star_end": 200.0011363636364,
+      "n_steps": 103530,
+      "wall_min": 33.48,
+      "mlups": 1158.4,
+      "est_vram_gb": 4.88,
+      "device_vram_used_gb": 4.88,
+      "Cd_mean": 0.5292235051807337,
+      "Cy_mean": 0.24445540917720424,
+      "Cz_mean": 0.01107694518406722,
+      "Cy_rms": 0.038718944127730616,
+      "Cz_rms": 0.03842447717498906,
+      "Clat_rms": 0.054549033726891814,
+      "St1": 0.1555467443192396,
+      "low_freq_power": 0.00020907530962403548,
+      "low_freq_frac": 0.07088102486263853,
+      "stationarity_drift_pct": 0.09382542578794453
+    },
+    "w4_gpu_obl103_par_015": {
+      "case": "w4_gpu_obl103_par_015",
+      "Re": 101450.0,
+      "U_lb": 0.085,
+      "grid": [
+        448,
+        224,
+        224
+      ],
+      "D_vox": 44.0,
+      "n_cells_M": 22.48,
+      "n_links": 55926,
+      "precision": "fp32",
+      "omega_star": [
+        0.15,
+        0.0,
+        0.0
+      ],
+      "t_star_end": 200.0011363636364,
+      "n_steps": 103530,
+      "wall_min": 34.75,
+      "mlups": 1116.3,
+      "est_vram_gb": 4.88,
+      "device_vram_used_gb": 4.88,
+      "Cd_mean": 0.473148027756494,
+      "Cy_mean": -0.017992497159044475,
+      "Cz_mean": 0.020433258077242118,
+      "Cy_rms": 0.04061630968764645,
+      "Cz_rms": 0.03845411053428225,
+      "Clat_rms": 0.05593213056576336,
+      "St1": 0.1555467443192396,
+      "low_freq_power": 0.0005520500886088048,
+      "low_freq_frac": 0.1850790720485188,
+      "stationarity_drift_pct": 0.6592761299629462
+    }
+  },
+  "openfoam": {
+    "w4_of_seam_par_015": {
+      "case": "w4_of_seam_par_015",
+      "solver": "pimpleFoam",
+      "n_procs": 4,
+      "returncode": 0,
+      "status": "done",
+      "wall_min": 39.62,
+      "checkMesh": {
+        "cells": 306852,
+        "max_non_ortho": 51.22852,
+        "avg_non_ortho": 6.623692,
+        "max_skewness": 0.6687856,
+        "failed_checks": 0,
+        "mesh_ok": true,
+        "warn_non_ortho": false
+      },
+      "yPlus": {
+        "yplus_min": 0.43419463,
+        "yplus_max": 47.774044,
+        "yplus_mean": 9.035396
+      },
+      "aero": {
+        "t_star_end": 34.990024000000005,
+        "Cd_mean": 0.3013226950248841,
+        "Cl_mean": -0.03874399799543495,
+        "Cs_mean": 0.0021324691231864533,
+        "Cl_rms": 0.054040479991034285,
+        "Cs_rms": 0.09037039320445277,
+        "Clat_rms": 0.10529568578811185,
+        "Cmy_mean": -6.40271722776614e-05,
+        "Cmz_mean": 0.0005881237704617445,
+        "St1": 0.0999732443895073,
+        "low_freq_power": 0.0008995861681330629,
+        "low_freq_frac": 0.1828768232677145,
+        "stationarity_drift_pct": 11.180080881628912,
+        "n_samples": 878
+      }
+    },
+    "w4_of_seam_par_040": {
+      "case": "w4_of_seam_par_040",
+      "solver": "pimpleFoam",
+      "n_procs": 4,
+      "returncode": 0,
+      "status": "done",
+      "wall_min": 42.33,
+      "checkMesh": {
+        "cells": 306852,
+        "max_non_ortho": 51.22852,
+        "avg_non_ortho": 6.623692,
+        "max_skewness": 0.6687856,
+        "failed_checks": 0,
+        "mesh_ok": true,
+        "warn_non_ortho": false
+      },
+      "yPlus": {
+        "yplus_min": 0.47510322,
+        "yplus_max": 48.579031,
+        "yplus_mean": 9.1967549
+      },
+      "aero": {
+        "t_star_end": 34.996374,
+        "Cd_mean": 0.3417551700453898,
+        "Cl_mean": -0.031055585923732035,
+        "Cs_mean": 0.06865560954512151,
+        "Cl_rms": 0.07347478952833152,
+        "Cs_rms": 0.08446082857439081,
+        "Clat_rms": 0.11194720300081305,
+        "Cmy_mean": -8.533298472800923e-05,
+        "Cmz_mean": 0.0003132400294728191,
+        "St1": 0.09983683895561829,
+        "low_freq_power": 0.002862496764772734,
+        "low_freq_frac": 0.2726116697595336,
+        "stationarity_drift_pct": 1.6839766295469274,
+        "n_samples": 883
+      }
+    },
+    "w4_of_seam_perp_015": {
+      "case": "w4_of_seam_perp_015",
+      "solver": "pimpleFoam",
+      "n_procs": 4,
+      "returncode": 0,
+      "status": "done",
+      "wall_min": 41.0,
+      "checkMesh": {
+        "cells": 306852,
+        "max_non_ortho": 51.22852,
+        "avg_non_ortho": 6.623692,
+        "max_skewness": 0.6687856,
+        "failed_checks": 0,
+        "mesh_ok": true,
+        "warn_non_ortho": false
+      },
+      "yPlus": {
+        "yplus_min": 0.52456977,
+        "yplus_max": 49.214312,
+        "yplus_mean": 8.9987859
+      },
+      "aero": {
+        "t_star_end": 34.989160399999996,
+        "Cd_mean": 0.3305381727006076,
+        "Cl_mean": 0.025104137224052223,
+        "Cs_mean": 0.12007799461930645,
+        "Cl_rms": 0.07163969884884647,
+        "Cs_rms": 0.06854277827300877,
+        "Clat_rms": 0.099148166420445,
+        "Cmy_mean": -0.0007317805608582711,
+        "Cmz_mean": 0.0003036519727194943,
+        "St1": 0.09992951345243499,
+        "low_freq_power": 0.0037080047823594827,
+        "low_freq_frac": 0.2338702967963746,
+        "stationarity_drift_pct": 8.554145963933646,
+        "n_samples": 884
+      }
+    }
+  }
+}

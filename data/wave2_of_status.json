@@ -150,5 +150,157 @@
       "stationarity_drift_pct": 3.9109119357301827,
       "n_samples": 882
     }
+  },
+  "w2_of_seam100_phi67": {
+    "case": "w2_of_seam100_phi67",
+    "solver": "pimpleFoam",
+    "n_procs": 4,
+    "returncode": 0,
+    "status": "done",
+    "wall_min": 42.04,
+    "checkMesh": {
+      "cells": 302516,
+      "max_non_ortho": 47.01299,
+      "avg_non_ortho": 6.810828,
+      "max_skewness": 0.8209752,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "yPlus": {
+      "yplus_min": 0.43725122,
+      "yplus_max": 47.496899,
+      "yplus_mean": 10.970217
+    },
+    "aero": {
+      "t_star_end": 35.0073468,
+      "Cd_mean": 0.29949179896509837,
+      "Cl_mean": -0.0047088326939979585,
+      "Cs_mean": 0.16573021421117423,
+      "Cl_rms": 0.07898266037200062,
+      "Cs_rms": 0.07182067801463692,
+      "Clat_rms": 0.10675425251445933,
+      "Cmy_mean": -6.74100263650009e-05,
+      "Cmz_mean": 6.578534461729684e-05,
+      "St1": 0.09982288920561941,
+      "low_freq_power": 0.004889242310266955,
+      "low_freq_frac": 0.3456346465377102,
+      "stationarity_drift_pct": 3.2401497918459587,
+      "n_samples": 919
+    }
+  },
+  "w2_of_seam100_phi90": {
+    "case": "w2_of_seam100_phi90",
+    "solver": "pimpleFoam",
+    "n_procs": 4,
+    "returncode": 0,
+    "status": "done",
+    "wall_min": 43.38,
+    "checkMesh": {
+      "cells": 310464,
+      "max_non_ortho": 40.55309,
+      "avg_non_ortho": 6.51342,
+      "max_skewness": 0.7430551,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "yPlus": {
+      "yplus_min": 0.20054578,
+      "yplus_max": 45.955234,
+      "yplus_mean": 8.1042462
+    },
+    "aero": {
+      "t_star_end": 34.9771208,
+      "Cd_mean": 0.3009083409581445,
+      "Cl_mean": 0.00022619379598756267,
+      "Cs_mean": -0.017715930532458683,
+      "Cl_rms": 0.054987006857091694,
+      "Cs_rms": 0.07443596397192255,
+      "Clat_rms": 0.09254341497660004,
+      "Cmy_mean": -2.919781281372463e-07,
+      "Cmz_mean": 1.7172347224332034e-05,
+      "St1": 0.0999864729063924,
+      "low_freq_power": 0.0042596365990769675,
+      "low_freq_frac": 0.3474792072300727,
+      "stationarity_drift_pct": 1.5629731048393116,
+      "n_samples": 924
+    }
+  },
+  "w2_of_seam200_phi45": {
+    "case": "w2_of_seam200_phi45",
+    "solver": "pimpleFoam",
+    "n_procs": 4,
+    "returncode": 0,
+    "status": "done",
+    "wall_min": 38.4,
+    "checkMesh": {
+      "cells": 310409,
+      "max_non_ortho": 55.1971,
+      "avg_non_ortho": 6.489777,
+      "max_skewness": 0.6250243,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "yPlus": {
+      "yplus_min": 0.14524587,
+      "yplus_max": 44.887423,
+      "yplus_mean": 8.8749997
+    },
+    "aero": {
+      "t_star_end": 35.0036384,
+      "Cd_mean": 0.36211356483251544,
+      "Cl_mean": 0.046675209968233856,
+      "Cs_mean": 0.15676789849368747,
+      "Cl_rms": 0.07306153243977546,
+      "Cs_rms": 0.10386307495923496,
+      "Clat_rms": 0.12698632155644174,
+      "Cmy_mean": 0.0001606040961310157,
+      "Cmz_mean": 0.0014313253017427838,
+      "St1": 0.09999563316134581,
+      "low_freq_power": 0.003298839827819591,
+      "low_freq_frac": 0.216262118775311,
+      "stationarity_drift_pct": 0.7565962170754,
+      "n_samples": 801
+    }
+  },
+  "w2_of_step150_phi30": {
+    "case": "w2_of_step150_phi30",
+    "solver": "pimpleFoam",
+    "n_procs": 4,
+    "returncode": 0,
+    "status": "done",
+    "wall_min": 44.11,
+    "checkMesh": {
+      "cells": 308470,
+      "max_non_ortho": 53.98955,
+      "avg_non_ortho": 6.573974,
+      "max_skewness": 0.7223876,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "yPlus": {
+      "yplus_min": 0.3352841,
+      "yplus_max": 47.556056,
+      "yplus_mean": 8.1620749
+    },
+    "aero": {
+      "t_star_end": 34.9840804,
+      "Cd_mean": 0.3013843581426536,
+      "Cl_mean": -0.028999688420963718,
+      "Cs_mean": 0.09342308145182528,
+      "Cl_rms": 0.07233743517010748,
+      "Cs_rms": 0.08110891932843363,
+      "Clat_rms": 0.10868008705193356,
+      "Cmy_mean": -0.002651191780629306,
+      "Cmz_mean": -0.0007922700395665114,
+      "St1": 0.09991528372755672,
+      "low_freq_power": 0.0022740403518735335,
+      "low_freq_frac": 0.16139204209611702,
+      "stationarity_drift_pct": 1.9645825906445358,
+      "n_samples": 950
+    }
   }
 }

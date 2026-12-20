@@ -284,9 +284,10 @@ def main():
     y_pos = np.arange(len(levers))
     bars = ax3.barh(y_pos, [lv[1] for lv in levers], color=[lv[2] for lv in levers])
     ax3.axvline(0, color="#F8FAFC", lw=0.9)
+    ax3.set_xlim(-12.5, 36.5)
     for b, lv in zip(bars, levers):
         v = lv[1]
-        ax3.text(v + (0.25 if v >= 0 else -0.25), b.get_y() + b.get_height()/2, f"{v:+.1f}\" CEP50", va="center", ha="left" if v >= 0 else "right", fontsize=8.2, color="#F8FAFC")
+        ax3.text(v + (0.5 if v >= 0 else -0.5), b.get_y() + b.get_height()/2, f"{v:+.1f}\"", va="center", ha="left" if v >= 0 else "right", fontsize=8.4, color="#F8FAFC")
     ax3.set_yticks(y_pos); ax3.set_yticklabels([lv[0] for lv in levers], fontsize=8.5)
     ax3.set_xlabel("CEP50 Reduction at 100 ft [in] (Positive = Better Accuracy!)", fontsize=9.2)
     ax3.set_title("C. Engineering Leverage: Which Upgrades Actually Tighten Groups?", fontsize=10, fontweight="bold")

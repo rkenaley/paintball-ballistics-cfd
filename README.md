@@ -2,19 +2,20 @@
 
 Critically audited 3D CFD & 6-DoF paintball ballistics campaign extending the classic *Have Blue / Automag* technical archive with dual-engine **OpenFOAM v2606** (`49` cases) and **NVIDIA Warp RTX 3060 D3Q27 RR-LBM-LES** (`55` long-horizon cases). Companion internal-ballistics repo: [`rkenaley/paragon-dls-cfd`](https://github.com/rkenaley/paragon-dls-cfd).
 
-> **Status: Complete — Rev 2 (Critically Audited Edition).** Full 12-page monograph: [`report/Solving_Paintball_CFD_Monograph.pdf`](report/Solving_Paintball_CFD_Monograph.pdf).
+> **Status: Complete — Rev 3 (Living Audited Edition).** Full 15-page monograph: [`report/Solving_Paintball_CFD_Monograph.pdf`](report/Solving_Paintball_CFD_Monograph.pdf).
 
 ---
 
-## Executive Verdict (Rev 2 — Audited)
+## Executive Verdict (Rev 3 — Living Audited Edition)
 
 A forensic audit of Rev 1 exposed **seven numerical and modeling defects** (a porous-ball boundary condition in Wave 5B muzzle blast, unconverged stationary-bore runs in Wave 5A air bearing, a **4.2×** wake-wandering inflation in Wave 1/6, invented `4,000 RPM` random rub inputs in Wave 6, a `D = 38` vs. `D = 44` blockage kink on two Wave 3 points, `y+ = 8–11` prism collapse on Wave 2 seams, and frozen-geometry rotation in Wave 4). After repairing the broken physics via **15 Rev 2 re-runs**, the physically grounded 100-ft accuracy hierarchy is crystal clear:
 
-1. **Matched, round, low-seam paint + clean bore fit truly is #1 — NOT because muzzle blast dominates, but because light `3.0 g` spheres amplify tiny steady lateral forces enormously:** Every `0.010` of steady lateral coefficient $C_\perp$ deflects a shot `~10.4"` at `100 ft`. Realistic tournament play (`9.17"` CEP50, `21.1"` R95) is ~89% driven by **paint geometry defects (`18.5%`) + random bore-contact Magnus spin (`70.8%`)** (even `500–1,000 RPM` of uneven rub curves a shot `6–12"`, while zero-rub bad paint hooks `9–16"` from steady seams/dimples).
+1. **Paint quality (roundness, low seam, full fill) & zero-pinch launch consistency truly are #1 — with an overbore/sabot nuance:** Every `0.010` of steady lateral coefficient $C_\perp$ deflects a `3.0 g` sphere `~10.4"` at `100 ft`. Realistic tournament play (`9.17"` CEP50, `21.1"` R95) is ~89% driven by **paint geometry defects (`18.5%`) + random bore-contact Magnus spin (`70.8%`)**. Crucially, real paint OD variance (`±0.004–0.008"`) turns tight bore-matching/underboring or static clamping into asymmetric wall-pinch friction ("wingers") that swamp muzzle blast — reconciling RNTLEE's empirical overbore & tissue-paper sabot results with our **Wave 5A v2 self-centering overbore air bearing** (`+1.00 mm` overbore = `-0.262 N`, `8.9×` ball weight, zero dry pinch!) paired with generous porting.
 2. **Muzzle blast is real but secondary (`0.3–0.5%` of field/tournament variance):** Zero-transpiration 3D compressible blast runs (`Wave 5B v2`, `Fx(t0) = 0.000 N` at crown emergence `x = +0.60 D, e = 0.15 mm`) prove unported `40 psig` smoothbore blast imparts `0.0453 fps` (`0.27"` direct at 100 ft) and `0 RPM` spin on a smooth sphere — rising to `0.0651 fps` (`0.39"`) and `230 RPM` shell spin (`~1.0"` extra Magnus drift, `~1.1–1.4"` total) on a severe `200 µm`-seamed `AR = 1.03` oblong ball. Conventional 25% porting cuts 20 psig blast kick `-68%` (`0.0312 → 0.0100 fps`), a separated push-cup sabot cuts axial blast `6.7×` (`0.0123 fps`), and an 85%-open 3-rail cage eliminates blast to `0.0000 fps` (`10.4×` lower axial force).
 3. **In-bore air bearing (`Wave 5A v2`, gap-resolved 3-prism-layer mesh, `0.00–1.20%` mass balance):** Including the physical `-88.4 m/s` backward moving-bore wall cuts Lomakin centering `6.5×` vs. a stationary bore (`-0.157 N` vs. `-1.021 N` at `ΔD = 0.50 mm, e = 0.15 mm`), yet **genuine self-centering survives across every tested geometry (`-0.157` to `-0.262 N` = `5.3×–8.9×` ball weight)**, with 6 straight air flutes boosting centering `+20.4%`.
 4. **Irreducible smooth-sphere wake wandering is only `2.23"–2.34"` CEP50 (`R95 = 4.8"`) at 100 ft — NOT `9.6"`:** Correcting Wave 1/6 to exact Welch zero-frequency PSD $S_{C_\perp}^{(1)}(St \to 0) = 0.01441$ proves that while `38.8 kRPM` axial spin (`Ω*_∥ = 0.40`, uniform `D = 44`: `Cd = 0.4792 [-4.2%]`, `LF = 4.8% [-70.6%]`) genuinely halves wake chaos to `~1.12"` CEP50, its maximum possible gain (`~1.1"`) is **wiped out if spin-axis tilt exceeds `~0.35°`** (`2.0°` tilt jumps CEP50 from `3.20" → 13.48"`!).
 5. **Two-regime internal liquid-fill Ekman coupling (`0.000%` conservation error, `50–1,200 cP`):** At `600 cP` and CFD-measured aerodynamic spin-down $\tau_{\text{aero}} = 7.5\text{ s}$, a `4 ms` curved Tippmann Flatline requires `6,844 RPM` (`84.1%` retained) for a 250-ft flat trajectory, whereas an impulsive Empire Apex tip ramp must spin `2.62×` faster at `17,960 RPM` (`32.0%` retained) — both operating downrange inside the `2–10 kRPM` knuckleball chaos spike.
+6. **Rev 3 Extensions (Section 8):** Quantifies (a) **partially filled / off-center CoM paintballs** (`2%–25%` air bubble → `20 g` Rayleigh–Taylor inversion, `~1,450 RPM` centrifugal crossover, and **Anti-Magnus Negative-Damping Hopf Flutter** above just `e > 0.13 mm` / `~2.5%` stuck bubble, whereas smooth centered spheres strictly damp spin in anti-Magnus); (b) **fastball horizontal vs. vertical distribution anisotropy**; and (c) **90°-tilted fastball ("hookshot") bunker-snapshot war trajectories** (`40–120 ft`, proving hookshots lose close `40–60 ft` duels & single-shot corner shaves due to `±10%` RPM jitter bunker-clips, but win `80–120 ft` mid-field/pinned-cover engagements).
 
 ---
 
@@ -35,11 +36,11 @@ A forensic audit of Rev 1 exposed **seven numerical and modeling defects** (a po
 ## Repository Layout & Key Artifacts
 
 ```text
-report/   Solving_Paintball_CFD_Monograph.pdf (12-page Audited Rev 2 Monograph, 4.1 MB)
-data/     All audited Rev 2 JSON datasets (Waves 0–6, wave5a/5b_v2_status.json, wave6_v2_mc_results.json)
+report/   Solving_Paintball_CFD_Monograph.pdf (15-page Living Audited Rev 3 Monograph, 5.1 MB)
+data/     All audited Rev 2/3 JSON datasets (Waves 0–6, wave5a/5b_v2_status.json, hookshot bunker analysis)
 figures/  Publication dashboards (1:1 aspect ratio on spatial plots; Omega* & physical RPM duplicates)
-videos/   4 cinema TRUE 1:1 H.264 30 FPS flow-field renders (599 frames each)
-scripts/  Complete reproducible OpenFOAM v2606, NVIDIA Warp GPU LBM, 2D/6-DoF & PDF build pipeline
+videos/   5 cinema TRUE 1:1 H.264 flow-field renders (4 dual-plane vortex/spin + 4-way 20 psig muzzle blast)
+scripts/  Complete reproducible OpenFOAM v2606, NVIDIA Warp GPU LBM, 2D/6-DoF, hookshot & PDF build pipeline
 ```
 
 ### Cinema TRUE 1:1 Flow Videos (`videos/`)
@@ -47,3 +48,4 @@ scripts/  Complete reproducible OpenFOAM v2606, NVIDIA Warp GPU LBM, 2D/6-DoF & 
 - [`01_transverse_spin_lock_o015.mp4`](videos/01_transverse_spin_lock_o015.mp4) — Transverse fastball wake lock (`Ω*_⊥ = 0.15`, `14.6 kRPM`)
 - [`02_longitudinal_helix_o040.mp4`](videos/02_longitudinal_helix_o040.mp4) — Axial sweet-spot helical wake stabilization (`Ω*_∥ = 0.40`, `38.8 kRPM`)
 - [`03_composite_paintballoid_ar103_seam.mp4`](videos/03_composite_paintballoid_ar103_seam.mp4) — Composite oblong (`AR = 1.03`) + `200 µm` seam asymmetric wake
+- [`04_muzzle_blast_4way_20psig.mp4`](videos/04_muzzle_blast_4way_20psig.mp4) — Synchronized 4-way 20 psig compressible muzzle blast (`Smoothbore` vs. `Ported` vs. `3-Rail Open Cage` vs. `Rear Push-Cup Sabot`, `~20,800×` slow motion)

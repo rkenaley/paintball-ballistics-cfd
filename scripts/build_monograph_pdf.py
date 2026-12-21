@@ -39,10 +39,10 @@ def _header_footer(canvas, doc):
         canvas.line(0.65 * inch, h - 0.48 * inch, w - 0.65 * inch, h - 0.48 * inch)
         canvas.setFont("Helvetica", 7.5)
         canvas.setFillColor(colors.HexColor("#64748B"))
-        canvas.drawString(0.65 * inch, h - 0.42 * inch, "Solving Paintball — Critically Audited 3D CFD & 6-DoF Ballistics Monograph (Rev 2)")
+        canvas.drawString(0.65 * inch, h - 0.42 * inch, "Solving Paintball — Critically Audited 3D CFD & 6-DoF Ballistics Monograph (Rev 3)")
         canvas.drawRightString(w - 0.65 * inch, h - 0.42 * inch, "github.com/rkenaley/paintball-ballistics-cfd")
         canvas.line(0.65 * inch, 0.48 * inch, w - 0.65 * inch, 0.48 * inch)
-        canvas.drawString(0.65 * inch, 0.34 * inch, "OpenFOAM v2606 + RTX 3060 D3Q27 RR-LBM-LES | Forensic Audit Edition")
+        canvas.drawString(0.65 * inch, 0.34 * inch, "OpenFOAM v2606 + RTX 3060 D3Q27 RR-LBM-LES | Living Audited Edition")
         canvas.drawRightString(w - 0.65 * inch, 0.34 * inch, f"Page {doc.page}")
     canvas.restoreState()
 
@@ -130,6 +130,8 @@ def main():
     w5b_v2 = json.loads((REPORT_DIR / "wave5b_v2_status.json").read_text(encoding="utf-8"))
     traj = json.loads((REPORT_DIR / "trajectory_2d_flatline_apex_benchmark.json").read_text(encoding="utf-8"))
     mc = json.loads((REPORT_DIR / "wave6_v2_mc_results.json").read_text(encoding="utf-8"))
+    hook_path = REPORT_DIR / "w6_hookshot_bunker_analysis.json"
+    hook = json.loads(hook_path.read_text(encoding="utf-8")) if hook_path.exists() else {}
 
     sc = mc["scenarios"]
     s_field = sc["1. Cheap Field\n(40psig+rub+seam)"]
@@ -153,7 +155,7 @@ def main():
         rightMargin=0.65 * inch,
         topMargin=0.62 * inch,
         bottomMargin=0.62 * inch,
-        title="Solving Paintball: Critically Audited 3D CFD & 6-DoF Ballistics Monograph (Rev 2)",
+        title="Solving Paintball: Critically Audited 3D CFD & 6-DoF Ballistics Monograph (Rev 3)",
         author="Ryan Kenaley / Antigravity CFD Campaign",
     )
 
@@ -162,23 +164,23 @@ def main():
     # =========================================================================
     # PAGE 1: COVER & HONEST EXECUTIVE VERDICT
     # =========================================================================
-    story.append(Spacer(1, 0.30 * inch))
+    story.append(Spacer(1, 0.25 * inch))
     story.append(Paragraph("SOLVING PAINTBALL", styles["TitleBig"]))
     story.append(Paragraph(
-        "<b>A Critically Audited 3D CFD &amp; 6-DoF Ballistics Monograph (Rev 2)</b><br/>"
+        "<b>A Critically Audited 3D CFD &amp; 6-DoF Ballistics Monograph (Rev 3 — Living Edition)</b><br/>"
         "Extending the <i>Have Blue / Automag</i> Technical Archive with Dual-Engine OpenFOAM v2606 &amp; "
-        "RTX 3060 D3Q27 RR-LBM-LES Simulations, Forensic Verification &amp; Honest Variance Attribution",
+        "RTX 3060 D3Q27 RR-LBM-LES Simulations, Forensic Verification, Overbore/Sabot Reconciliation &amp; Tactical Ballistics",
         styles["SubTitle"],
     ))
-    story.append(HRFlowable(width="100%", thickness=1.2, color=colors.HexColor("#0F2942"), spaceAfter=10))
+    story.append(HRFlowable(width="100%", thickness=1.2, color=colors.HexColor("#0F2942"), spaceAfter=9))
 
     summary_tbl = _styled_table([
-        ["Campaign Ledger", "Audited Rev 2 Scope &amp; Provenance"],
-        ["OpenFOAM v2606 3D Cases", Paragraph("49 total cases (36 Rev 1 + 13 Audited Wave 5A/5B v2 gap-resolved &amp; zero-transpiration re-runs)", styles["Cell"])],
+        ["Campaign Ledger", "Audited Rev 3 Scope &amp; Provenance"],
+        ["OpenFOAM v2606 3D Cases", Paragraph("49 audited cases (36 Rev 1 + 13 Wave 5A/5B v2 gap-resolved air-bearing &amp; zero-transpiration blast re-runs)", styles["Cell"])],
         ["RTX 3060 D3Q27 RR-LBM-LES", Paragraph("55 long-horizon 3D runs (uniform D = 44, t* = 200 on all Wave 3 points after D = 38 de-confounding)", styles["Cell"])],
         ["Internal Liquid-Fill Cavity", Paragraph("10 OpenFOAM 5-deg spherical cavity runs (50–1,200 cP; 0.000% angular momentum conservation error)", styles["Cell"])],
-        ["6-DoF Monte Carlo & 2D Bench", Paragraph("100,000 exact-Welch-PSD 100-ft trajectories + CFD-anchored Flatline/Apex benchmark (tau<sub>aero</sub> = 7.5 s)", styles["Cell"])],
-        ["Cinema TRUE 1:1 H.264 Videos", Paragraph("4 dual-plane 30 FPS flow visualizations (599 frames each, exact 1:1 spatial aspect ratio)", styles["Cell"])],
+        ["6-DoF MC, 2D Bench & Hookshot", Paragraph("100k exact-Welch-PSD trajectories + Flatline/Apex benchmark + 90-deg hookshot bunker-snapshot analysis", styles["Cell"])],
+        ["Cinema TRUE 1:1 H.264 Videos", Paragraph("5 TRUE 1:1 flow movies: 4 dual-plane vortex/spin renders + 4-way 20 psig compressible muzzle-blast video", styles["Cell"])],
         ["Living Open Repository", Paragraph("https://github.com/rkenaley/paintball-ballistics-cfd", styles["Cell"])],
     ], col_widths=[2.05 * inch, 5.05 * inch], styles=styles, font_sz=7.5)
     story.append(summary_tbl)
@@ -192,12 +194,13 @@ def main():
         f"unconverged stationary-bore Wave 5A air bearing, 4.2× inflated wake-wandering formula, invented 4,000 RPM rub inputs, "
         f"frozen-geometry Wave 4 spin, Wave 2 seam prism collapse, and OpenFOAM GCI non-monotonicity). After fixing the broken models "
         f"via 15 Rev 2 re-runs, the physically grounded 100-ft dispersion picture matches real-world bench-rest paintball data:<br/><br/>"
-        f"<b>1. Matched, round, low-seam paint + clean bore fit truly IS king — NOT because muzzle blast dominates, but because "
-        f"light 3.0 g spheres amplify tiny steady forces enormously:</b> Over 100 ft, every <b>0.010</b> of steady lateral coefficient "
-        f"C<sub>lat</sub> bends a shot <b>~10.4 inches</b>. In realistic tournament play (CEP50 = <b>{s_tourn['cep50_in']:.1f}\"</b>, "
-        f"R95 = <b>{s_tourn['r95_in']:.1f}\"</b>), <b>paint geometry defects ({s_tourn['var_share_pct']['paint_defects']:.0f}% of variance)</b> "
-        f"and <b>random bore-contact Magnus spin ({s_tourn['var_share_pct']['spin_magnus']:.0f}%)</b> jointly drive ~89% of flyer variance "
-        f"(even 500–1,000 RPM of uneven barrel rub curves a ball 6–12\" at 100 ft, and zero-rub bad paint hooks 9–16\" from static seams/dimples!).<br/>"
+        f"<b>1. Paint quality (roundness, low seam, full fill) &amp; zero-pinch launch consistency truly ARE king — with a crucial overbore nuance:</b> "
+        f"Over 100 ft, every <b>0.010</b> of steady lateral coefficient C<sub>lat</sub> bends a 3.0 g sphere <b>~10.4 inches</b>. In realistic tournament play "
+        f"(CEP50 = <b>{s_tourn['cep50_in']:.1f}\"</b>, R95 = <b>{s_tourn['r95_in']:.1f}\"</b>), paint geometry defects ({s_tourn['var_share_pct']['paint_defects']:.0f}%) "
+        f"and random bore-contact Magnus spin ({s_tourn['var_share_pct']['spin_magnus']:.0f}%) drive ~89% of flyer variance. Crucially, while bore-matching "
+        f"minimizes blowby on idealized uniform paint, real batch OD variance (±0.004–0.008\") turns tight bore-matching/underboring into asymmetric pinch friction "
+        f"('wingers'). As RNTLEE's empirical tests and our Wave 5A v2 moving-bore CFD both suggest, a <b>self-centering overbore air bearing</b> (or compliant sabot) "
+        f"paired with massive downstream porting often outperforms tight static clamping on real variable paint.<br/>"
         f"<b>2. How much is muzzle blast? Secondary in raw variance ({s_tourn['var_share_pct']['muzzle_blast']:.1f}–{s_field['var_share_pct']['muzzle_blast']:.1f}%), "
         f"important ONLY once paint &amp; rub are solved:</b> Fixed zero-transpiration compressible 3D blast simulations (Wave 5B v2 at crown emergence "
         f"x = +0.60 D, e = 0.15 mm) prove unported 40 psig smoothbore blast imparts <b>{b_sm40['dv_lat_vec_fps']:.3f} fps</b> lateral kick "
@@ -420,7 +423,29 @@ def main():
              styles, max_h_in=3.80)
     _add_fig(story, "w4_seam_x_spin_dashboard_rpm.png",
              "Figure 6. Wave 4 defect × swirling-wall shear study in physical RPM, explicitly labeled as a frozen-geometry wall-shear approximation.",
-             styles, max_h_in=3.80)
+             styles, max_h_in=3.45)
+
+    story.append(Paragraph("5.1 Low-Spin Wake Lock-In, Anti-Magnus Spin-Damping Proof &amp; Fastball Horizontal/Vertical Anisotropy", styles["H2"]))
+    story.append(Paragraph(
+        "Three deeper fluid-mechanics diagnostics extracted directly from the Wave 3 OpenFOAM WALE &amp; GPU LBM time series clarify spin dynamics:<br/>"
+        "• <b>Smooth-Sphere Anti-Magnus Cannot Self-Amplify Spin (Geometric + Shear Proof):</b> On a centered smooth sphere, every pressure force "
+        "passes radially through center O (<b>r × dF<sub>p</sub> = 0</b> identically), so pressure exerts zero torque regardless of wake asymmetry. Only wall shear "
+        "torques the ball — and in the inverse-Magnus regime, early turbulent transition occurs on the <i>advancing</i> hemisphere (where shear opposes rotation, "
+        "with 3–5× higher turbulent C<sub>f</sub>), <i>increasing</i> braking torque! OpenFOAM WALE confirms strictly resistive damping across all inverse-Magnus cases: "
+        "C<sub>m</sub>/Ω* = <b>-0.00625</b> (5.9 kRPM) → <b>-0.00598</b> (11.7 kRPM) → <b>-0.00568</b> (24.4 kRPM) → <b>-0.00508</b> (39.1 kRPM) — "
+        "+23% stronger braking right at low-spin anti-Magnus onset. (See Section 8.1 for how adding a &gt;0.13 mm CoM offset flips this into positive flutter!)<br/>"
+        "• <b>Low-Spin Azimuthal Lock-In (1.9–10 kRPM):</b> Even without spin amplification, tiny spin breaks the wake's O(2) azimuthal symmetry: directional "
+        "resultant length jumps <b>11×</b> at 1,955 RPM transverse (R<sub>dir</sub> = 0.035 → 0.401) and <b>5×</b> at 9,770 RPM axial (0.183), doubling "
+        "low-frequency lateral power (0.00051 → 0.00112) before forced helical precession breaks lock-in past 24–39 kRPM.<br/>"
+        "• <b>Fastball Horizontal vs. Vertical Accuracy Anisotropy:</b> Pure wake wandering under high backspin (≥14.7 kRPM) actually collapses <b>3.5× vertically</b> "
+        "(1σ<sub>V</sub>: 1.92\" → 0.53–0.64\") but only <b>1.6× horizontally</b> (1σ<sub>H</sub>: 2.18\" → 1.14–1.38\"), because the pinned twin trailing vortices "
+        "still oscillate side-to-side along the spin axis (confirmed by both GPU LBM σ<sub>H</sub>/σ<sub>V</sub> = 2.1–2.5× and OpenFOAM WALE 1.65–1.77×). "
+        "In real shooting at Flatline spin (5.8 kRPM effective, +79\" lift @ 100 ft), ±10% RPM jitter + ±5 fps velocity jitter project 100% vertically "
+        "(producing a tall <b>7.6\" vertical vs. 2.2–3.2\" horizontal oval</b> at 1–2° cant). Just 1° of cant adds 1.38\" horizontally — erasing the modest "
+        "0.49\" pure-wake horizontal dip (2.18\" → 1.69\") vs. clean 0-rpm launch, though controlled backspin still narrows horizontal groups relative to a "
+        "<i>dirty</i> smoothbore throwing random ±500–1,000 RPM side-spin.",
+        styles["Body"],
+    ))
     story.append(PageBreak())
 
     # =========================================================================
@@ -487,10 +512,33 @@ def main():
     ))
     _add_fig(story, "w5_muzzle_blast_dashboard.png",
              "Figure 7. Audited Wave 5 v2 dashboard: converged moving-bore air bearing (with mass imbalance audit), zero-transpiration crown muzzle blast, peak jet force &amp; shell spin impulse, and 3-rail friction sizing.",
-             styles, max_h_in=3.80)
+             styles, max_h_in=3.55)
+    _add_fig(story, "w5_muzzle_blast_movie_verify.png",
+             "Figure 8. Synchronized 4-way compressible muzzle-blast movie frame (t = 36 us, matched 20 psig, TRUE 1:1 mm scale) contrasting Unported Smoothbore, Standard Ported (4 supersonic side-jets), 3-Rail Open Cage (upstream venting, 0.00 N on ball), and Rear Push-Cup Sabot (radial umbrella shield). Full 24 FPS H.264 movie: videos/04_muzzle_blast_4way_20psig.mp4.",
+             styles, max_h_in=3.45)
+
+    story.append(Paragraph("6.3 Bore-Match vs. Overbore Air Bearing Reconciliation (RNTLEE &amp; Empirical Static-Rails 'Wingers')", styles["H2"]))
+    story.append(Paragraph(
+        "A vital engineering distinction separates <i>idealized uniform-paint bore matching</i> from <i>real-world variable-paint shooting</i>. "
+        "Theoretical bore-matching assumes zero paint diameter variance so tight clearance eliminates lateral bounce without dry wall pinch. "
+        "In practice, paintball batches span ±0.004–0.008\" (±0.10–0.20 mm) in diameter plus 1–5% ovality and raised weld seams. When a nominally "
+        "'matched' bore or static rail clamps an oversized/oval ball (strong underbore), <b>unequal wall-pinch friction</b> on seams and lobes imparts "
+        "violent uncontrolled transverse spin (500–2,000+ RPM) and exit tilt — producing erratic 'wingers' that completely overpower muzzle blast. "
+        "This reconciles two landmark empirical observations with our Wave 5A/5B v2 CFD:<br/>"
+        "• <b>Self-Centering Overbore Air Bearing (RNTLEE Overbore Advantage):</b> In Wave 5A v2, widening radial overbore from ΔD = +0.50 mm to "
+        "<b>+1.00 mm (+0.039\")</b> actually <i>increased</i> Lomakin aerodynamic centering from -0.157 N to <b>-0.262 N (8.9× ball weight)</b> — "
+        "and 6 longitudinal air flutes boosted centering another +20.4% — all with zero risk of dry ovality/seam pinch! On variable paint, a "
+        "self-centering overbore paired with massive downstream porting simultaneously avoids friction wingers and strips residual blast gas.<br/>"
+        "• <b>Compliant Sabot Isolation (RNTLEE Tissue-Paper Sabot):</b> A lightweight compliant sabot (or tissue-paper patch) attacks all four "
+        "launch-point error vectors at once: (1) isolates asymmetric shell-seam/ovality friction from the bore wall, (2) centers variable-OD paint "
+        "onto a repeatable exit trajectory vector, (3) suppresses launch wobble, and (4) physically shields the rear hemisphere from muzzle blast "
+        "(Wave 5B v2: 6.7× lower axial blast force). True launch consistency requires controlling all four simultaneously: <b>initial vector, spin, "
+        "wobble, and blast venting</b>.",
+        styles["Body"],
+    ))
 
     story.append(Paragraph(
-        f"<b>6.3 CFD-Anchored 2D Magnus Trajectory Benchmark (Tippmann Flatline vs. Empire Apex, tau<sub>aero</sub> = 7.5 s):</b> "
+        f"<b>6.4 CFD-Anchored 2D Magnus Trajectory Benchmark (Tippmann Flatline vs. Empire Apex, tau<sub>aero</sub> = 7.5 s):</b> "
         f"Using OpenFOAM Wave 3's measured aerodynamic spin-down time constant (tau<sub>aero</sub> = 6.4–9.4 s, modeled as 7.5 s) and Gate 0's 600 cP liquid-fill curves: "
         f"exact gravity hover at 290 fps requires only C<sub>L</sub> = 0.0263 (<b>{traj['hover_rpm_solid_at_290fps']:.0f} RPM</b> solid). "
         f"To achieve a 250-ft flat trajectory, the 4 ms curved Tippmann Flatline requires <b>{traj['flatline_4ms_barrel_600cP']['muzzle_rpm_for_250ft_range']:,.0f} RPM</b> "
@@ -500,8 +548,8 @@ def main():
         styles["Body"],
     ))
     _add_fig(story, "w6_2d_magnus_flatline_apex.png",
-             "Figure 8. CFD-anchored 2D Magnus trajectory benchmark (600 cP Newtonian fill, tau<sub>aero</sub> = 7.5 s) contrasting Flatline (6.8 kRPM) vs. Apex (18.0 kRPM) for 250-ft range.",
-             styles, max_h_in=3.65)
+             "Figure 9. CFD-anchored 2D Magnus trajectory benchmark (600 cP Newtonian fill, tau<sub>aero</sub> = 7.5 s) contrasting Flatline (6.8 kRPM) vs. Apex (18.0 kRPM) for 250-ft range.",
+             styles, max_h_in=3.45)
     story.append(PageBreak())
 
     # =========================================================================
@@ -533,15 +581,16 @@ def main():
         ])
     story.append(_styled_table(tbl_mc, col_widths=[2.35*inch, 0.66*inch, 0.66*inch, 0.72*inch, 0.76*inch, 0.65*inch, 0.68*inch, 0.62*inch], styles=styles, font_sz=7.1))
     _add_fig(story, "w6_accuracy_variance_waterfall.png",
-             "Figure 9. Audited Wave 6 v2 synthesis: (A) realistic 100-ft CEP50/R95 ranking; (B) exact 5-component variance attribution; (C) TRUE 1:1 target clouds; (D) the 0.35° axial-rifling alignment wall.",
+             "Figure 10. Audited Wave 6 v2 synthesis: (A) realistic 100-ft CEP50/R95 ranking; (B) exact 5-component variance attribution; (C) TRUE 1:1 target clouds; (D) the 0.35° axial-rifling alignment wall.",
              styles, max_h_in=3.95)
 
     _callout(
         story,
         "FINAL AUDITED ENGINEERING DESIGN PRESCRIPTION (PRIORITIZED BY REAL 100-FT VARIANCE)",
-        f"<b>Priority 1 — Paint Quality &amp; Bore-to-Paint Fit (Largest Real-World Lever, ~75–90% of Field/Tournament Variance):</b> "
-        f"Roundness (AR &lt; 1.015), minimal seam height (&lt; 40–50 µm), zero shipping dimples, consistent shell mass, and clean bore-size matching "
-        f"simultaneously eliminate steady Seam-Shifted Wake hooks, erratic oblong drag scatter, vertical chrony stringing, AND uneven barrel-wall rub. "
+        f"<b>Priority 1 — Paint Quality &amp; Zero-Pinch Bore Fit (Largest Real-World Lever, ~75–90% of Field/Tournament Variance):</b> "
+        f"Roundness (AR &lt; 1.015), minimal seam height (&lt; 40–50 µm), zero shipping dimples, full bubble-free fill, consistent shell mass, and "
+        f"zero-pinch bore clearance (tight match on ultra-uniform paint, or self-centering fluted overbore / compliant sabot on variable-OD paint to avoid "
+        f"underbore friction 'wingers') simultaneously eliminate Seam-Shifted Wake hooks, oblong drag scatter, chrony stringing, AND uneven barrel-wall rub. "
         f"Because a 3.0 g sphere curves ~10.4\" per 0.010 C<sub>lat</sub>, even 500–1,000 RPM of random bore-rub spin destroys accuracy.<br/>"
         f"<b>Priority 2 — Clean, Zero-Rub Launch &amp; Low-Pressure Open Venting (Unlocks Sub-3.5\" CEP50 Precision):</b> "
         f"Once shooting matched tournament paint, eliminating accidental rub + replacing high-pressure unported crowns with a low-pressure valve "
@@ -574,9 +623,94 @@ def main():
         "across clean vs. fouled barrels and bore-match ratios.",
         styles["Body"],
     ))
+    story.append(PageBreak())
+
+    # =========================================================================
+    # SECTION 8: ADVANCED EXTENSIONS — PARTIAL FILL CoM, FLUTTER & 90-DEG HOOKSHOT
+    # =========================================================================
+    story.append(Paragraph("8. Advanced Physics Extensions: Partial-Fill CoM Wobble, Flutter &amp; 90° Hookshots", styles["H1"]))
+
+    story.append(Paragraph("8.1 Partially Filled Paintballs: Off-Center CoM, Rayleigh–Taylor Slosh &amp; Anti-Magnus Flutter", styles["H2"]))
+    story.append(Paragraph(
+        "A headspace air bubble inside a .68\" shell (R<sub>i</sub> = 8.0 mm, 0.60 g shell, 2.40 g full PEG fill) shifts the Center of Mass G away from "
+        "the geometric isocenter O by eccentricity e. Because aerodynamic pressure drag (F<sub>D,0</sub> = 0.551 N → <b>18.7–20.3 g</b> launch deceleration) "
+        "acts strictly through O, even a modest bubble generates larger torques than shell ovality or weld seams:",
+        styles["Body"],
+    ))
+    cell_c = ParagraphStyle("CellC", parent=styles["Cell"], alignment=1)
+    bub_rows = [
+        ["Air Bubble Vol %", "Cap Depth<br/>h [mm]", "Total Mass<br/>[g]", "CoM Offset<br/>e [mm]", "e / R<sub>o</sub><br/>[%]",
+         "Max Drag Torque<br/>F<sub>D</sub>·e [N·m]", "Pendulum Freq<br/>f<sub>pend</sub> [Hz]", "Free Breech Impulse<br/>(10% Wall Slip)"],
+        ["2%", "1.34", "2.95", "0.116", "1.3%", Paragraph("6.37 × 10<sup>-5</sup>", cell_c), "4.3 Hz", "3,270 (327) RPM"],
+        ["5%", "2.17", "2.88", "0.274", "3.2%", Paragraph("1.51 × 10<sup>-4</sup>", cell_c), "6.7 Hz", "7,750 (775) RPM"],
+        ["10%", "3.13", "2.76", "0.518", "6.0%", Paragraph("2.85 × 10<sup>-4</sup>", cell_c), "9.4 Hz", "14,640 (1,464) RPM"],
+        ["15%", "3.91", "2.64", "0.744", "8.6%", Paragraph("4.10 × 10<sup>-4</sup>", cell_c), "11.5 Hz", "21,060 (2,106) RPM"],
+        ["25%", "5.22", "2.40", "1.160", "13.4%", Paragraph("6.40 × 10<sup>-4</sup>", cell_c), "15.0 Hz", "32,830 (3,283) RPM"],
+    ]
+    story.append(_styled_table(bub_rows, col_widths=[0.82*inch, 0.72*inch, 0.72*inch, 0.80*inch, 0.66*inch, 1.15*inch, 0.90*inch, 1.33*inch], styles=styles, font_sz=7.1))
+    story.append(Spacer(1, 4))
+    story.append(Paragraph(
+        "• <b>180° Acceleration Reversal (Tail-Heavy Exit &amp; 20 g Rayleigh–Taylor Inversion):</b> Sitting in the breech (1 g), the bubble floats to the top, "
+        "so bolt/air acceleration (~1,000–3,000 g) through O imparts an immediate breech kick-off torque (even 10% slip before wall contact = 775–1,464 RPM of wall-slam spin). "
+        "Barrel acceleration slams dense liquid to the rear and pushes the bubble to the nose, so the ball exits <i>tail-heavy</i> (G behind O). At muzzle exit, 19–20 g "
+        "drag reverses effective gravity: low-viscosity fills undergo a ~6.5 ms Rayleigh–Taylor inversion (2–6 ft past the muzzle), whereas thick/gelled fills experience "
+        "an unstable overturning torque (2.85 × 10<sup>-4</sup> N·m at 10% bubble = <b>1.5× an AR = 1.03 oblong, 27× a 100 µm seam</b>) that flips the shell 180° (~1,100 RPM mid-flip).<br/>"
+        "• <b>1,450 RPM Centrifugal Crossover &amp; Slosh Nutation:</b> Above ~1,450 RPM (where ω<sup>2</sup> R<sub>i</sub> = a<sub>drag</sub>; Flatline 6.8 kRPM = ~420 g), "
+        "centrifugal force pins liquid to the equator and collapses the bubble into a central axial core; below 1,450 RPM, drag pools liquid at the nose. "
+        "Meanwhile, dissipative internal slosh drives Stewartson–Wedemeyer (Explorer 1) nutation growth, easily pushing spin tilt past the 0.35° Magnus wall.<br/>"
+        "• <b>Anti-Magnus Positive-Feedback Flutter Theorem:</b> Once a thick/stuck bubble (or uneven shell wall) settles nose-heavy (r<sub>G→O</sub> = -e <b>e</b><sub>x</sub>), "
+        "anti-Magnus downward lift pushes the tail <i>down</i> under backspin — pitching the nose <i>up</i> in the SAME direction as rotation! Linearized pitch oscillation "
+        "I (d<sup>2</sup>θ/dt<sup>2</sup>) + (c<sub>visc</sub> - e q A |dC<sub>L</sub>/dω|) (dθ/dt) + (e F<sub>D</sub>) θ = 0 loses stability (Hopf flutter) whenever "
+        "<b>e / D &gt; |C<sub>m</sub>| / |C<sub>L</sub>| ≈ 0.75% (e &gt; 0.13 mm)</b> from OpenFOAM WALE (|C<sub>L</sub>|/|C<sub>m</sub>| = 134 at Ω* = 0.06). "
+        "Just a <b>~2.5% stuck bubble</b> triggers negative aerodynamic damping (2.1–4.0× viscous damping at 5–10% bubble)!",
+        styles["Body"],
+    ))
+
+    story.append(PageBreak())
+    story.append(Paragraph("8.2 90°-Tilted Fastball ('Hookshot') — Can Lateral Magnus Curve Win Bunker Snapshot Wars?", styles["H2"]))
+    if hook:
+        m_hk = hook["matrix"]
+        hk_rows = [[
+            "90°-Tilted Spin<br/>(Effective Solid)", "40 ft Reach<br/>(4 ft Behind)", "60 ft Reach<br/>(4 ft Behind)",
+            "80 ft Reach<br/>(Angle / Bow)", "100 ft Reach<br/>(Angle / Bow)", "80 ft Corner<br/>1σ (±10% RPM)", "80 ft Bunker<br/>Clip @ 2\" Clr"
+        ]]
+        for lbl, short in [
+            ("0 RPM (Straight)", "0 RPM (Straight)"),
+            ("3,000 RPM (Gentle Hook)", "3,000 RPM (Gentle)"),
+            ("5,755 RPM (Flatline 90°)", "5,755 RPM (Flatline)"),
+            ("10,000 RPM (High Apex 90°)", "10,000 RPM (Apex)"),
+            ("14,660 RPM (Wake-Locked 90°)", "14,660 RPM (Locked)"),
+        ]:
+            r40, r60, r80, r100 = m_hk[lbl]["40"], m_hk[lbl]["60"], m_hk[lbl]["80"], m_hk[lbl]["100"]
+            hk_rows.append([
+                short,
+                f"{r40['reach_behind_in']:+.1f}\"",
+                f"{r60['reach_behind_in']:+.1f}\"",
+                f"{r80['reach_behind_in']:+.1f}\" ({r80['inward_angle_deg']:.1f}° / {r80['max_bow_ft']:.1f} ft)",
+                f"{r100['reach_behind_in']:+.1f}\" ({r100['inward_angle_deg']:.1f}° / {r100['max_bow_ft']:.1f} ft)",
+                f"±{r80['sig_corner_tot_in']:.1f}\"",
+                f"{r80['p_clip_at_2in_clr_pct']:.1f}%",
+            ])
+        story.append(_styled_table(hk_rows, col_widths=[1.32*inch, 0.80*inch, 0.80*inch, 1.32*inch, 1.34*inch, 0.78*inch, 0.74*inch], styles=styles, font_sz=6.9))
+        story.append(Spacer(1, 3))
+    story.append(Paragraph(
+        "<b>Tactical Verdict on Bunker Snapshot Wars:</b> Rotating a fastball 90° sideways delivers genuine late-breaking horizontal curvature (4.1–15.3 ft free curve "
+        "at 80–100 ft), <b>but loses close-to-mid snapshot duels (40–60 ft) and single-shot corner shaves</b> for three exact reasons: "
+        "(1) <i>Tight bunker hugging limits short-range reach:</i> grazing 2\" outside a 40–60 ft bunker corner only yields <b>-0.9\" to +2.6\"</b> of inward reach 4 ft "
+        "behind the corner (barely a goggle edge); (2) <i>±10% RPM jitter converts straight into bunker clips:</i> tilting 90° rotates vertical stringing horizontally across "
+        "the bunker face (σ<sub>corner</sub> = 4.7–7.9\" at 80 ft → <b>34–40% bunker-clip rate</b> at 2\" clearance; aiming +1.5σ safely outside pushes net behind-bunker "
+        "reach negative on every spin rate!); and (3) <i>gravity compensation vanishes</i> (-26\" to -46\" drop returns at 80–100 ft, plus 2–4 ft of required lateral bow). "
+        "<b>Where 90° Hookshots DO Win:</b> Against <i>stationary/pinned targets at 80–120 ft</i> — especially targets standing well behind intermediate mid-field cover "
+        "(where mid-flight bow reaches <b>2.6–6.3 ft</b>!) or when firing high-ROF streams at 10–14.7 kRPM (+4.6\" to +9.4\" reach 4 ft behind cover, accepting ~40% corner "
+        "clips so the remaining 60% bend into space a straight shot geometrically cannot reach).",
+        styles["Body"],
+    ))
+    _add_fig(story, "w6_hookshot_bunker_war.png",
+             "Figure 11. 90°-tilted fastball ('hookshot') bunker-snapshot analysis: (A) top-down 80-ft grazing trajectories with ±10% RPM jitter band; (B) TRUE 1:1 corner close-up; (C) behind-bunker reach vs. range (ideal 2\" shave vs. safe +1.5σ aim); (D) corner-clip probability &amp; Time-of-Flight.",
+             styles, max_h_in=3.85)
 
     doc.build(story, onFirstPage=_header_footer, onLaterPages=_header_footer)
-    print(f"[MONOGRAPH REV2 POLISHED OK] {OUT_PDF} ({OUT_PDF.stat().st_size / 1e6:.2f} MB)", flush=True)
+    print(f"[MONOGRAPH REV3 POLISHED OK] {OUT_PDF} ({OUT_PDF.stat().st_size / 1e6:.2f} MB)", flush=True)
 
 
 if __name__ == "__main__":

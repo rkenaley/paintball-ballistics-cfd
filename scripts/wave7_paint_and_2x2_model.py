@@ -264,24 +264,39 @@ def main():
                 "Fy_N": round(fy, 4), "k_N_mm": round(-fy / ecc, 3), "Q_L_s": round(q, 3),
                 "imb_pct": v["flux"]["mass_imbalance_pct"],
             })
-    # New Wave 7A matched e=0.15 mm optimization points
+    # Override Wave 7A dD=0.75 e=0.15 points with CONVERGED 1,000-iter Wave 7C means (zero hand-waving!)
+    w7c_p = REPORT_DIR / "wave7c_lomakin_summary.json"
+    w7c = json.loads(w7c_p.read_text(encoding="utf-8")) if w7c_p.exists() else {}
+    w7c_map = {r["key"]: r for r in w7c.get("flute_recheck_1000iter", [])}
+    conv_key_map = {
+        "w7a_smooth_d075_e15": "w7c_smooth_d075_e15_1000",
+        "w7a_flute6_h025_d075_e15": "w7c_flute6_d075_e15_1000",
+        "w7a_flute12_h020_d075_e15": "w7c_flute12_d075_e15_1000",
+    }
     for key, lbl in [
-        ("w7a_smooth_d075_e15",       "Smooth +0.75mm"),
+        ("w7a_smooth_d075_e15",       "Smooth +0.75mm (1k)"),
         ("w7a_smooth_d100_e15",       "Smooth +1.00mm"),
         ("w7a_smooth_d150_e15",       "Smooth +1.50mm"),
-        ("w7a_flute6_h025_d075_e15",  "6-Flute (0.25mm) +0.75"),
-        ("w7a_flute12_h020_d075_e15", "12-Flute (0.20mm) +0.75"),
+        ("w7a_flute6_h025_d075_e15",  "6-Flute (0.25mm) +0.75 (1k)"),
+        ("w7a_flute12_h020_d075_e15", "12-Flute (0.20mm) +0.75 (1k)"),
     ]:
         if key in w7a and w7a[key].get("status") == "done":
             v = w7a[key]
-            fy = v["forces"]["Fy_tail_mean_N"]
+            ck = conv_key_map.get(key)
+            if ck and ck in w7c_map:
+                fy = w7c_map[ck]["Fy"]
+                q = w7c_map[ck]["Q"]
+                imb = w7c_map[ck]["imb"]
+            else:
+                fy = v["forces"]["Fy_tail_mean_N"]
+                q = abs(v["flux"]["outletFlux"]) * 1000.0
+                imb = v["flux"]["mass_imbalance_pct"]
             ecc = v["ecc_mm"]
-            q = abs(v["flux"]["outletFlux"]) * 1000.0
             ab_points.append({
                 "key": key, "label": lbl, "dD_mm": v["dD_mm"], "ecc_mm": ecc,
                 "n_flutes": v["n_flutes"], "flute_d_mm": v["flute_depth_mm"],
                 "Fy_N": round(fy, 4), "k_N_mm": round(-fy / ecc, 3), "Q_L_s": round(q, 3),
-                "imb_pct": v["flux"]["mass_imbalance_pct"],
+                "imb_pct": imb,
             })
 
     # Pick practical air-efficient zero-pinch fluted optimum (dD >= 0.75 mm, Q <= 4.2 L/s!)
@@ -453,12 +468,12 @@ def main():
     # Explicit clean leader-arrow positions so ZERO annotations overlap in the Q=3.5-4.0 L/s cluster!
     label_pos = {
         "w5av2_smooth_d050_e15_mov":  (1.25, 0.72, "center"),
-        "w7a_smooth_d075_e15":        (2.55, 0.58, "center"),
+        "w7a_smooth_d075_e15":        (2.45, 0.70, "center"),
         "w5av2_fluted6_d050_e15_mov": (1.85, 1.56, "center"),
-        "w7a_flute12_h020_d075_e15":  (4.05, 1.66, "center"),
-        "w7a_smooth_d100_e15":        (5.05, 1.15, "left"),
-        "w5av2_smooth_d100_e25_mov":  (5.05, 0.88, "left"),
-        "w7a_flute6_h025_d075_e15":   (5.05, 0.60, "left"),
+        "w7a_flute6_h025_d075_e15":   (4.15, 1.66, "center"),
+        "w7a_smooth_d100_e15":        (5.05, 1.24, "left"),
+        "w5av2_smooth_d100_e25_mov":  (5.05, 0.96, "left"),
+        "w7a_flute12_h020_d075_e15":  (5.05, 0.62, "left"),
         "w7a_smooth_d150_e15":        (6.45, 1.66, "center"),
     }
     for p in ab_points:

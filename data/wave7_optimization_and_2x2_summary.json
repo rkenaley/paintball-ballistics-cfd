@@ -38,15 +38,15 @@
     },
     {
       "key": "w7a_smooth_d075_e15",
-      "label": "Smooth +0.75mm",
+      "label": "Smooth +0.75mm (1k)",
       "dD_mm": 0.75,
       "ecc_mm": 0.15,
       "n_flutes": 0,
       "flute_d_mm": 0.0,
-      "Fy_N": -0.1474,
-      "k_N_mm": 0.983,
+      "Fy_N": -0.1482,
+      "k_N_mm": 0.988,
       "Q_L_s": 2.654,
-      "imb_pct": 0.002
+      "imb_pct": 0.004
     },
     {
       "key": "w7a_smooth_d100_e15",
@@ -74,40 +74,40 @@
     },
     {
       "key": "w7a_flute6_h025_d075_e15",
-      "label": "6-Flute (0.25mm) +0.75",
+      "label": "6-Flute (0.25mm) +0.75 (1k)",
       "dD_mm": 0.75,
       "ecc_mm": 0.15,
       "n_flutes": 6,
       "flute_d_mm": 0.25,
-      "Fy_N": -0.1335,
-      "k_N_mm": 0.89,
-      "Q_L_s": 3.91,
-      "imb_pct": 0.016
+      "Fy_N": -0.1937,
+      "k_N_mm": 1.292,
+      "Q_L_s": 3.83,
+      "imb_pct": 0.014
     },
     {
       "key": "w7a_flute12_h020_d075_e15",
-      "label": "12-Flute (0.20mm) +0.75",
+      "label": "12-Flute (0.20mm) +0.75 (1k)",
       "dD_mm": 0.75,
       "ecc_mm": 0.15,
       "n_flutes": 12,
       "flute_d_mm": 0.2,
-      "Fy_N": -0.1634,
-      "k_N_mm": 1.089,
-      "Q_L_s": 3.64,
-      "imb_pct": 0.003
+      "Fy_N": -0.0881,
+      "k_N_mm": 0.587,
+      "Q_L_s": 3.584,
+      "imb_pct": 0.018
     }
   ],
   "best_zero_pinch_air_bearing": {
-    "key": "w7a_flute12_h020_d075_e15",
-    "label": "12-Flute (0.20mm) +0.75",
+    "key": "w7a_flute6_h025_d075_e15",
+    "label": "6-Flute (0.25mm) +0.75 (1k)",
     "dD_mm": 0.75,
     "ecc_mm": 0.15,
-    "n_flutes": 12,
-    "flute_d_mm": 0.2,
-    "Fy_N": -0.1634,
-    "k_N_mm": 1.089,
-    "Q_L_s": 3.64,
-    "imb_pct": 0.003
+    "n_flutes": 6,
+    "flute_d_mm": 0.25,
+    "Fy_N": -0.1937,
+    "k_N_mm": 1.292,
+    "Q_L_s": 3.83,
+    "imb_pct": 0.014
   },
   "wave7b_porting_curve": [
     {
@@ -205,29 +205,29 @@
       }
     },
     "Q2_BadPaint_GoodBarrel": {
-      "cep50_in": 8.77,
-      "r95_in": 20.07,
-      "rms_r_in": 11.21,
+      "cep50_in": 8.86,
+      "r95_in": 20.27,
+      "rms_r_in": 11.33,
       "pinch_rate_pct": 1.3,
-      "mean_rub_rpm_eff": 13.0,
-      "p95_rub_rpm_eff": 29.0,
+      "mean_rub_rpm_eff": 10.0,
+      "p95_rub_rpm_eff": 23.0,
       "var_in2": {
-        "seam": 73.45,
-        "sphericity_dimple": 23.26,
-        "bore_rub_pinch": 0.06,
+        "seam": 75.64,
+        "sphericity_dimple": 23.85,
+        "bore_rub_pinch": 0.04,
         "fill_bubble_visc": 17.38,
         "muzzle_blast": 0.0,
         "weight_chrony": 2.76,
-        "wake_chaos": 8.9
+        "wake_chaos": 8.89
       },
       "var_share_pct": {
-        "seam": 58.4,
-        "sphericity_dimple": 18.5,
+        "seam": 58.8,
+        "sphericity_dimple": 18.6,
         "bore_rub_pinch": 0.0,
-        "fill_bubble_visc": 13.8,
+        "fill_bubble_visc": 13.5,
         "muzzle_blast": 0.0,
-        "weight_chrony": 2.2,
-        "wake_chaos": 7.1
+        "weight_chrony": 2.1,
+        "wake_chaos": 6.9
       }
     },
     "Q3_GoodPaint_BadBarrel": {
@@ -258,28 +258,28 @@
     },
     "Q4_GoodPaint_GoodBarrel": {
       "cep50_in": 2.56,
-      "r95_in": 5.49,
+      "r95_in": 5.5,
       "rms_r_in": 3.35,
       "pinch_rate_pct": 0.0,
-      "mean_rub_rpm_eff": 9.0,
-      "p95_rub_rpm_eff": 23.0,
+      "mean_rub_rpm_eff": 8.0,
+      "p95_rub_rpm_eff": 18.0,
       "var_in2": {
-        "seam": 0.66,
-        "sphericity_dimple": 2.01,
-        "bore_rub_pinch": 0.02,
+        "seam": 0.67,
+        "sphericity_dimple": 2.05,
+        "bore_rub_pinch": 0.01,
         "fill_bubble_visc": 0.02,
         "muzzle_blast": 0.0,
         "weight_chrony": 0.48,
-        "wake_chaos": 8.04
+        "wake_chaos": 8.03
       },
       "var_share_pct": {
-        "seam": 5.9,
-        "sphericity_dimple": 17.9,
-        "bore_rub_pinch": 0.2,
+        "seam": 6.0,
+        "sphericity_dimple": 18.2,
+        "bore_rub_pinch": 0.1,
         "fill_bubble_visc": 0.1,
         "muzzle_blast": 0.0,
         "weight_chrony": 4.2,
-        "wake_chaos": 71.7
+        "wake_chaos": 71.4
       }
     }
   },
@@ -313,80 +313,80 @@
     },
     {
       "step": "2. +Fluted Overbore Air Bearing (Zero Pinch)",
-      "cep50_in": 8.9,
-      "r95_in": 20.42,
-      "rms_r_in": 11.39,
+      "cep50_in": 8.98,
+      "r95_in": 20.7,
+      "rms_r_in": 11.51,
       "pinch_rate_pct": 1.4,
-      "mean_rub_rpm_eff": 13.0,
-      "p95_rub_rpm_eff": 29.0,
+      "mean_rub_rpm_eff": 10.0,
+      "p95_rub_rpm_eff": 23.0,
       "var_in2": {
-        "seam": 73.64,
-        "sphericity_dimple": 23.26,
-        "bore_rub_pinch": 0.06,
+        "seam": 75.83,
+        "sphericity_dimple": 23.84,
+        "bore_rub_pinch": 0.05,
         "fill_bubble_visc": 17.1,
         "muzzle_blast": 2.01,
         "weight_chrony": 3.88,
-        "wake_chaos": 9.17
+        "wake_chaos": 9.16
       },
       "var_share_pct": {
-        "seam": 57.0,
-        "sphericity_dimple": 18.0,
+        "seam": 57.5,
+        "sphericity_dimple": 18.1,
         "bore_rub_pinch": 0.0,
-        "fill_bubble_visc": 13.2,
-        "muzzle_blast": 1.6,
-        "weight_chrony": 3.0,
-        "wake_chaos": 7.1
+        "fill_bubble_visc": 13.0,
+        "muzzle_blast": 1.5,
+        "weight_chrony": 2.9,
+        "wake_chaos": 6.9
       }
     },
     {
       "step": "3. +Massive Porting & 20 psig Valve (Blast Strip)",
-      "cep50_in": 8.66,
-      "r95_in": 20.01,
-      "rms_r_in": 11.2,
+      "cep50_in": 8.74,
+      "r95_in": 20.21,
+      "rms_r_in": 11.32,
       "pinch_rate_pct": 1.3,
-      "mean_rub_rpm_eff": 12.0,
-      "p95_rub_rpm_eff": 30.0,
+      "mean_rub_rpm_eff": 10.0,
+      "p95_rub_rpm_eff": 24.0,
       "var_in2": {
-        "seam": 72.98,
-        "sphericity_dimple": 23.37,
-        "bore_rub_pinch": 0.05,
+        "seam": 75.15,
+        "sphericity_dimple": 23.98,
+        "bore_rub_pinch": 0.04,
         "fill_bubble_visc": 17.19,
         "muzzle_blast": 0.0,
         "weight_chrony": 2.75,
-        "wake_chaos": 8.98
+        "wake_chaos": 8.97
       },
       "var_share_pct": {
-        "seam": 58.2,
+        "seam": 58.7,
         "sphericity_dimple": 18.7,
         "bore_rub_pinch": 0.0,
-        "fill_bubble_visc": 13.7,
+        "fill_bubble_visc": 13.4,
         "muzzle_blast": 0.0,
-        "weight_chrony": 2.2,
-        "wake_chaos": 7.2
+        "weight_chrony": 2.1,
+        "wake_chaos": 7.0
       }
     },
     {
       "step": "4. +Low Seam & Roundness (<35um, AR<1.01)",
       "cep50_in": 4.41,
-      "r95_in": 9.76,
+      "r95_in": 9.75,
       "rms_r_in": 5.53,
       "pinch_rate_pct": 0.0,
-      "mean_rub_rpm_eff": 11.0,
-      "p95_rub_rpm_eff": 28.0,
+      "mean_rub_rpm_eff": 9.0,
+      "p95_rub_rpm_eff": 22.0,
       "var_in2": {
-        "seam": 0.32,
-        "sphericity_dimple": 1.21,
-        "bore_rub_pinch": 0.03,
+        "seam": 0.33,
+        "sphericity_dimple": 1.25,
+        "bore_rub_pinch": 0.02,
         "fill_bubble_visc": 17.5,
         "muzzle_blast": 0.0,
         "weight_chrony": 2.73,
-        "wake_chaos": 8.86
+        "wake_chaos": 8.85
       },
       "var_share_pct": {
-        "seam": 1.0,
-        "sphericity_dimple": 4.0,
+        "seam": 1.1,
+        "sphericity_dimple": 4.1,
         "bore_rub_pinch": 0.1,
-        "fill_bubble_visc": 57.1,
+        "fill_bubble_visc": 57.0,
         "muzzle_blast": 0.0,
         "weight_chrony": 8.9,
         "wake_chaos": 28.9
@@ -396,54 +396,54 @@
       "step": "5. +Full Fill & Uniform Visc. (<1% bub, 350cP)",
       "cep50_in": 2.81,
       "r95_in": 6.0,
-      "rms_r_in": 3.64,
+      "rms_r_in": 3.65,
       "pinch_rate_pct": 0.0,
-      "mean_rub_rpm_eff": 9.0,
-      "p95_rub_rpm_eff": 23.0,
+      "mean_rub_rpm_eff": 8.0,
+      "p95_rub_rpm_eff": 19.0,
       "var_in2": {
-        "seam": 0.65,
-        "sphericity_dimple": 2.16,
-        "bore_rub_pinch": 0.02,
+        "seam": 0.66,
+        "sphericity_dimple": 2.2,
+        "bore_rub_pinch": 0.01,
         "fill_bubble_visc": 0.02,
         "muzzle_blast": 0.0,
         "weight_chrony": 2.35,
-        "wake_chaos": 8.03
+        "wake_chaos": 8.02
       },
       "var_share_pct": {
-        "seam": 4.9,
-        "sphericity_dimple": 16.3,
+        "seam": 5.0,
+        "sphericity_dimple": 16.6,
         "bore_rub_pinch": 0.1,
         "fill_bubble_visc": 0.2,
         "muzzle_blast": 0.0,
         "weight_chrony": 17.7,
-        "wake_chaos": 60.7
+        "wake_chaos": 60.5
       }
     },
     {
       "step": "6. +Tight Weight & OD Sort (\u00b11% m, \u00b1.0015\")",
-      "cep50_in": 2.58,
+      "cep50_in": 2.59,
       "r95_in": 5.44,
-      "rms_r_in": 3.32,
+      "rms_r_in": 3.33,
       "pinch_rate_pct": 0.0,
-      "mean_rub_rpm_eff": 10.0,
-      "p95_rub_rpm_eff": 23.0,
+      "mean_rub_rpm_eff": 8.0,
+      "p95_rub_rpm_eff": 19.0,
       "var_in2": {
-        "seam": 0.65,
-        "sphericity_dimple": 1.76,
-        "bore_rub_pinch": 0.02,
+        "seam": 0.66,
+        "sphericity_dimple": 1.79,
+        "bore_rub_pinch": 0.01,
         "fill_bubble_visc": 0.02,
         "muzzle_blast": 0.0,
         "weight_chrony": 0.47,
-        "wake_chaos": 8.04
+        "wake_chaos": 8.03
       },
       "var_share_pct": {
-        "seam": 5.9,
-        "sphericity_dimple": 16.0,
-        "bore_rub_pinch": 0.2,
+        "seam": 6.0,
+        "sphericity_dimple": 16.3,
+        "bore_rub_pinch": 0.1,
         "fill_bubble_visc": 0.2,
         "muzzle_blast": 0.0,
         "weight_chrony": 4.3,
-        "wake_chaos": 73.4
+        "wake_chaos": 73.2
       }
     },
     {
@@ -478,7 +478,7 @@
     "seam_um": [
       [
         20,
-        2.5,
+        2.51,
         4.41
       ],
       [
@@ -488,22 +488,22 @@
       ],
       [
         75,
-        3.96,
+        3.98,
         5.67
       ],
       [
         110,
-        6.16,
+        6.19,
         7.13
       ],
       [
         150,
-        9.22,
+        9.3,
         9.21
       ],
       [
         200,
-        13.51,
+        13.6,
         11.95
       ]
     ],
@@ -525,17 +525,17 @@
       ],
       [
         1.03,
-        3.28,
+        3.29,
         8.79
       ],
       [
         1.04,
-        3.74,
+        3.75,
         10.93
       ],
       [
         1.05,
-        4.27,
+        4.29,
         12.89
       ]
     ],
@@ -557,7 +557,7 @@
       ],
       [
         0.0045,
-        2.59,
+        2.58,
         4.99
       ],
       [
@@ -585,33 +585,33 @@
       [
         2.5,
         2.79,
-        2.67
+        2.66
       ],
       [
         5.0,
         4.07,
-        3.0
+        3.01
       ],
       [
         8.0,
         6.44,
-        3.66
+        3.65
       ],
       [
         12.0,
-        9.45,
+        9.46,
         4.45
       ]
     ],
     "visc_cP": [
       [
         50,
-        3.52,
+        3.53,
         12.2
       ],
       [
         150,
-        3.02,
+        3.01,
         14.59
       ],
       [
@@ -621,7 +621,7 @@
       ],
       [
         500,
-        3.06,
+        3.07,
         18.26
       ],
       [

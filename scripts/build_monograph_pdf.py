@@ -39,7 +39,7 @@ def _header_footer(canvas, doc):
         canvas.line(0.65 * inch, h - 0.48 * inch, w - 0.65 * inch, h - 0.48 * inch)
         canvas.setFont("Helvetica", 7.5)
         canvas.setFillColor(colors.HexColor("#64748B"))
-        canvas.drawString(0.65 * inch, h - 0.42 * inch, "Solving Paintball — Critically Audited 3D CFD & 6-DoF Ballistics Monograph (Rev 4)")
+        canvas.drawString(0.65 * inch, h - 0.42 * inch, "Solving Paintball — Critically Audited 3D CFD & 6-DoF Ballistics Monograph (Rev 5)")
         canvas.drawRightString(w - 0.65 * inch, h - 0.42 * inch, "github.com/rkenaley/paintball-ballistics-cfd")
         canvas.line(0.65 * inch, 0.48 * inch, w - 0.65 * inch, 0.48 * inch)
         canvas.drawString(0.65 * inch, 0.34 * inch, "OpenFOAM v2606 + RTX 3060 D3Q27 RR-LBM-LES | Living Audited Edition")
@@ -134,6 +134,10 @@ def main():
     hook = json.loads(hook_path.read_text(encoding="utf-8")) if hook_path.exists() else {}
     w7_path = REPORT_DIR / "wave7_optimization_and_2x2_summary.json"
     w7 = json.loads(w7_path.read_text(encoding="utf-8")) if w7_path.exists() else {}
+    w7c_path = REPORT_DIR / "wave7c_lomakin_summary.json"
+    w7c = json.loads(w7c_path.read_text(encoding="utf-8")) if w7c_path.exists() else {}
+    w7c_st_path = REPORT_DIR / "wave7c_lomakin_status.json"
+    w7c_st = json.loads(w7c_st_path.read_text(encoding="utf-8")) if w7c_st_path.exists() else {}
 
     sc = mc["scenarios"]
     s_field = sc["1. Cheap Field\n(40psig+rub+seam)"]
@@ -157,7 +161,7 @@ def main():
         rightMargin=0.65 * inch,
         topMargin=0.62 * inch,
         bottomMargin=0.62 * inch,
-        title="Solving Paintball: Critically Audited 3D CFD & 6-DoF Ballistics Monograph (Rev 4)",
+        title="Solving Paintball: Critically Audited 3D CFD & 6-DoF Ballistics Monograph (Rev 5)",
         author="Ryan Kenaley / Antigravity CFD Campaign",
     )
 
@@ -169,20 +173,20 @@ def main():
     story.append(Spacer(1, 0.25 * inch))
     story.append(Paragraph("SOLVING PAINTBALL", styles["TitleBig"]))
     story.append(Paragraph(
-        "<b>A Critically Audited 3D CFD &amp; 6-DoF Ballistics Monograph (Rev 4 — Living Edition)</b><br/>"
+        "<b>A Critically Audited 3D CFD &amp; 6-DoF Ballistics Monograph (Rev 5 — Final Open-Gap Edition)</b><br/>"
         "Extending the <i>Have Blue / Automag</i> Technical Archive with Dual-Engine OpenFOAM v2606 &amp; "
-        "RTX 3060 D3Q27 RR-LBM-LES Simulations, Fluted Overbore/Porting Optimization &amp; 2×2 Engineering Matrix",
+        "RTX 3060 D3Q27 RR-LBM-LES Simulations, Converged 6-Flute Overbore Air Bearing &amp; 2×2 Engineering Matrix",
         styles["SubTitle"],
     ))
     story.append(HRFlowable(width="100%", thickness=1.2, color=colors.HexColor("#0F2942"), spaceAfter=9))
 
     summary_tbl = _styled_table([
-        ["Campaign Ledger", "Audited Rev 4 Scope &amp; Provenance"],
-        ["OpenFOAM v2606 3D Cases", Paragraph("57 audited cases (36 Rev 1 + 13 Wave 5A/5B v2 + 8 Wave 7A/7B fluted overbore &amp; porting optimization runs)", styles["Cell"])],
+        ["Campaign Ledger", "Audited Rev 5 Scope &amp; Provenance"],
+        ["OpenFOAM v2606 3D Cases", Paragraph("64 audited cases (36 Rev 1 + 13 Wave 5A/5B v2 + 8 Wave 7A/7B + 7 Wave 7C converged open-gap Lomakin runs)", styles["Cell"])],
         ["RTX 3060 D3Q27 RR-LBM-LES", Paragraph("55 long-horizon 3D runs (uniform D = 44, t* = 200 on all Wave 3 points after D = 38 de-confounding)", styles["Cell"])],
         ["Internal Liquid-Fill Cavity", Paragraph("10 OpenFOAM 5-deg spherical cavity runs (50–1,200 cP; 0.000% angular momentum conservation error)", styles["Cell"])],
         ["6-DoF MC, 2D Bench & Hookshot", Paragraph("100k exact-Welch-PSD trajectories + Flatline/Apex benchmark + 90-deg hookshot bunker-snapshot analysis", styles["Cell"])],
-        ["Cinema TRUE 1:1 H.264 Videos", Paragraph("5 TRUE 1:1 flow movies: 4 dual-plane vortex/spin renders + 4-way 20 psig compressible muzzle-blast video", styles["Cell"])],
+        ["Cinema TRUE 1:1 H.264 Videos", Paragraph("6 TRUE 1:1 flow movies: 4 dual-plane vortex/spin + 4-way muzzle blast + Lomakin self-centering barrel video", styles["Cell"])],
         ["Living Open Repository", Paragraph("https://github.com/rkenaley/paintball-ballistics-cfd", styles["Cell"])],
     ], col_widths=[2.05 * inch, 5.05 * inch], styles=styles, font_sz=7.5)
     story.append(summary_tbl)
@@ -250,7 +254,7 @@ def main():
          Paragraph("<b>Tier-2 Caveat:</b> Reclassified honestly as a <i>Frozen-Geometry Swirling-Wall Shear</i> study; true dynamic phase-averaging of rotating defects is modeled analytically in Wave 6 v2.", styles["Cell"])],
         ["5", Paragraph("<b>Wave 5A</b><br/>Air Bearing", styles["Cell"]),
          Paragraph("Rev 1 simpleFoam stopped at 350 iters with <b>global continuity error = 0.22–1.61 (cum = -214!)</b>, stationary bore wall (missing -88.4 m/s relative motion), and 0–1 cells across the 25–50 µm tight gap.", styles["Cell"]),
-         Paragraph("<b>FIXED (Tier-1):</b> Re-run (Wave 5A v2) on 363–414k cell 3-prism-layer meshes (500 iters, 0.00–1.20% mass balance) with moving bore U<sub>bore</sub> = -88.4 m/s + stationary control revealing 6.5× Couette damping.", styles["Cell"])],
+         Paragraph("<b>FIXED (Tier-1, Rev 5):</b> Re-run on 363–449k cell 3-prism-layer meshes (0.00–1.20% mass balance) with moving bore U<sub>bore</sub> = -88.4 m/s. Rev 5 Wave 7C caught a 0.10 mm gap pinch on +0.50 mm; open-gap +0.75 mm gives true <b>2.20×</b> Couette damping.", styles["Cell"])],
         ["6", Paragraph("<b>Wave 5B</b><br/>Muzzle Blast", styles["Cell"]),
          Paragraph("<b>Catastrophic porous-ball BC:</b> paintball set to fixedValue (88.392 0 0) on a stationary mesh (forcing 88.4 m/s air THROUGH the sphere → F<sub>x</sub>(t0) = -3.0 to -11.6 N!). Sabot cup merged into ball patch; 3-rail gas initialized in open air.", styles["Cell"]),
          Paragraph("<b>FIXED (Tier-1):</b> Re-run (Wave 5B v2) with rigid impermeable noSlip ball in ball rest frame (F<sub>x</sub>(t0) = 0.000 N), separate sabot_cup patch, crown emergence x = +0.60 D, and imperfect oblong+seam blast-spin test.", styles["Cell"])],
@@ -472,11 +476,11 @@ def main():
     story.append(_styled_table(tbl_5a, col_widths=[1.85*inch, 0.90*inch, 0.85*inch, 0.80*inch, 0.95*inch, 1.75*inch], styles=styles, font_sz=7.3))
     story.append(Spacer(1, 3))
     story.append(Paragraph(
-        "<b>Key Couette-Shear Discovery:</b> Adding the physically required backward moving-bore wall (U<sub>bore</sub> = -88.4 m/s in the ball's frame) on "
-        "identical 363k-cell 3-prism-layer meshes reduces Lomakin centering by <b>6.5×</b> compared to a naive stationary bore (<b>-0.157 N vs. -1.021 N</b> "
-        "at ΔD = 0.50 mm, e = 0.15 mm; mass imbalance 0.00–0.40%), because moving-wall Couette drag opposes forward blow-by inside the narrow gap. "
-        "Nevertheless, genuine <b>Lomakin self-centering (F<sub>y</sub> &lt; 0) survives across every tested geometry</b> (-0.157 to -0.262 N = "
-        "<b>5.3×–8.9× ball weight</b>), and 6 straight air flutes boost centering by <b>+20.4%</b> (-0.189 vs. -0.157 N).",
+        "<b>Key Couette-Shear Discovery (Refined in Rev 5 Wave 7C):</b> Adding the physically required backward moving-bore wall (U<sub>bore</sub> = -88.4 m/s) "
+        "sharply opposes forward blow-by. While the tight 0.10 mm top gap on ΔD = +0.50 mm experienced a snappyHexMesh cell pinch across |x| &lt; 0.6 mm "
+        "(inflating the stationary control to -1.021 N / 6.5×), the fully resolved open-gap ΔD = +0.75 mm control (Section 9.3, 30–43 pts/gap) establishes "
+        "the <b>true pinch-free Couette-shear ratio of 2.20× (-0.148 ± 0.003 N vs. -0.326 ± 0.025 N)</b>. "
+        "Genuine <b>Lomakin self-centering (F<sub>y</sub> &lt; 0) survives strongly across every tested geometry</b> (-0.148 to -0.262 N = <b>5.0×–8.9× ball weight</b>).",
         styles["Body"],
     ))
 
@@ -735,12 +739,15 @@ def main():
         story.append(_styled_table(ab_rows, col_widths=[1.62*inch, 0.72*inch, 0.90*inch, 0.52*inch, 1.00*inch, 0.84*inch, 0.74*inch, 0.76*inch], styles=styles, font_sz=6.9))
         story.append(Spacer(1, 3))
         story.append(Paragraph(
-            "• <b>Fluted Overbore Design Rule (Zero Pinch + High Stiffness per Blowby):</b> Widening a smooth overbore to +1.50 mm (+0.059\") decouples the ball "
-            "from backward moving-bore Couette drag and pushes centering to 7.4 g (-0.216 N), <i>but explodes blowby air loss 5× to 6.23 L/s</i>. Meanwhile, "
-            "6 shallow flutes (0.25 mm) on +0.75 mm actually <i>hurt</i> stiffness (0.89 N/mm, 3.91 L/s) by leaking pressure without partitioning the annulus. "
-            "The air-efficient zero-pinch optimum is <b>12 shallow micro-flutes (0.20 mm deep) on a +0.75 mm (+0.030\", ~.710\") land bore</b> — delivering "
-            "<b>-0.163 N (5.6 g, k<sub>r</sub> = 1.09 N/mm) at 3.64 L/s</b>, beating smooth +0.75 mm (+11%) and smooth +1.00 mm (with LESS blowby) while clearing "
-            "±0.008\" variable/oval/seamed paint with zero dry pinch! (For sorted match paint, 6 deep 0.45 mm flutes on +0.50 mm land achieves 6.4 g at 3.55 L/s.)<br/>"
+            "• <b>Rev 5 Converged Open-Gap Audit Correction (Critical!):</b> Inspecting raw U<sub>z0</sub> slice points revealed that the earlier ΔD = +0.50 mm, "
+            "e = +0.15 mm (0.10 mm tight gap) Wave 5A v2 mesh pinched closed across |x| &lt; 0.6 mm (artificially inflating the stationary control to -1.021 N / 6.5×). "
+            "Re-running at ΔD = +0.75 mm (0.225 mm top / 0.525 mm bottom gaps, <b>30–43 resolved fluid cells per gap!</b>) to 1,000 iterations establishes the "
+            "true pinch-free Couette-shear ratio (<b>2.20×</b>: -0.148 ± 0.003 N moving vs. -0.326 ± 0.025 N stationary) and <b>flips the 500-iter flute ranking</b>:<br/>"
+            "• <b>True Fluted Overbore Champion — 6-Flute (0.25 mm deep) on +0.75 mm (+0.030\", ~.710\") land bore:</b> Delivers "
+            "<b>-0.194 ± 0.008 N (6.6 g, k<sub>r</sub> = 1.29 N/mm, +30.8% over smooth!)</b> at Q = 3.83 L/s (imb = 0.014%), beating both smooth +0.75 mm "
+            "(-0.148 ± 0.003 N, 5.0 g) and 12-Flute 0.20 mm (-0.088 ± 0.013 N, 3.0 g, -40.6% vs smooth — caught at a transient 500-iter peak in Rev 4!). "
+            "Six deeper flutes partition the annulus into discrete low-resistance bypass lobes separated by high-resistance land sectors, amplifying hydrostatic stiffness; "
+            "twelve tightly spaced shallow flutes act like uniform roughness/bypass porosity, bleeding away the centering differential.<br/>"
             "• <b>Massive Porting 'How Much?' Knee (45–65% Open over Final 2–3 D):</b> Moving from 25% circular ports (0.0100 fps) to <b>45% open 4-rib longitudinal "
             "slotting over 2.0 D (35 mm)</b> already slashes lateral blast kick <b>-97.4% (0.0008 fps = 0.005\" @ 100 ft)</b> even under worst-case full-bore gas! "
             "Stepping to <b>65% open 4-rib venting over 2.0–3.0 D (1.5–2.5\")</b> with physical upstream pre-venting drops lateral kick <b>-99.0% (0.0003 fps, 0.002\")</b> "
@@ -781,8 +788,27 @@ def main():
                  "Figure 13. Master Accuracy Engineering Waterfall &amp; 2×2 Bifurcation Matrix (Good/Bad Paint × Good/Bad Barrel @ 100 ft): (A) cumulative upgrade waterfall from 20.2\" → 2.58\" → 2.33\" floor; (B) 2×2 scorecard; (C) 7-factor variance attribution; (D) TRUE 1:1 target clouds with 8\" mask reference.",
                  styles, max_h_in=4.35)
 
+        if w7c:
+            story.append(PageBreak())
+            story.append(Paragraph("9.3 Lomakin Cutaway Mechanism, Nonlinear Spring Curve &amp; Self-Centering Movie (Wave 7C)", styles["H2"]))
+            story.append(Paragraph(
+                "To visually prove <i>why</i> an eccentric paintball self-centers inside a moving barrel (rather than getting sucked into the wall by Bernoulli low pressure), "
+                "Figure 14 renders the exact converged OpenFOAM midplane pressure and velocity fields at ΔD = +0.75 mm, e = +0.15 mm (30–43 resolved cells per gap, zero cell pinch). "
+                "Upstream of the tightest throat (θ = 55°–88°), entrance/friction loss chokes high pressure inside the narrow top gap — driving a <b>+3.3 kPa moving-bore "
+                "(+5.2 kPa stationary-bore)</b> top-minus-bottom cushion that overwhelms the tiny -1.0 kPa Bernoulli recovery dip just past θ = 90°! "
+                "Meanwhile, Panel D directly captures the Poiseuille + moving-wall Couette boundary layer across both open gaps: forward blowby peaks at +142/+149 m/s "
+                "(vs. +190 m/s stationary) before plunging to -88.4 m/s at the backward-moving barrel wall.",
+                styles["Body"],
+            ))
+            _add_fig(story, "w7_lomakin_cutaway_diagnostic.png",
+                     "Figure 14. Fully resolved open-gap Lomakin cutaway diagnostic (Wave 7C, ΔD = +0.75 mm, e = +0.15 mm, 30–40 pts/gap): (A) moving bore (-88.4 m/s, Fy = -0.148 N); (B) stationary bore control (-0.326 N, true 2.20× ratio); (C) surface Δp(θ) showing the +3.3 kPa upstream centering spike; (D) resolved throat Poiseuille-Couette velocity profiles.",
+                     styles, max_h_in=3.40)
+            _add_fig(story, "w7c_lomakin_spring_and_flutes.png",
+                     "Figure 15. Wave 7C converged spring curve &amp; flute audit: (A) nonlinear spring Fy(e) (e = 0.000 null floor +0.021 N, e = 0.200 borderline 0.175 mm gap imb = 0.38%); (B) 1,000-iter flute ranking with ±SEM error bars confirming 6-Flute (0.25 mm) as true champion (+30.8% vs. smooth); (C) 6-Flute x = 0 throat cross-section; (D) dynamic 4.5 ms centering trajectory (videos/05_lomakin_air_bearing_centering.mp4).",
+                     styles, max_h_in=3.40)
+
     doc.build(story, onFirstPage=_header_footer, onLaterPages=_header_footer)
-    print(f"[MONOGRAPH REV4 POLISHED OK] {OUT_PDF} ({OUT_PDF.stat().st_size / 1e6:.2f} MB)", flush=True)
+    print(f"[MONOGRAPH REV5 POLISHED OK] {OUT_PDF} ({OUT_PDF.stat().st_size / 1e6:.2f} MB)", flush=True)
 
 
 if __name__ == "__main__":

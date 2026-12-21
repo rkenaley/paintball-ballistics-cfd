@@ -3,19 +3,19 @@
   "hover_omega_star": 0.0174,
   "hover_rpm_solid_at_290fps": 1688.0,
   "flatline_4ms_barrel_600cP": {
-    "muzzle_rpm_for_200ft_range": 4213.0,
-    "muzzle_rpm_for_230ft_range": 5585.0,
-    "muzzle_rpm_for_250ft_range": 6844.0,
-    "max_flat_corridor_ft": 275.7,
-    "opt_flat_muzzle_rpm": 11200.0,
+    "muzzle_rpm_for_200ft_range": 4212.0,
+    "muzzle_rpm_for_230ft_range": 5554.0,
+    "muzzle_rpm_for_250ft_range": 6785.0,
+    "max_flat_corridor_ft": 182.6,
+    "opt_flat_muzzle_rpm": 4400.0,
     "downrange_retention_pct": 84.1
   },
   "empire_apex_tip_ramp_600cP": {
-    "muzzle_rpm_for_200ft_range": 11044.0,
-    "muzzle_rpm_for_230ft_range": 14657.0,
-    "muzzle_rpm_for_250ft_range": 17960.0,
-    "max_flat_corridor_ft": 275.8,
-    "opt_flat_muzzle_rpm": 29200.0,
+    "muzzle_rpm_for_200ft_range": 11033.0,
+    "muzzle_rpm_for_230ft_range": 14560.0,
+    "muzzle_rpm_for_250ft_range": 17800.0,
+    "max_flat_corridor_ft": 185.9,
+    "opt_flat_muzzle_rpm": 11800.0,
     "downrange_retention_pct": 32.0
   },
   "pure_rolling_wall_limit_rpm": 97021.0,
@@ -36,55 +36,55 @@
       "fill_mode": "solid",
       "aero_mode": "lbm",
       "range_ft": 164.1,
-      "flat_range_ft": 143.4,
+      "flat_range_ft": 33.3,
       "max_height_ft": 7.32,
       "max_hop_ft": 2.32,
       "tof_s": 1.092,
       "impact_fps": 89.4
     },
     "flatline_250ft": {
-      "muzzle_rpm": 6844.0,
+      "muzzle_rpm": 6785.0,
       "fill_mode": "barrel_4ms",
       "aero_mode": "lbm",
       "range_ft": 250.0,
-      "flat_range_ft": 241.3,
-      "max_height_ft": 12.35,
-      "max_hop_ft": 7.35,
-      "tof_s": 2.522,
-      "impact_fps": 49.6
+      "flat_range_ft": 65.0,
+      "max_height_ft": 12.25,
+      "max_hop_ft": 7.25,
+      "tof_s": 2.514,
+      "impact_fps": 49.8
     },
     "apex_250ft": {
-      "muzzle_rpm": 17960.0,
+      "muzzle_rpm": 17800.0,
       "fill_mode": "impulsive",
       "aero_mode": "lbm",
       "range_ft": 250.0,
-      "flat_range_ft": 241.4,
-      "max_height_ft": 12.37,
-      "max_hop_ft": 7.37,
-      "tof_s": 2.522,
-      "impact_fps": 49.6
+      "flat_range_ft": 64.6,
+      "max_height_ft": 12.26,
+      "max_hop_ft": 7.26,
+      "tof_s": 2.514,
+      "impact_fps": 49.8
     },
     "transverse_lock_14.6krpm": {
       "muzzle_rpm": 14553.0,
       "fill_mode": "barrel_4ms",
       "aero_mode": "lbm",
-      "range_ft": 263.9,
-      "flat_range_ft": 40.2,
-      "max_height_ft": 39.07,
-      "max_hop_ft": 34.07,
+      "range_ft": 264.0,
+      "flat_range_ft": 39.8,
+      "max_height_ft": 39.33,
+      "max_hop_ft": 34.33,
       "tof_s": 3.5,
       "impact_fps": 40.3
     },
     "inverse_magnus_dive": {
-      "muzzle_rpm": 6844.0,
+      "muzzle_rpm": 6785.0,
       "fill_mode": "barrel_4ms",
       "aero_mode": "wale_inv",
-      "range_ft": 87.0,
-      "flat_range_ft": 49.3,
+      "range_ft": 87.2,
+      "flat_range_ft": 49.6,
       "max_height_ft": 5.0,
       "max_hop_ft": 0.0,
-      "tof_s": 0.384,
-      "impact_fps": 181.0
+      "tof_s": 0.385,
+      "impact_fps": 180.9
     }
   }
 }

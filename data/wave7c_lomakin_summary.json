@@ -31,7 +31,7 @@
   },
   "flute_recheck_1000iter": [
     {
-      "label": "Smooth +0.75 mm",
+      "label": "Smooth\n+0.75 mm",
       "key": "w7c_smooth_d075_e15_1000",
       "Fy": -0.14816,
       "Fy_sem": 0.00318,
@@ -41,7 +41,7 @@
       "imb": 0.004
     },
     {
-      "label": "6-Flute (0.25mm) +0.75",
+      "label": "6-Flute\nTrough (0\u00b0)",
       "key": "w7c_flute6_d075_e15_1000",
       "Fy": -0.19374,
       "Fy_sem": 0.00757,
@@ -51,7 +51,17 @@
       "imb": 0.014
     },
     {
-      "label": "12-Flute (0.20mm) +0.75",
+      "label": "6-Flute\nLand (30\u00b0)",
+      "key": "w7d_flute6_land_e15",
+      "Fy": -0.13825,
+      "Fy_sem": 0.01414,
+      "Fz": -0.04574,
+      "Fz_std": 0.02083,
+      "Q": 3.880456,
+      "imb": 0.004
+    },
+    {
+      "label": "12-Flute\n(0.20 mm)",
       "key": "w7c_flute12_d075_e15_1000",
       "Fy": -0.08805,
       "Fy_sem": 0.01254,

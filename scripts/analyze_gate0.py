@@ -144,9 +144,18 @@ def main():
     fig.patch.set_facecolor("white")
     gs = GridSpec(2, 2, figure=fig, hspace=0.34, wspace=0.26)
 
-    # Panel A: GCI + Turbulence + GPU Grid Check
+    # Panel A: GCI + Turbulence + GPU Grid Check (dynamic exact cell counts!)
     ax1 = fig.add_subplot(gs[0, 0])
-    labels = ["WALE G1\n(108k)", "WALE G2\n(280k)", "WALE G3\n(678k)", "SSTLM\n(G2)", "DDES\n(G1)", "M=0.26\n(WALE)", "GPU Std\n(22M)", "GPU HiRes\n(29M)"]
+    labels = [
+        f"WALE G1\n({g1['checkMesh']['cells']//1000}k)",
+        f"WALE G2\n({g2['checkMesh']['cells']//1000}k)",
+        f"WALE G3\n({g3['checkMesh']['cells']//1000}k)",
+        f"SSTLM\n(G2 {of['w0_of_g2_sstlm']['checkMesh']['cells']//1000}k)",
+        f"DDES\n(G1 {of.get('w0_of_g1_ddes',{}).get('checkMesh',{}).get('cells',108000)//1000}k)",
+        "M=0.26\n(WALE)",
+        "GPU Std\n(22.5M)",
+        "GPU HiRes\n(29.0M)",
+    ]
     vals = [
         g1["aero"]["Cd_mean"], g2["aero"]["Cd_mean"], g3["aero"]["Cd_mean"],
         of["w0_of_g2_sstlm"]["aero"]["Cd_mean"], ddes_g1_cd,
@@ -185,8 +194,9 @@ def main():
     u_slice = snap_data[last_key]  # (3, nx, ny)
     solid_z = snap_data["solid_z"]
     u_lb_ref = float(gpu_std.get("U_lb", 0.085))
+    from scipy.ndimage import gaussian_filter
     umag = np.sqrt(u_slice[0] ** 2 + u_slice[1] ** 2 + u_slice[2] ** 2) / u_lb_ref
-    umag = np.ma.array(umag.T, mask=(solid_z.T == 1))
+    umag = np.ma.array(gaussian_filter(umag.T, sigma=1.0), mask=(solid_z.T == 1))
     D_v = 44.0
     xc_v = 2.5 * D_v
     yc_v = 0.5 * umag.shape[0]

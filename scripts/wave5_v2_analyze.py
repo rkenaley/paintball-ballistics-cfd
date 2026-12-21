@@ -53,7 +53,8 @@ def main():
         for b, y, imb in zip(bars, fy_a, imb_a):
             va = "bottom" if y >= 0 else "top"
             off = 0.02 * ymax_a if y >= 0 else -0.02 * ymax_a
-            ax1.text(b.get_x() + b.get_width() / 2, y + off, f"{y:+.3f} N\n(Δm={imb:.1f}%)", ha="center", va=va, fontsize=7.2, color="#F8FAFC")
+            tag = "\n[pinched gap]" if "stat" in lbl_a[bars.index(b)] else ""
+            ax1.text(b.get_x() + b.get_width() / 2, y + off, f"{y:+.3f} N\n(Δm={imb:.1f}%){tag}", ha="center", va=va, fontsize=6.9, color="#F8FAFC")
         ax1.set_xticks(range(len(lbl_a))); ax1.set_xticklabels(lbl_a, fontsize=7.6)
     ax1.set_ylabel("Radial Force $F_r$ [N]  (<0 Centering | >0 Suction)", fontsize=9.0)
     ax1.set_title("A. Audited Wave 5A v2: Gap-Resolved Moving-Bore Air Bearing", fontsize=9.8, fontweight="bold")
@@ -66,8 +67,8 @@ def main():
             lbl_b.append(k.replace("w5bv2_", "").replace("_", "\n"))
             dv = v["forces"].get("dv_lat_vec_fps", 0.0)
             dv_b.append(dv)
-            # 100-ft direct deflection = dv [fps] * TOF (0.504 s) * 12 in/ft!
-            in100_b.append(dv * 0.504 * 12.0)
+            # Exact 3D drag-coupled 100-ft direct deflection = dv [fps] * (X / U0) = dv * 1200 / 290 = 4.138"/fps!
+            in100_b.append(dv * (1200.0 / 290.0))
     if lbl_b:
         cols_b = ["#EF4444" if "40" in l else ("#34D399" if "3rail" in l or "sabot" in l else "#38BDF8") for l in lbl_b]
         bars = ax2.bar(range(len(lbl_b)), dv_b, color=cols_b)
@@ -105,14 +106,15 @@ def main():
     for mu_f, col, lbl in [(0.20, "#38BDF8", "Low friction ($\\mu=0.20$)"), (0.40, "#34D399", "Mid elastomer ($\\mu=0.40$)"), (0.65, "#FB923C", "High-grip ($\\mu=0.65$)")]:
         F_clamp = (0.85 * I_tot * om_grid / t_c) / (mu_f * R_b)
         ax4.plot(rpm_grid / 1000.0, F_clamp, lw=2.2, color=col, label=lbl)
+    ax4.axhspan(20.0, 35.0, color="#EF4444", alpha=0.14, label="Gelatin Shell Crush Limit (~20–35 N)")
     ax4.axvline(14.55, color="#FBBF24", ls="--", lw=1.1, label="Transverse Lock (14.6 kRPM / Ω*=0.15)")
     ax4.axvline(38.81, color="#A78BFA", ls="--", lw=1.1, label="Axial Sweet Spot (38.8 kRPM / Ω*=0.40)")
     ax4.set_xlabel("Target Exit Spin Rate [kRPM] (.68\" @ 290 fps)", fontsize=9.2)
     ax4.set_ylabel("Required Rail Normal Clamp Force [N]", fontsize=9.0)
     ax4.set_title("D. 3-Rail Friction Sizing (6\" Rail, 1.72 ms Contact, 600 cP Fill)", fontsize=9.8, fontweight="bold")
-    ax4.legend(fontsize=7.4, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
+    ax4.legend(fontsize=7.0, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
 
-    fig.suptitle("Wave 5 (Audited Rev 2) — Gap-Resolved Air Bearing & Zero-Transpiration 3D Muzzle Blast", fontsize=12.4, fontweight="bold", color="#F8FAFC", y=0.97)
+    fig.suptitle("Wave 5 (Audited Rev 6) — Gap-Resolved Air Bearing & Exact Drag-Coupled 3D Muzzle Blast", fontsize=12.4, fontweight="bold", color="#F8FAFC", y=0.97)
     out_png = FIGURES_DIR / "w5_muzzle_blast_dashboard.png"
     fig.savefig(out_png, bbox_inches="tight", facecolor=fig.get_facecolor())
     plt.close(fig)

@@ -1,5 +1,8 @@
 {
   "audit_inputs": {
+    "psd0_ensemble_mean": 0.030247486960489827,
+    "psd0_ensemble_sem": 0.0047988705772650676,
+    "psd0_ensemble_n": 7,
     "om_p": [
       0.0,
       0.02,
@@ -34,7 +37,7 @@
       0.6354389212375456
     ],
     "psd_p": [
-      0.014409630406743316,
+      0.030247486960489827,
       0.05025039287159878,
       0.026648694777496325,
       0.020676241624065724,
@@ -69,7 +72,7 @@
       0.5793596296959977
     ],
     "psd_a": [
-      0.014409630406743316,
+      0.030247486960489827,
       0.05635457781091337,
       0.033917477314794525,
       0.036192524286809136,
@@ -90,226 +93,256 @@
     "dv_sabot20": 0.0123,
     "drpm_blast_imperf40": 230.0
   },
+  "axial_breakeven_tilt_deg": 0.41,
   "scenarios": {
     "1. Cheap Field\n(40psig+rub+seam)": {
       "n_shots": 10000,
-      "mpi_y_in": -49.77,
-      "cep50_in": 16.26,
-      "r90_in": 35.31,
-      "r95_in": 40.54,
-      "sigma_y_in": 15.65,
-      "sigma_z_in": 15.09,
+      "range_ft": 100.0,
+      "mpi_y_in": -39.75,
+      "cep50_in": 13.23,
+      "r90_in": 27.81,
+      "r95_in": 32.21,
+      "sigma_y_in": 12.39,
+      "sigma_z_in": 12.23,
       "var_share_pct": {
-        "paint_defects": 6.7,
-        "spin_magnus": 87.5,
-        "muzzle_blast": 0.5,
-        "chrony_cd_drop": 1.9,
-        "wake_chaos": 3.4
+        "paint_defects": 15.4,
+        "spin_magnus": 78.5,
+        "muzzle_blast": 0.7,
+        "exit_bounce": 0.1,
+        "chrony_cd_drop": 1.7,
+        "wake_chaos": 3.7
       },
       "rms_in": {
-        "paint_defects": 5.59,
-        "spin_magnus": 20.3,
-        "muzzle_blast": 1.52,
-        "chrony_cd_drop": 2.97,
-        "wake_chaos": 4.02
+        "paint_defects": 6.82,
+        "spin_magnus": 15.4,
+        "muzzle_blast": 1.44,
+        "exit_bounce": 0.62,
+        "chrony_cd_drop": 2.24,
+        "wake_chaos": 3.32
       }
     },
     "2. Std Tournament\n(20psig+mild rub)": {
       "n_shots": 10000,
-      "mpi_y_in": -49.8,
-      "cep50_in": 9.17,
-      "r90_in": 17.87,
-      "r95_in": 21.12,
-      "sigma_y_in": 8.23,
-      "sigma_z_in": 8.19,
+      "range_ft": 100.0,
+      "mpi_y_in": -39.91,
+      "cep50_in": 7.4,
+      "r90_in": 14.81,
+      "r95_in": 17.26,
+      "sigma_y_in": 6.75,
+      "sigma_z_in": 6.69,
       "var_share_pct": {
-        "paint_defects": 18.5,
-        "spin_magnus": 70.8,
-        "muzzle_blast": 0.3,
-        "chrony_cd_drop": 1.4,
-        "wake_chaos": 9.0
+        "paint_defects": 21.7,
+        "spin_magnus": 65.4,
+        "muzzle_blast": 0.4,
+        "exit_bounce": 0.2,
+        "chrony_cd_drop": 1.3,
+        "wake_chaos": 11.0
       },
       "rms_in": {
-        "paint_defects": 5.0,
-        "spin_magnus": 9.79,
-        "muzzle_blast": 0.62,
-        "chrony_cd_drop": 1.4,
-        "wake_chaos": 3.49
+        "paint_defects": 4.4,
+        "spin_magnus": 7.63,
+        "muzzle_blast": 0.58,
+        "exit_bounce": 0.41,
+        "chrony_cd_drop": 1.06,
+        "wake_chaos": 3.13
       }
     },
     "3. Ported Barrel\n(20psig+mild rub)": {
       "n_shots": 10000,
-      "mpi_y_in": -49.71,
-      "cep50_in": 9.2,
-      "r90_in": 17.74,
-      "r95_in": 20.83,
-      "sigma_y_in": 8.22,
-      "sigma_z_in": 8.17,
+      "range_ft": 100.0,
+      "mpi_y_in": -39.7,
+      "cep50_in": 7.26,
+      "r90_in": 14.36,
+      "r95_in": 16.97,
+      "sigma_y_in": 6.56,
+      "sigma_z_in": 6.57,
       "var_share_pct": {
-        "paint_defects": 18.6,
-        "spin_magnus": 71.0,
+        "paint_defects": 23.1,
+        "spin_magnus": 64.0,
         "muzzle_blast": 0.1,
-        "chrony_cd_drop": 1.5,
-        "wake_chaos": 8.9
-      },
-      "rms_in": {
-        "paint_defects": 4.99,
-        "spin_magnus": 9.77,
-        "muzzle_blast": 0.37,
-        "chrony_cd_drop": 1.41,
-        "wake_chaos": 3.45
-      }
-    },
-    "4. Empire Apex\n(17 kRPM tip ramp)": {
-      "n_shots": 10000,
-      "mpi_y_in": 31.01,
-      "cep50_in": 8.58,
-      "r90_in": 18.76,
-      "r95_in": 22.14,
-      "sigma_y_in": 11.04,
-      "sigma_z_in": 3.81,
-      "var_share_pct": {
-        "paint_defects": 0.0,
-        "spin_magnus": 89.4,
-        "muzzle_blast": 0.0,
-        "chrony_cd_drop": 1.4,
-        "wake_chaos": 9.1
-      },
-      "rms_in": {
-        "paint_defects": 0.23,
-        "spin_magnus": 11.16,
-        "muzzle_blast": 0.24,
-        "chrony_cd_drop": 1.41,
-        "wake_chaos": 3.56
-      }
-    },
-    "5. Tippmann Flatline\n(6.5 kRPM 4ms)": {
-      "n_shots": 10000,
-      "mpi_y_in": 31.62,
-      "cep50_in": 8.77,
-      "r90_in": 19.96,
-      "r95_in": 23.03,
-      "sigma_y_in": 11.74,
-      "sigma_z_in": 3.3,
-      "var_share_pct": {
-        "paint_defects": 0.0,
-        "spin_magnus": 90.3,
-        "muzzle_blast": 0.0,
+        "exit_bounce": 0.2,
         "chrony_cd_drop": 1.3,
-        "wake_chaos": 8.3
+        "wake_chaos": 11.2
       },
       "rms_in": {
-        "paint_defects": 0.23,
-        "spin_magnus": 11.69,
-        "muzzle_blast": 0.25,
-        "chrony_cd_drop": 1.41,
-        "wake_chaos": 3.55
+        "paint_defects": 4.47,
+        "spin_magnus": 7.43,
+        "muzzle_blast": 0.36,
+        "exit_bounce": 0.41,
+        "chrony_cd_drop": 1.06,
+        "wake_chaos": 3.11
+      }
+    },
+    "4. Empire Apex\n(18 kRPM tip ramp)": {
+      "n_shots": 10000,
+      "range_ft": 100.0,
+      "mpi_y_in": 40.52,
+      "cep50_in": 7.61,
+      "r90_in": 15.92,
+      "r95_in": 18.62,
+      "sigma_y_in": 9.25,
+      "sigma_z_in": 4.14,
+      "var_share_pct": {
+        "paint_defects": 11.6,
+        "spin_magnus": 81.1,
+        "muzzle_blast": 0.0,
+        "exit_bounce": 0.1,
+        "chrony_cd_drop": 1.1,
+        "wake_chaos": 6.2
+      },
+      "rms_in": {
+        "paint_defects": 3.49,
+        "spin_magnus": 9.24,
+        "muzzle_blast": 0.19,
+        "exit_bounce": 0.33,
+        "chrony_cd_drop": 1.06,
+        "wake_chaos": 2.55
+      }
+    },
+    "5. Tippmann Flatline\n(6.8 kRPM 4ms)": {
+      "n_shots": 10000,
+      "range_ft": 100.0,
+      "mpi_y_in": 40.58,
+      "cep50_in": 7.85,
+      "r90_in": 17.0,
+      "r95_in": 20.18,
+      "sigma_y_in": 10.05,
+      "sigma_z_in": 3.66,
+      "var_share_pct": {
+        "paint_defects": 10.7,
+        "spin_magnus": 82.6,
+        "muzzle_blast": 0.0,
+        "exit_bounce": 0.1,
+        "chrony_cd_drop": 1.0,
+        "wake_chaos": 5.6
+      },
+      "rms_in": {
+        "paint_defects": 3.52,
+        "spin_magnus": 9.8,
+        "muzzle_blast": 0.19,
+        "exit_bounce": 0.33,
+        "chrony_cd_drop": 1.07,
+        "wake_chaos": 2.56
       }
     },
     "6. Match Paint Only\n(20psig smooth, rub)": {
       "n_shots": 10000,
-      "mpi_y_in": -49.75,
-      "cep50_in": 5.69,
-      "r90_in": 12.34,
-      "r95_in": 14.51,
-      "sigma_y_in": 5.52,
-      "sigma_z_in": 5.46,
+      "range_ft": 100.0,
+      "mpi_y_in": -39.74,
+      "cep50_in": 4.7,
+      "r90_in": 9.53,
+      "r95_in": 11.31,
+      "sigma_y_in": 4.34,
+      "sigma_z_in": 4.31,
       "var_share_pct": {
-        "paint_defects": 4.2,
-        "spin_magnus": 76.9,
+        "paint_defects": 4.6,
+        "spin_magnus": 69.0,
         "muzzle_blast": 0.1,
-        "chrony_cd_drop": 1.0,
-        "wake_chaos": 17.9
+        "exit_bounce": 0.3,
+        "chrony_cd_drop": 0.9,
+        "wake_chaos": 25.1
       },
       "rms_in": {
-        "paint_defects": 1.58,
-        "spin_magnus": 6.79,
-        "muzzle_blast": 0.22,
-        "chrony_cd_drop": 0.76,
-        "wake_chaos": 3.27
+        "paint_defects": 1.32,
+        "spin_magnus": 5.08,
+        "muzzle_blast": 0.15,
+        "exit_bounce": 0.33,
+        "chrony_cd_drop": 0.58,
+        "wake_chaos": 3.07
       }
     },
-    "7. Match + 3-Rail\n(Zero-rub, 0 rpm)": {
+    "7. Match + Air-Bearing\n(Zero-rub, 65% port)": {
       "n_shots": 10000,
-      "mpi_y_in": -49.65,
-      "cep50_in": 3.2,
-      "r90_in": 6.26,
-      "r95_in": 7.27,
-      "sigma_y_in": 2.91,
-      "sigma_z_in": 2.8,
+      "range_ft": 100.0,
+      "mpi_y_in": -39.68,
+      "cep50_in": 3.06,
+      "r90_in": 5.84,
+      "r95_in": 6.63,
+      "sigma_y_in": 2.69,
+      "sigma_z_in": 2.66,
       "var_share_pct": {
-        "paint_defects": 50.4,
+        "paint_defects": 33.5,
         "spin_magnus": 0.0,
         "muzzle_blast": 0.0,
-        "chrony_cd_drop": 3.5,
-        "wake_chaos": 46.1
+        "exit_bounce": 1.7,
+        "chrony_cd_drop": 2.4,
+        "wake_chaos": 62.4
       },
       "rms_in": {
-        "paint_defects": 2.88,
+        "paint_defects": 2.18,
         "spin_magnus": 0.0,
         "muzzle_blast": 0.03,
-        "chrony_cd_drop": 0.76,
-        "wake_chaos": 2.76
+        "exit_bounce": 0.49,
+        "chrony_cd_drop": 0.58,
+        "wake_chaos": 2.97
       }
     },
-    "8. Axial 38.8 kRPM\n(Real 2\u00b0 tilt error)": {
+    "8. Axial 38.8 kRPM\n(Real 2.0\u00b0 tilt error)": {
       "n_shots": 10000,
-      "mpi_y_in": -48.25,
-      "cep50_in": 13.48,
-      "r90_in": 32.61,
-      "r95_in": 37.53,
-      "sigma_y_in": 13.75,
-      "sigma_z_in": 13.73,
+      "range_ft": 100.0,
+      "mpi_y_in": -38.64,
+      "cep50_in": 13.28,
+      "r90_in": 30.31,
+      "r95_in": 34.23,
+      "sigma_y_in": 13.04,
+      "sigma_z_in": 13.04,
       "var_share_pct": {
         "paint_defects": 0.0,
-        "spin_magnus": 98.7,
+        "spin_magnus": 99.2,
         "muzzle_blast": 0.0,
+        "exit_bounce": 0.0,
         "chrony_cd_drop": 0.1,
-        "wake_chaos": 1.1
+        "wake_chaos": 0.7
       },
       "rms_in": {
-        "paint_defects": 0.01,
-        "spin_magnus": 19.3,
+        "paint_defects": 0.0,
+        "spin_magnus": 18.37,
         "muzzle_blast": 0.03,
-        "chrony_cd_drop": 0.72,
-        "wake_chaos": 2.07
+        "exit_bounce": 0.21,
+        "chrony_cd_drop": 0.56,
+        "wake_chaos": 1.54
       }
     },
-    "9. Axial 38.8 kRPM\n(Precision 0.3\u00b0 tilt)": {
+    "9. Axial 38.8 kRPM\n(Precision 0.25\u00b0 tilt)": {
       "n_shots": 10000,
-      "mpi_y_in": -48.17,
-      "cep50_in": 2.81,
-      "r90_in": 5.83,
-      "r95_in": 6.89,
-      "sigma_y_in": 2.63,
-      "sigma_z_in": 2.61,
+      "range_ft": 100.0,
+      "mpi_y_in": -38.78,
+      "cep50_in": 2.19,
+      "r90_in": 4.58,
+      "r95_in": 5.38,
+      "sigma_y_in": 2.05,
+      "sigma_z_in": 2.04,
       "var_share_pct": {
         "paint_defects": 0.0,
-        "spin_magnus": 67.0,
+        "spin_magnus": 69.5,
         "muzzle_blast": 0.0,
-        "chrony_cd_drop": 2.2,
-        "wake_chaos": 30.7
+        "exit_bounce": 0.5,
+        "chrony_cd_drop": 2.1,
+        "wake_chaos": 28.0
       },
       "rms_in": {
-        "paint_defects": 0.01,
-        "spin_magnus": 3.02,
+        "paint_defects": 0.0,
+        "spin_magnus": 2.42,
         "muzzle_blast": 0.03,
-        "chrony_cd_drop": 0.55,
-        "wake_chaos": 2.05
+        "exit_bounce": 0.2,
+        "chrony_cd_drop": 0.42,
+        "wake_chaos": 1.54
       }
     },
     "10. Smooth Sphere\n(0 rpm Phys. Floor)": {
       "n_shots": 10000,
-      "mpi_y_in": -49.64,
-      "cep50_in": 2.34,
-      "r90_in": 4.21,
-      "r95_in": 4.82,
-      "sigma_y_in": 1.96,
-      "sigma_z_in": 1.99,
+      "range_ft": 100.0,
+      "mpi_y_in": -39.67,
+      "cep50_in": 2.47,
+      "r90_in": 4.51,
+      "r95_in": 5.12,
+      "sigma_y_in": 2.1,
+      "sigma_z_in": 2.08,
       "var_share_pct": {
         "paint_defects": 0.0,
         "spin_magnus": 0.0,
         "muzzle_blast": 0.0,
+        "exit_bounce": 0.0,
         "chrony_cd_drop": 0.0,
         "wake_chaos": 100.0
       },
@@ -317,8 +350,329 @@
         "paint_defects": 0.0,
         "spin_magnus": 0.0,
         "muzzle_blast": 0.0,
+        "exit_bounce": 0.0,
         "chrony_cd_drop": 0.0,
-        "wake_chaos": 2.79
+        "wake_chaos": 2.96
+      }
+    }
+  },
+  "multi_range_ft": {
+    "50": {
+      "1. Cheap Field (40psig+rub+seam)": {
+        "n_shots": 10000,
+        "range_ft": 50.0,
+        "mpi_y_in": -7.45,
+        "cep50_in": 3.22,
+        "r90_in": 6.48,
+        "r95_in": 7.55,
+        "sigma_y_in": 2.95,
+        "sigma_z_in": 2.9,
+        "var_share_pct": {
+          "paint_defects": 21.0,
+          "spin_magnus": 69.0,
+          "muzzle_blast": 0.6,
+          "exit_bounce": 0.6,
+          "chrony_cd_drop": 0.9,
+          "wake_chaos": 7.9
+        },
+        "rms_in": {
+          "paint_defects": 1.89,
+          "spin_magnus": 3.44,
+          "muzzle_blast": 0.33,
+          "exit_bounce": 0.31,
+          "chrony_cd_drop": 0.4,
+          "wake_chaos": 1.16
+        }
+      },
+      "2. Std Tournament (20psig+mild rub)": {
+        "n_shots": 10000,
+        "range_ft": 50.0,
+        "mpi_y_in": -7.43,
+        "cep50_in": 1.93,
+        "r90_in": 3.7,
+        "r95_in": 4.33,
+        "sigma_y_in": 1.72,
+        "sigma_z_in": 1.7,
+        "var_share_pct": {
+          "paint_defects": 28.0,
+          "spin_magnus": 49.1,
+          "muzzle_blast": 0.4,
+          "exit_bounce": 0.7,
+          "chrony_cd_drop": 0.6,
+          "wake_chaos": 21.3
+        },
+        "rms_in": {
+          "paint_defects": 1.28,
+          "spin_magnus": 1.69,
+          "muzzle_blast": 0.15,
+          "exit_bounce": 0.2,
+          "chrony_cd_drop": 0.18,
+          "wake_chaos": 1.11
+        }
+      },
+      "7. Match + Air-Bearing (Zero-rub, 65% port)": {
+        "n_shots": 10000,
+        "range_ft": 50.0,
+        "mpi_y_in": -7.42,
+        "cep50_in": 0.99,
+        "r90_in": 1.85,
+        "r95_in": 2.11,
+        "sigma_y_in": 0.86,
+        "sigma_z_in": 0.84,
+        "var_share_pct": {
+          "paint_defects": 20.8,
+          "spin_magnus": 0.0,
+          "muzzle_blast": 0.0,
+          "exit_bounce": 4.3,
+          "chrony_cd_drop": 0.8,
+          "wake_chaos": 74.1
+        },
+        "rms_in": {
+          "paint_defects": 0.55,
+          "spin_magnus": 0.0,
+          "muzzle_blast": 0.01,
+          "exit_bounce": 0.25,
+          "chrony_cd_drop": 0.1,
+          "wake_chaos": 1.04
+        }
+      },
+      "10. Smooth Sphere (0 rpm Phys. Floor)": {
+        "n_shots": 10000,
+        "range_ft": 50.0,
+        "mpi_y_in": -7.42,
+        "cep50_in": 0.86,
+        "r90_in": 1.58,
+        "r95_in": 1.78,
+        "sigma_y_in": 0.74,
+        "sigma_z_in": 0.73,
+        "var_share_pct": {
+          "paint_defects": 0.0,
+          "spin_magnus": 0.0,
+          "muzzle_blast": 0.0,
+          "exit_bounce": 0.0,
+          "chrony_cd_drop": 0.0,
+          "wake_chaos": 100.0
+        },
+        "rms_in": {
+          "paint_defects": 0.0,
+          "spin_magnus": 0.0,
+          "muzzle_blast": 0.0,
+          "exit_bounce": 0.0,
+          "chrony_cd_drop": 0.0,
+          "wake_chaos": 1.04
+        }
+      }
+    },
+    "100": {
+      "1. Cheap Field (40psig+rub+seam)": {
+        "n_shots": 10000,
+        "range_ft": 100.0,
+        "mpi_y_in": -39.84,
+        "cep50_in": 13.28,
+        "r90_in": 27.36,
+        "r95_in": 31.62,
+        "sigma_y_in": 12.37,
+        "sigma_z_in": 12.16,
+        "var_share_pct": {
+          "paint_defects": 15.7,
+          "spin_magnus": 78.3,
+          "muzzle_blast": 0.7,
+          "exit_bounce": 0.1,
+          "chrony_cd_drop": 1.6,
+          "wake_chaos": 3.6
+        },
+        "rms_in": {
+          "paint_defects": 6.85,
+          "spin_magnus": 15.31,
+          "muzzle_blast": 1.43,
+          "exit_bounce": 0.61,
+          "chrony_cd_drop": 2.22,
+          "wake_chaos": 3.3
+        }
+      },
+      "2. Std Tournament (20psig+mild rub)": {
+        "n_shots": 10000,
+        "range_ft": 100.0,
+        "mpi_y_in": -39.73,
+        "cep50_in": 7.29,
+        "r90_in": 14.46,
+        "r95_in": 16.95,
+        "sigma_y_in": 6.58,
+        "sigma_z_in": 6.61,
+        "var_share_pct": {
+          "paint_defects": 21.8,
+          "spin_magnus": 65.2,
+          "muzzle_blast": 0.4,
+          "exit_bounce": 0.2,
+          "chrony_cd_drop": 1.3,
+          "wake_chaos": 11.0
+        },
+        "rms_in": {
+          "paint_defects": 4.38,
+          "spin_magnus": 7.56,
+          "muzzle_blast": 0.58,
+          "exit_bounce": 0.41,
+          "chrony_cd_drop": 1.07,
+          "wake_chaos": 3.11
+        }
+      },
+      "7. Match + Air-Bearing (Zero-rub, 65% port)": {
+        "n_shots": 10000,
+        "range_ft": 100.0,
+        "mpi_y_in": -39.68,
+        "cep50_in": 3.09,
+        "r90_in": 5.71,
+        "r95_in": 6.6,
+        "sigma_y_in": 2.69,
+        "sigma_z_in": 2.62,
+        "var_share_pct": {
+          "paint_defects": 34.0,
+          "spin_magnus": 0.0,
+          "muzzle_blast": 0.0,
+          "exit_bounce": 1.7,
+          "chrony_cd_drop": 2.3,
+          "wake_chaos": 62.0
+        },
+        "rms_in": {
+          "paint_defects": 2.19,
+          "spin_magnus": 0.0,
+          "muzzle_blast": 0.03,
+          "exit_bounce": 0.5,
+          "chrony_cd_drop": 0.57,
+          "wake_chaos": 2.95
+        }
+      },
+      "10. Smooth Sphere (0 rpm Phys. Floor)": {
+        "n_shots": 10000,
+        "range_ft": 100.0,
+        "mpi_y_in": -39.67,
+        "cep50_in": 2.44,
+        "r90_in": 4.51,
+        "r95_in": 5.18,
+        "sigma_y_in": 2.11,
+        "sigma_z_in": 2.09,
+        "var_share_pct": {
+          "paint_defects": 0.0,
+          "spin_magnus": 0.0,
+          "muzzle_blast": 0.0,
+          "exit_bounce": 0.0,
+          "chrony_cd_drop": 0.0,
+          "wake_chaos": 100.0
+        },
+        "rms_in": {
+          "paint_defects": 0.0,
+          "spin_magnus": 0.0,
+          "muzzle_blast": 0.0,
+          "exit_bounce": 0.0,
+          "chrony_cd_drop": 0.0,
+          "wake_chaos": 2.97
+        }
+      }
+    },
+    "150": {
+      "1. Cheap Field (40psig+rub+seam)": {
+        "n_shots": 10000,
+        "range_ft": 150.0,
+        "mpi_y_in": -124.18,
+        "cep50_in": 32.33,
+        "r90_in": 68.0,
+        "r95_in": 78.9,
+        "sigma_y_in": 30.76,
+        "sigma_z_in": 29.65,
+        "var_share_pct": {
+          "paint_defects": 11.7,
+          "spin_magnus": 82.2,
+          "muzzle_blast": 0.7,
+          "exit_bounce": 0.0,
+          "chrony_cd_drop": 3.3,
+          "wake_chaos": 2.1
+        },
+        "rms_in": {
+          "paint_defects": 14.61,
+          "spin_magnus": 38.75,
+          "muzzle_blast": 3.63,
+          "exit_bounce": 0.94,
+          "chrony_cd_drop": 7.75,
+          "wake_chaos": 6.16
+        }
+      },
+      "2. Std Tournament (20psig+mild rub)": {
+        "n_shots": 10000,
+        "range_ft": 150.0,
+        "mpi_y_in": -123.58,
+        "cep50_in": 16.97,
+        "r90_in": 35.5,
+        "r95_in": 41.37,
+        "sigma_y_in": 15.93,
+        "sigma_z_in": 15.71,
+        "var_share_pct": {
+          "paint_defects": 16.8,
+          "spin_magnus": 73.2,
+          "muzzle_blast": 0.4,
+          "exit_bounce": 0.1,
+          "chrony_cd_drop": 2.8,
+          "wake_chaos": 6.7
+        },
+        "rms_in": {
+          "paint_defects": 9.16,
+          "spin_magnus": 19.11,
+          "muzzle_blast": 1.47,
+          "exit_bounce": 0.61,
+          "chrony_cd_drop": 3.73,
+          "wake_chaos": 5.79
+        }
+      },
+      "7. Match + Air-Bearing (Zero-rub, 65% port)": {
+        "n_shots": 10000,
+        "range_ft": 150.0,
+        "mpi_y_in": -123.3,
+        "cep50_in": 6.26,
+        "r90_in": 11.63,
+        "r95_in": 13.57,
+        "sigma_y_in": 5.59,
+        "sigma_z_in": 5.27,
+        "var_share_pct": {
+          "paint_defects": 41.2,
+          "spin_magnus": 0.0,
+          "muzzle_blast": 0.0,
+          "exit_bounce": 0.9,
+          "chrony_cd_drop": 6.7,
+          "wake_chaos": 51.2
+        },
+        "rms_in": {
+          "paint_defects": 4.91,
+          "spin_magnus": 0.0,
+          "muzzle_blast": 0.08,
+          "exit_bounce": 0.74,
+          "chrony_cd_drop": 1.98,
+          "wake_chaos": 5.47
+        }
+      },
+      "10. Smooth Sphere (0 rpm Phys. Floor)": {
+        "n_shots": 10000,
+        "range_ft": 150.0,
+        "mpi_y_in": -123.27,
+        "cep50_in": 4.51,
+        "r90_in": 8.22,
+        "r95_in": 9.51,
+        "sigma_y_in": 3.87,
+        "sigma_z_in": 3.83,
+        "var_share_pct": {
+          "paint_defects": 0.0,
+          "spin_magnus": 0.0,
+          "muzzle_blast": 0.0,
+          "exit_bounce": 0.0,
+          "chrony_cd_drop": 0.0,
+          "wake_chaos": 100.0
+        },
+        "rms_in": {
+          "paint_defects": 0.0,
+          "spin_magnus": 0.0,
+          "muzzle_blast": 0.0,
+          "exit_bounce": 0.0,
+          "chrony_cd_drop": 0.0,
+          "wake_chaos": 5.44
+        }
       }
     }
   }

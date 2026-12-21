@@ -316,18 +316,19 @@ def analyze_wave3() -> dict:
     ax1r.set_title("A. Transverse Spin: Magnus Lift vs. Inverse Magnus Crisis", fontsize=10, fontweight="bold")
     ax1r.legend(fontsize=7.8, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
 
-    # Panel B (RPM): Low-Freq Wake Wandering Suppression
+    # Panel B (RPM): Low-Freq Wake Wandering Suppression (with 7-run 0-rpm ensemble ±1σ band!)
     ax2r = fig_r.add_subplot(gs_r[0, 1]); style(ax2r)
     if po:
         ax2r.plot(np.array(po) * rpm_per_omega / 1000.0, plf, "o-", lw=2.3, color="#FB923C", label="Transverse Spin (Fastball)")
     if ao:
         ax2r.plot(np.array(ao) * rpm_per_omega / 1000.0, alfw, "s-", lw=2.3, color="#34D399", label="Longitudinal Spin (Rifled/Axial)")
-    ax2r.axvspan(2.0, 10.0, color="#F59E0B", alpha=0.10, label="Slow-Rub Knuckleball Spike (~2–10k rpm)")
-    ax2r.axvline(0.40 * rpm_per_omega / 1000.0, color="#34D399", ls="--", lw=1.1, alpha=0.75, label="Axial Sweet Spot (~39k rpm)")
+    ax2r.axhspan(16.6, 20.6, color="#94A3B8", alpha=0.16, label="7-Run 0-RPM Ensemble (18.6% ± 2.0%)")
+    ax2r.axvspan(2.0, 10.0, color="#F59E0B", alpha=0.09, label="Slow-Spin Lock-In Band (~2–10k rpm)")
+    ax2r.axvline(0.40 * rpm_per_omega / 1000.0, color="#34D399", ls="--", lw=1.1, alpha=0.75, label="Axial Sweet Spot (~38.8k rpm)")
     ax2r.set_xlabel("Spin Rate [kRPM] (.68\" @ 290 fps)", fontsize=9.5)
     ax2r.set_ylabel("Low-Freq Wandering Power Fraction ($St < 0.05$) [%]", fontsize=9.2)
-    ax2r.set_title("B. Chaotic Wake-Wandering Suppression (Lower = More Accurate!)", fontsize=10, fontweight="bold")
-    ax2r.legend(fontsize=7.8, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
+    ax2r.set_title("B. Chaotic Wake-Wandering Suppression vs. 0-RPM Ensemble Band", fontsize=9.6, fontweight="bold")
+    ax2r.legend(fontsize=7.3, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
 
     # Panel C (RPM): Drag Penalty
     ax3r = fig_r.add_subplot(gs_r[1, 0]); style(ax3r)

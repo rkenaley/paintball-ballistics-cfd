@@ -29,9 +29,9 @@ OM_PTS = np.array([0.0, 0.02, 0.04, 0.07, 0.10, 0.15, 0.25, 0.40, 0.60])
 CL_PTS = np.array([0.0, 0.031, 0.051, 0.086, 0.116, 0.174, 0.246, 0.325, 0.390])
 CD_PTS = np.array([0.5002, 0.5061, 0.5044, 0.5035, 0.5017, 0.5084, 0.5351, 0.5750, 0.6354])
 
-# Pure-wake horizontal (in-plane lift axis when tilted 90 deg!) 1-sigma at 100 ft from Wave 3 GPU
+# Exact 3D drag-coupled 1D wake 1-sigma at 100 ft (7-run 0-rpm ensemble S0=0.03025 + Wave 3 GPU PSDs)
 # Note: when tilted 90 deg, lift-plane (Cy) is HORIZONTAL and spin-axis (Cz) is VERTICAL!
-SIG_LIFT_WAKE_100 = np.array([1.92, 2.84, 2.13, 2.92, 2.36, 0.64, 0.53, 0.62, 0.83])
+SIG_LIFT_WAKE_100 = np.array([2.10, 2.70, 1.97, 1.73, 1.71, 0.92, 0.60, 0.75, 0.73])
 
 
 def integrate_3d_hook(U0: float, rpm_eff: float, yaw0_rad: float = 0.0, pitch0_rad: float = 0.0,
@@ -182,9 +182,9 @@ def run_analysis():
     rpms = [
         ("0 RPM (Straight)",            0.0,    "#94A3B8", "--"),
         ("3,000 RPM (Gentle Hook)",     3000.0, "#38BDF8", "-"),
-        ("5,755 RPM (Flatline 90°)",    5755.0, "#10B981", "-"),
+        ("5,706 RPM (Flatline 90°)",    5706.0, "#10B981", "-"),
         ("10,000 RPM (High Apex 90°)", 10000.0, "#F59E0B", "-"),
-        ("14,660 RPM (Wake-Locked 90°)", 14660.0, "#EF4444", "-"),
+        ("14,553 RPM (Wake-Locked 90°)", 14553.0, "#EF4444", "-"),
     ]
     dists = [40.0, 60.0, 80.0, 100.0, 120.0]
 
@@ -270,7 +270,7 @@ def run_analysis():
         m = x_ft <= 90.0
         lbl = f"{label.split(' (')[0]}: reach {r['reach_behind_in']:+.1f}\" ({r['inward_angle_deg']:.1f}°)"
         ax1.plot(x_ft[m], z_ft[m], color=col, ls=ls, lw=1.9, label=lbl, zorder=7)
-        if rpm == 5755.0:
+        if rpm == 5706.0:
             # Show +/-10% RPM ribbon!
             tr_p = integrate_3d_hook(U_LAUNCH, rpm * 1.10, yaw0_rad=math.radians(r["yaw0_deg"]), x_max_m=90 * FT_TO_M)
             tr_m = integrate_3d_hook(U_LAUNCH, rpm * 0.90, yaw0_rad=math.radians(r["yaw0_deg"]), x_max_m=90 * FT_TO_M)
@@ -305,7 +305,7 @@ def run_analysis():
         z_ft = tr["z"] / FT_TO_M
         m = (x_ft >= 68.0) & (x_ft <= 90.0)
         ax2.plot(x_ft[m], z_ft[m], color=col, ls=ls, lw=2.0, zorder=7)
-        if rpm in (5755.0, 14660.0):
+        if rpm in (5706.0, 14553.0):
             tr_p = integrate_3d_hook(U_LAUNCH, rpm * 1.10, yaw0_rad=math.radians(r["yaw0_deg"]), x_max_m=91 * FT_TO_M)
             tr_m = integrate_3d_hook(U_LAUNCH, rpm * 0.90, yaw0_rad=math.radians(r["yaw0_deg"]), x_max_m=91 * FT_TO_M)
             xg = np.linspace(68, 90, 120)
@@ -320,7 +320,7 @@ def run_analysis():
     ax2.set_ylabel("Lateral z [ft]", fontsize=8.5)
     ax2.set_title("B. TRUE 1:1 Corner Close-Up (Shaded = ±10% RPM Scatter Clipping Bunker!)", fontsize=9.8, fontweight="bold")
     ax2.annotate(
-        "Even at 14.7 kRPM, ±10% RPM jitter\nspans ±8\" at corner (~40% bunker clips!)",
+        "Even at 14.6 kRPM, ±10% RPM jitter\nspans ±8\" at corner (~40% bunker clips!)",
         xy=(80.0, 0.17), xytext=(71.2, 2.3),
         arrowprops=dict(arrowstyle="->", color="#FBBF24", lw=1.2),
         fontsize=7.8, color="#FDE68A",

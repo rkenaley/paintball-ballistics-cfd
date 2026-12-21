@@ -1,0 +1,115 @@
+{
+  "w7d_stat_d075_1000": {
+    "desc": "Stationary bore control on +0.75 mm e=0.15 mm converged to 1000 iters",
+    "status": "done",
+    "wall_min": 10.81,
+    "convergence": {
+      "last_time": 1000.0,
+      "p_init_res": 0.0008748511,
+      "ux_init_res": 0.0008565909,
+      "cont_local": 0.135183,
+      "cont_global": -0.00386103,
+      "cont_cumulative": 0.437623
+    },
+    "flux": {
+      "inletFlux": -0.0036652008,
+      "outletFlux": 0.0036651595,
+      "mass_imbalance_pct": 0.001
+    },
+    "forces": {
+      "it_min": 750.0,
+      "it_max": 1000.0,
+      "n_samples": 26,
+      "Fx_mean_N": 3.43954,
+      "Fy_mean_N": -0.25859,
+      "Fz_mean_N": -0.03593,
+      "Fy_std_N": 0.00593,
+      "Fz_std_N": 0.00462,
+      "Fy_sem_N": 0.00233,
+      "Fy_end_N": -0.258,
+      "Fz_end_N": -0.03635
+    }
+  },
+  "w7d_flute6_land_e15": {
+    "desc": "6-Flute (0.25mm) +0.75mm rotated 30 deg (ball displaced toward LAND, 0.225mm min gap)",
+    "dD_mm": 0.75,
+    "ecc_mm": 0.15,
+    "n_flutes": 6,
+    "flute_depth_mm": 0.25,
+    "phase_deg": 30.0,
+    "status": "done",
+    "wall_min": 25.88,
+    "checkMesh": {
+      "cells": 408060,
+      "max_non_ortho": 64.23311,
+      "avg_non_ortho": 10.57544,
+      "max_skewness": 1.821557,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "convergence": {
+      "last_time": 1000.0,
+      "p_init_res": 0.002571508,
+      "ux_init_res": 0.00334096,
+      "cont_local": 0.4412459,
+      "cont_global": 0.01537984,
+      "cont_cumulative": -19.86573
+    },
+    "flux": {
+      "inletFlux": -0.0038802858,
+      "outletFlux": 0.003880456,
+      "mass_imbalance_pct": 0.004
+    },
+    "forces": {
+      "it_min": 550.0,
+      "it_max": 1000.0,
+      "n_samples": 46,
+      "Fx_mean_N": 3.47395,
+      "Fy_mean_N": -0.13825,
+      "Fz_mean_N": -0.04574,
+      "Fy_std_N": 0.04796,
+      "Fz_std_N": 0.02083,
+      "Fy_sem_N": 0.01414,
+      "Fy_end_N": -0.2401,
+      "Fz_end_N": -0.0908
+    }
+  },
+  "w7d_comp_lomakin_20psig": {
+    "desc": "Compressible choked 20 psig moving-bore Lomakin check (+0.75mm smooth, e=0.15mm)",
+    "p_up_psig": 20.0,
+    "dD_mm": 0.75,
+    "ecc_mm": 0.15,
+    "moving_bore": true,
+    "status": "done",
+    "wall_min": 15.64,
+    "convergence": {
+      "last_time": 600.0,
+      "p_init_res": 0.0001549758,
+      "ux_init_res": 0.0005716418,
+      "cont_local": 1.30586,
+      "cont_global": -0.4322627,
+      "cont_cumulative": -418.6005
+    },
+    "flux": {
+      "inletFlux": -0.011812952,
+      "outletFlux": 0.01180673,
+      "mass_imbalance_pct": 0.053
+    },
+    "mdot_kg_s": 0.011807,
+    "Q_SL_per_s": 9.806,
+    "forces": {
+      "it_min": 350.0,
+      "it_max": 600.0,
+      "n_samples": 26,
+      "Fx_mean_N": 33.94386,
+      "Fy_mean_N": -0.69986,
+      "Fz_mean_N": -0.03717,
+      "Fy_std_N": 0.03479,
+      "Fz_std_N": 0.07661,
+      "Fy_sem_N": 0.01365,
+      "Fy_end_N": -0.65823,
+      "Fz_end_N": -0.18929
+    }
+  }
+}

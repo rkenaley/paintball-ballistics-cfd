@@ -41,7 +41,9 @@ from render_muzzle_blast_movie import _load_stl_z0_polygons
 W5_DIR = CASES_OF_DIR / "wave5_v2"
 W7_DIR = CASES_OF_DIR / "wave7_opt"
 W7C_DIR = CASES_OF_DIR / "wave7c_lomakin"
+W7D_DIR = CASES_OF_DIR / "wave7d_audit"
 W7C_STATUS = REPORT_DIR / "wave7c_lomakin_status.json"
+W7D_STATUS = REPORT_DIR / "wave7d_audit_status.json"
 W5A_STATUS = REPORT_DIR / "wave5a_v2_status.json"
 
 
@@ -94,15 +96,23 @@ def render_diagnostic_cutaway() -> Path:
     # Use the 100% mesh-pinch-free dD = +0.75 mm, e = +0.15 mm moving vs. stationary pair
     # (30-40 resolved points in BOTH 0.225 mm top and 0.525 mm bottom gaps!)
     st7c = json.loads(W7C_STATUS.read_text(encoding="utf-8")) if W7C_STATUS.exists() else {}
+    st7d = json.loads(W7D_STATUS.read_text(encoding="utf-8")) if W7D_STATUS.exists() else {}
     c_mov = W7C_DIR / "w7c_smooth_d075_e15_1000"
-    c_stat = W7C_DIR / "w7c_stat_d075_e15_control"
     sl_mov = _load_slice_pair(c_mov, "1000", "z0")
-    sl_stat = _load_slice_pair(c_stat, "600", "z0")
     fy_mov = st7c["w7c_smooth_d075_e15_1000"]["forces"]["Fy_mean_N"]
-    fy_stat = st7c["w7c_stat_d075_e15_control"]["forces"]["Fy_mean_N"]
+    if st7d.get("w7d_stat_d075_1000", {}).get("status") == "done":
+        c_stat = W7D_DIR / "w7d_stat_d075_1000"
+        sl_stat = _load_slice_pair(c_stat, "1000", "z0")
+        fy_stat = st7d["w7d_stat_d075_1000"]["forces"]["Fy_mean_N"]
+        stat_tag = "1,000 iters"
+    else:
+        c_stat = W7C_DIR / "w7c_stat_d075_e15_control"
+        sl_stat = _load_slice_pair(c_stat, "600", "z0")
+        fy_stat = st7c["w7c_stat_d075_e15_control"]["forces"]["Fy_mean_N"]
+        stat_tag = "600 iters"
     ratio_ms = abs(fy_stat) / max(1e-6, abs(fy_mov))
 
-    R_ball_mm = D_68 * 500.0   # 8.636 mm
+    R_ball_mm = D_68 * 500.0   # 8.700 mm (D_68 = 17.40 mm = 0.685 in)
     R_bore_mm = R_ball_mm + 0.375  # dD = +0.75 mm -> +0.375 mm radial
     ecc_mm = 0.15
 
@@ -148,8 +158,8 @@ def render_diagnostic_cutaway() -> Path:
     for idx, (pg, ux, uy, ttl, fy_v, note) in enumerate([
         (pm, uxm, uym, f"A. Moving Bore (U_bore = -88.4 m/s, REAL Frame) — Fy = {fy_mov:+.3f} N ({abs(fy_mov)/0.0294:.1f}g Centering)",
          fy_mov, f"Backward wall Couette shear\nreduces centering {ratio_ms:.1f}× vs static\nbore; STILL strongly centering!"),
-        (ps, uxs, uys, f"B. Stationary Bore Control (U_bore = 0) — Fy = {fy_stat:+.3f} N ({abs(fy_stat)/0.0294:.1f}g Centering)",
-         fy_stat, "Clean open-gap control\n(no cell pinch!): pure Poiseuille\nLomakin pressure differential."),
+        (ps, uxs, uys, f"B. Stationary Bore Control ({stat_tag}) — Fy = {fy_stat:+.3f} N ({abs(fy_stat)/0.0294:.1f}g Centering)",
+         fy_stat, f"Converged open-gap control ({stat_tag}):\npure Poiseuille Lomakin cushion\n({ratio_ms:.2f}× moving-bore force)."),
     ]):
         ax = fig.add_subplot(gs[0, idx])
         style_ax(ax)
@@ -249,9 +259,10 @@ def render_diagnostic_cutaway() -> Path:
     return out_png
 
 
-def render_spring_and_movie() -> None:
-    """Render converged Wave 7C spring-curve + flute comparison figure AND Lomakin centering movie."""
+def render_spring_and_movie(fig_only: bool = False) -> None:
+    """Render converged Wave 7C/7D spring-curve + flute comparison figure AND Lomakin centering movie."""
     st = json.loads(W7C_STATUS.read_text(encoding="utf-8"))
+    st7d = json.loads(W7D_STATUS.read_text(encoding="utf-8")) if W7D_STATUS.exists() else {}
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     VIDEOS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -279,9 +290,9 @@ def render_spring_and_movie() -> None:
     # 2. Converged flute re-check table (500..1000 iters, exact mean +/- SEM)
     flute_rows = []
     for key, lbl in [
-        ("w7c_smooth_d075_e15_1000",  "Smooth +0.75 mm"),
-        ("w7c_flute6_d075_e15_1000",  "6-Flute (0.25mm) +0.75"),
-        ("w7c_flute12_d075_e15_1000", "12-Flute (0.20mm) +0.75"),
+        ("w7c_smooth_d075_e15_1000",  "Smooth\n+0.75 mm"),
+        ("w7c_flute6_d075_e15_1000",  "6-Flute\nTrough (0°)"),
+        ("w7c_flute12_d075_e15_1000", "12-Flute\n(0.20 mm)"),
     ]:
         if key in st and st[key].get("status") == "done":
             f = st[key]["forces"]
@@ -292,6 +303,16 @@ def render_spring_and_movie() -> None:
                 "Q": abs(st[key]["flux"]["outletFlux"]) * 1000.0,
                 "imb": st[key]["flux"]["mass_imbalance_pct"],
             })
+    if st7d.get("w7d_flute6_land_e15", {}).get("status") == "done":
+        v7d = st7d["w7d_flute6_land_e15"]
+        f = v7d["forces"]
+        flute_rows.insert(2, {
+            "label": "6-Flute\nLand (30°)", "key": "w7d_flute6_land_e15",
+            "Fy": f["Fy_mean_N"], "Fy_sem": f["Fy_sem_N"],
+            "Fz": f["Fz_mean_N"], "Fz_std": f["Fz_std_N"],
+            "Q": abs(v7d["flux"]["outletFlux"]) * 1000.0,
+            "imb": v7d["flux"]["mass_imbalance_pct"],
+        })
 
     # Fit smooth odd polynomial (linear + cubic) to Lomakin spring curve for ODE movie!
     coeffs = np.polyfit(e_sym, fy_sym, deg=3)
@@ -339,7 +360,7 @@ def render_spring_and_movie() -> None:
     ax1.set_ylabel("Restoring Centering Force |Fy| [N]  (Toward Axis)", fontsize=8.5)
     ax1.set_title("A. Exact Moving-Bore Lomakin Spring Law Fy(e) (Smooth +0.75 mm)", fontsize=9.6, fontweight="bold")
     ax1.set_xlim(-0.01, 0.39)
-    ax1.set_ylim(-0.02, max(-fy_arr) * 1.28 + 0.05)
+    ax1.set_ylim(-0.035, max(-fy_arr) * 1.28 + 0.05)
     ax1.legend(loc="upper left", fontsize=7.6, facecolor="#0B1220", edgecolor="#334155", labelcolor="#F1F5F9")
 
     # Panel B: Converged 1,000-Iter Flute Comparison WITH Exact SEM Error Bars!
@@ -348,26 +369,27 @@ def render_spring_and_movie() -> None:
     xb = np.arange(len(flute_rows))
     fys = [-r["Fy"] for r in flute_rows]
     fsems = [r["Fy_sem"] for r in flute_rows]
-    cols_b = ["#38BDF8", "#F59E0B", "#10B981"]
-    bars = ax2.bar(xb, fys, yerr=fsems, capsize=5, width=0.52, color=cols_b[:len(xb)], edgecolor="#E2E8F0", lw=0.8)
+    cols_b = ["#38BDF8", "#10B981", "#F472B6", "#F59E0B"]
+    bars = ax2.bar(xb, fys, yerr=fsems, capsize=5, width=0.55, color=cols_b[:len(xb)], edgecolor="#E2E8F0", lw=0.8)
     for i, r in enumerate(flute_rows):
-        ax2.text(i, -r["Fy"] + r["Fy_sem"] + 0.008, f"{-r['Fy']:.3f} ± {r['Fy_sem']:.3f} N\n(Q={r['Q']:.2f} L/s)",
-                 ha="center", va="bottom", fontsize=7.8, fontweight="bold", color="#F8FAFC")
+        ax2.text(i, -r["Fy"] + r["Fy_sem"] + 0.007, f"{-r['Fy']:.3f} ± {r['Fy_sem']:.3f} N\n(Q={r['Q']:.2f} L/s)",
+                 ha="center", va="bottom", fontsize=7.2, fontweight="bold", color="#F8FAFC")
     ax2.set_xticks(xb)
-    ax2.set_xticklabels([r["label"] for r in flute_rows], fontsize=8.2, color="#E2E8F0")
+    ax2.set_xticklabels([r["label"] for r in flute_rows], fontsize=8.0, color="#E2E8F0")
     ax2.set_ylabel("Mean Centering Force |Fy| [N] (Iters 550–1,000)", fontsize=8.5)
-    ax2.set_ylim(0, max(fys) * 1.40 + 0.05)
-    ax2.set_title("B. Converged Flute Comparison (±SEM Error Bars, Zero Hand-Waving)", fontsize=9.6, fontweight="bold")
+    ax2.set_ylim(0, max(fys) * 1.42 + 0.05)
+    ax2.set_title("B. Converged Flute & Azimuthal Phase Check (±SEM, 1,000 Iters)", fontsize=9.4, fontweight="bold")
 
     # Panel C: TRUE 1:1 x=0 Cross-Section Pressure Cutaway of Converged 6-Flute Champion!
+    # Note: _interp_2d(pts_2d, vals, x_g, y_g) queries (x_g, y_g) = (z, y), so pass (z, y) = xyz[:, [2, 1]]!
     ax3 = fig.add_subplot(gs[1, 0])
     style_ax(ax3)
     f6_dir = W7C_DIR / "w7c_flute6_d075_e15_1000"
     sl_x0 = _load_slice_pair(f6_dir, "1000", "x0")
-    yz = sl_x0["xyz"][:, 1:3]
+    zy = sl_x0["xyz"][:, [2, 1]]
     yg = np.linspace(-9.4, 9.4, 240)
     zg = np.linspace(-9.4, 9.4, 240)
-    pg_x0 = _interp_2d(yz, sl_x0["p_kpa"], zg, yg, max_edge_mm=1.2)
+    pg_x0 = _interp_2d(zy, sl_x0["p_kpa"], zg, yg, max_edge_mm=1.2)
     ZZ, YY = np.meshgrid(zg, yg)
     pg_x0[np.hypot(ZZ, YY - 0.15) <= D_68 * 500.0 + 0.015] = np.nan
     cm_x0 = plt.get_cmap("turbo").copy()
@@ -382,20 +404,19 @@ def render_spring_and_movie() -> None:
     cb3.set_label("p [kPa]", fontsize=8, color="#E2E8F0")
     cb3.ax.tick_params(colors="#CBD5E1", labelsize=7.5)
 
-    # Panel D: Simulated 4 ms In-Barrel Trajectory Using Exact OpenFOAM Spring Curve!
+    # Panel D: Simulated 4.5 ms In-Barrel Trajectory — Showing Underdamped Oscillation vs Breech Centering!
     ax4 = fig.add_subplot(gs[1, 1])
     style_ax(ax4)
     m_ball = 0.0030
     dt = 1e-5
-    T_brl = 0.0045  # 4.5 ms (~8-9" barrel travel @ 290 fps)
+    T_brl = 0.0045
     ts_sim = np.arange(0.0, T_brl, dt)
-    # Integrate: m * y'' = F_lomakin(y) - c_damp * y'
-    # Include both lightly damped (pure fluid squeeze-film estimate c=0.06 N·s/m) and undamped upper bound
-    for c_damp, col, ls, lbl in [
-        (0.08, "#10B981", "-",  "Lomakin Air Bearing (CFD Fy(e), c=0.08 N·s/m)"),
-        (0.00, "#38BDF8", "--", "Undamped Lomakin Oscillation (c=0)"),
+    for y0_mm, c_damp, col, ls, lbl in [
+        (0.30, 0.00, "#38BDF8", "--", "Bare Overbore e₀=0.30 mm, Undamped (c=0)"),
+        (0.30, 0.08, "#F59E0B", "-",  "Bare Overbore e₀=0.30 mm, Real Seal Damp (ζ≈2.6% → exit bounce!)"),
+        (0.04, 0.08, "#10B981", "-",  "Breech-Centered Collet e₀=0.04 mm (ζ≈2.6% → near-zero exit angle!)"),
     ]:
-        y_mm = 0.30  # Released near upper wall!
+        y_mm = y0_mm
         v_mms = 0.0
         ys = []
         for t in ts_sim:
@@ -410,14 +431,16 @@ def render_spring_and_movie() -> None:
     ax4.text(0.15, 0.345, "Upper Bore Wall (+0.375 mm)", color="#FCA5A5", fontsize=7.2, va="top")
     ax4.set_xlabel("In-Barrel Travel Time [ms]  (0 → 4.5 ms ≈ 8\" Control Bore)", fontsize=8.3)
     ax4.set_ylabel("Ball Center Offset y [mm]", fontsize=8.3)
-    ax4.set_title("D. Dynamic Self-Centering Trajectory From Wall Release (e₀ = +0.30 mm)", fontsize=9.6, fontweight="bold")
+    ax4.set_title("D. Underdamped Lomakin Oscillator (ζ≈2.6%) — Why Breech Centering Matters!", fontsize=9.2, fontweight="bold")
     ax4.set_ylim(-0.36, 0.40)
-    ax4.legend(loc="lower right", fontsize=7.4, facecolor="#0B1220", edgecolor="#334155", labelcolor="#F1F5F9")
+    ax4.legend(loc="lower right", fontsize=6.9, facecolor="#0B1220", edgecolor="#334155", labelcolor="#F1F5F9")
 
     out_fig = FIGURES_DIR / "w7c_lomakin_spring_and_flutes.png"
     fig.savefig(str(out_fig), dpi=160, facecolor=fig.get_facecolor())
     plt.close(fig)
     print(f"[SAVED] {out_fig}", flush=True)
+    if fig_only:
+        return
 
     # ---- Render Actual Ball-in-Barrel Lomakin Self-Centering Movie (TRUE 1:1!) ----
     # Preload CFD pressure fields across spring offsets (0.000, 0.075, 0.150, 0.225, 0.300 mm)
@@ -584,8 +607,9 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--diagnostic", action="store_true")
     ap.add_argument("--movie", action="store_true")
+    ap.add_argument("--fig-only", action="store_true")
     args = ap.parse_args()
     if args.diagnostic:
         render_diagnostic_cutaway()
-    if args.movie:
-        render_spring_and_movie()
+    if args.movie or args.fig_only:
+        render_spring_and_movie(fig_only=args.fig_only and not args.movie)

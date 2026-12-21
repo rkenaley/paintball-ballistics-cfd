@@ -144,9 +144,15 @@ def simulate_2d_rk4(
         t += dt
 
     xs_a, ys_a = np.array(xs), np.array(ys)
-    # Distance within +/- 1.5 ft of launch height (flat-shot corridor)
-    flat_mask = (ys_a >= (y0_ft - 1.5)) & (ys_a <= (y0_ft + 1.5))
-    flat_range_ft = float(np.max(xs_a[flat_mask])) if np.any(flat_mask) else 0.0
+    # Continuous flat-shot corridor: distance until FIRST exit from [y0 - 1.5, y0 + 1.5] ft!
+    in_corridor = (ys_a >= (y0_ft - 1.5)) & (ys_a <= (y0_ft + 1.5))
+    outside_idx = np.where(~in_corridor)[0]
+    if len(outside_idx) == 0:
+        flat_range_ft = float(xs_a[-1])
+    elif outside_idx[0] == 0:
+        flat_range_ft = 0.0
+    else:
+        flat_range_ft = float(xs_a[outside_idx[0] - 1])
     return {
         "muzzle_rpm": muzzle_rpm,
         "fill_mode": fill_mode,
@@ -273,7 +279,19 @@ def main():
     ax2.plot(rpm_sweep / 1000.0, r_imp, lw=2.1, ls="--", color="#FB923C", label="Empire Apex (tip ramp): Total Range")
     ax2.plot(rpm_sweep / 1000.0, f_bar, lw=1.6, ls=":", color="#6EE7B7", label="Flatline: ±1.5 ft Flat Corridor")
     ax2.plot(rpm_sweep / 1000.0, f_imp, lw=1.6, ls=":", color="#FDBA74", label="Apex: ±1.5 ft Flat Corridor")
-    ax2.axvspan(2.0, 10.0, color="#F59E0B", alpha=0.14, label="Wave 3 Knuckleball Chaos Spike (2–10 kRPM)")
+    opt_fl = bench["flatline_4ms_barrel_600cP"]
+    opt_ap = bench["empire_apex_tip_ramp_600cP"]
+    ax2.scatter([opt_fl["opt_flat_muzzle_rpm"] / 1000.0, opt_ap["opt_flat_muzzle_rpm"] / 1000.0],
+                [opt_fl["max_flat_corridor_ft"], opt_ap["max_flat_corridor_ft"]],
+                color=["#6EE7B7", "#FDBA74"], edgecolor="#0B1220", s=55, zorder=7)
+    ax2.annotate(f"Flatline Peak\n{opt_fl['max_flat_corridor_ft']:.0f} ft @ {opt_fl['opt_flat_muzzle_rpm']/1000:.1f}k",
+                 xy=(opt_fl["opt_flat_muzzle_rpm"] / 1000.0, opt_fl["max_flat_corridor_ft"]),
+                 xytext=(1.1, 215), fontsize=7.3, color="#6EE7B7", fontweight="bold",
+                 arrowprops=dict(arrowstyle="->", color="#6EE7B7", lw=1.0))
+    ax2.annotate(f"Apex Peak\n{opt_ap['max_flat_corridor_ft']:.0f} ft @ {opt_ap['opt_flat_muzzle_rpm']/1000:.1f}k",
+                 xy=(opt_ap["opt_flat_muzzle_rpm"] / 1000.0, opt_ap["max_flat_corridor_ft"]),
+                 xytext=(13.6, 145), fontsize=7.3, color="#FDBA74", fontweight="bold",
+                 arrowprops=dict(arrowstyle="->", color="#FDBA74", lw=1.0))
     ax2.axhline(250, color="#F8FAFC", ls=":", lw=0.9, alpha=0.6)
     ax2.set_xlim(0, 26); ax2.set_ylim(0, 320)
     ax2.set_xlabel("Muzzle Exit Outer-Shell Spin [kRPM]", fontsize=9.5)
@@ -293,17 +311,19 @@ def main():
     ax3.set_title("C. Why Apex Must Over-Spin the Shell (Ekman Core Drop in First 10 ft)", fontsize=10, fontweight="bold")
     ax3.legend(fontsize=7.8, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
 
-    # Panel D: WHY Longitudinal Spin Fascinates — Backspin vs Axial on Wave 3 Chaos Curve (RPM!)
+    # Panel D: Downrange Effective Spin vs Wake Chaos (honestly comparing downrange RPM, not muzzle RPM!)
     ax4 = fig.add_subplot(gs[1, 1]); style(ax4)
     ax4.plot(curves["om_gpu"] * RPM_PER_OMEGA / 1000.0, curves["lf_gpu"], "o-", lw=2.2, color="#FB923C", label="Transverse / Backspin (Flatline/Apex)")
     ax4.plot(curves["om_par"] * RPM_PER_OMEGA / 1000.0, curves["lf_par"], "s-", lw=2.2, color="#34D399", label="Longitudinal / Axial (Rifled — 0 hop!)")
-    ax4.axvspan(rpm_fl_250 / 1000.0 - 0.5, rpm_ap_250 / 1000.0 + 0.5, color="#F59E0B", alpha=0.14, label=f"Flatline–Apex 250 ft Band ({rpm_fl_250/1000:.1f}–{rpm_ap_250/1000:.1f} kRPM)")
-    ax4.axvline(38.8, color="#38BDF8", ls="--", lw=1.2, label="Axial Sweet Spot (~38.8 kRPM, -68% chaos!)")
+    ax4.axhspan(16.6, 20.6, color="#94A3B8", alpha=0.14, label="7-Run 0-RPM Ensemble Band (18.6% ± 2.0%)")
+    dr_250 = (rpm_fl_250 * 0.841) / 1000.0
+    ax4.axvspan(3.5, dr_250 + 0.4, color="#F59E0B", alpha=0.14, label=f"Flatline & Apex Downrange Spin (3.5–{dr_250:.1f} kRPM)")
+    ax4.axvline(38.8, color="#38BDF8", ls="--", lw=1.2, label="Axial Sweet Spot (~38.8 kRPM, -74% LF!)")
     ax4.set_xlim(0, 65)
-    ax4.set_xlabel("Spin Rate [kRPM] (.68\" @ 290 fps)", fontsize=9.5)
+    ax4.set_xlabel("Downrange Effective Solid-Body Spin Rate [kRPM] (.68\" @ 290 fps)", fontsize=9.2)
     ax4.set_ylabel("Low-Freq Wake Wandering Power ($St < 0.05$) [%]", fontsize=9.2)
-    ax4.set_title("D. The Backspin Trap: Flatline/Apex Sit Right on the Knuckleball Spike!", fontsize=9.8, fontweight="bold")
-    ax4.legend(fontsize=7.4, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
+    ax4.set_title("D. Downrange Spin Regime: Backspin Sits Near 0-RPM Band (Jitter Drives Spread!)", fontsize=9.3, fontweight="bold")
+    ax4.legend(fontsize=7.2, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
 
     fig.suptitle("2D Magnus Trajectory Modeller — Flatline vs. Apex RPM Benchmark (600 cP Newtonian Fill; CFD τ_aero = 7.5 s)", fontsize=11.8, fontweight="bold", color="#F8FAFC", y=0.97)
     out_png = FIGURES_DIR / "w6_2d_magnus_flatline_apex.png"

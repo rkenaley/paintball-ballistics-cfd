@@ -157,42 +157,48 @@ def compute_caliber_scaling_physics(cd_re_func) -> dict:
     x_eval_m = x_eval_ft * 0.3048
     g = 9.80665
 
-    def integrate_100ft(D: float, m: float, U0: float, s_perp_lo: float = 0.01441):
-        """Integrate 1D drag + EXACT Welch zero-freq PSD stochastic wake-wandering RMS drift + gravity drop to 100 ft.
+    def integrate_100ft(D: float, m: float, U0: float, s_perp_lo: float = 0.03025):
+        """Integrate exact 3D quadratic-drag-coupled trajectory, drop, crosswind, steady-hook, & exact Welch PSD wake drift to 100 ft.
 
-        Exact continuous-time random-walk variance for isotropic 2D lateral force with one-sided
-        dimensionless Strouhal PSD S_Cperp^(1)(St -> 0) = S_Cy(0) + S_Cz(0):
-            sigma_1D^2 = (1/4) * S_Cperp^(1)(0) * integral_0^T (T - t)^2 * (q(t)*A/m)^2 * (D / u(t)) dt
-        Calibrated directly from w0_gpu_smooth_std/force_history.csv (0.005 <= St <= 0.035):
-            S_Cperp^(1)(0) = 0.01441  ->  .68" 3.0g @ 290 fps = 2.23" CEP50 (R95 = 4.63")!
-        (Fixes the Rev 1 4.2x overestimate that applied St=0.015 correlation time to total Clat_rms.)
+        Exact 3D drag-coupled lateral Green's function is G(s) = (X - x(s)) / u(s) (NOT T - s, which omitted lateral drag damping!).
+        Substituting ds = dx/u(x), u(x) AND Cd cancel identically for constant-Cd quadratic drag:
+            sigma_1D^2(X) = (1/4) * S_Cperp^(1)(0) * integral_0^X ((X-x)/u)^2 * (q(x)*A/m)^2 * (D/u) * (dx/u)
+                          = (1/12) * S_Cperp^(1)(0) * (rho*A / (2*m))^2 * D * X^3
+        Hence sigma_1D(X) = (sqrt(3)/8) * sqrt(S0) * (rho_air / rho_ball) * X^(3/2) / sqrt(D)
+        — strictly invariant to U0 AND Cd, scaling as 1 / (rho_ball * sqrt(D))!
+        S_Cperp^(1)(0) = 0.03025 +/- 0.00480 is the 7-run uniform D>=44 smooth-sphere ensemble mean (1,120 t* total).
         """
         dx = 0.10  # m
         x = 0.0
         u = U0
+        vy = 0.0  # downward vertical speed [m/s] (coupled with vertical drag!)
         t = 0.0
+        drop_m = 0.0
         A = math.pi * D * D / 4.0
         Re0 = U0 * D / NU_AIR
         steps = []
         while x < x_eval_m and u > 5.0:
             Re = u * D / NU_AIR
             Cd = float(cd_re_func(Re))
-            a_drag = 0.5 * RHO_AIR * u * u * A * Cd / m
+            v_tot = math.hypot(u, vy)
+            k_drag = 0.5 * RHO_AIR * A * Cd / m
             dt = dx / u
             steps.append((t, x, u, Re, Cd, dt))
-            u = max(5.0, u - a_drag * dt)
+            ax = -k_drag * v_tot * u
+            ay = g - k_drag * v_tot * vy
+            u_next = max(5.0, u + ax * dt)
+            vy_next = vy + ay * dt
+            drop_m += 0.5 * (vy + vy_next) * dt
+            u, vy = u_next, vy_next
             t += dt
             x += dx
         t_tot = t
         kernel_K = 0.0
-        drop_m = 0.0
-        vy_g = 0.0
         for (ti, xi, ui, Rei, Cdi, dti) in steps:
             qA_m = 0.5 * RHO_AIR * ui * ui * A / m
-            rem_t = t_tot - ti
-            kernel_K += (rem_t ** 2) * (qA_m ** 2) * (D / ui) * dti
-            vy_g += g * dti
-            drop_m += vy_g * dti
+            # Exact 3D drag-coupled Green's function G(s) = (X - x(s)) / u(s)
+            g_exact = max(0.0, x_eval_m - xi) / max(ui, 1.0)
+            kernel_K += (g_exact ** 2) * (qA_m ** 2) * (D / ui) * dti
         # Isotropic 2D Gaussian radial CEP50 = 1.17741 * sigma_1D; R95 = 2.44775 * sigma_1D
         sigma_1d_m = math.sqrt(0.25 * s_perp_lo * kernel_K)
         cep50_in = 1.17741 * sigma_1d_m * 39.3701
@@ -200,14 +206,22 @@ def compute_caliber_scaling_physics(cd_re_func) -> dict:
         L_drag0 = (2.0 * m) / (RHO_AIR * A * float(cd_re_func(Re0)))
         bc_si = m / (float(cd_re_func(Re0)) * A)  # kg/m^2
         lat_accel_muzzle = 0.5 * RHO_AIR * U0 * U0 * A / m
+        # Exact steady 0.010 C_lat deflection = (rho*A*0.010 / (4*m)) * X^2
+        steady_010_in = (RHO_AIR * A * 0.010 * x_eval_m * x_eval_m / (4.0 * m)) * 39.3701
+        # Exact 5 mph (2.2352 m/s) crosswind lag drift = W * (T - X/U0)
+        wind_5mph_in = 2.2352 * max(0.0, t_tot - x_eval_m / U0) * 39.3701
+        rho_b = m / ((math.pi / 6.0) * D ** 3)
         return {
             "U0_fps": round(U0 / 0.3048, 1),
             "E0_J": round(0.5 * m * U0 * U0, 2),
+            "rho_ball_kg_m3": round(rho_b, 0),
             "Re0": round(Re0, 0),
             "Re_100ft": round(u * D / NU_AIR, 0),
             "U_100ft_fps": round(u / 0.3048, 1),
             "tof_100ft_ms": round(t_tot * 1000.0, 1),
             "drop_100ft_in": round(drop_m * 39.3701, 2),
+            "wind_5mph_100ft_in": round(wind_5mph_in, 2),
+            "steady_010_clat_100ft_in": round(steady_010_in, 2),
             "L_drag_m": round(L_drag0, 2),
             "BC_kg_m2": round(bc_si, 2),
             "lat_accel_per_Cl_m_s2": round(lat_accel_muzzle, 1),
@@ -326,10 +340,10 @@ def analyze_wave1() -> dict:
     c_12j = [scaling["density_sweep_68"][f"{m:.1f}g_12p5J"]["wake_cep50_100ft_in"] for m in ms]
     ax3.plot(ms, c_290, "o-", lw=2.3, color="#34D399", label="Fixed 290 fps (Heavier = Strictly Tighter CEP50!)")
     ax3.plot(ms, c_12j, "s--", lw=2.2, color="#FBBF24", label="Fixed 12.5 J (Exact $U_0$-invariance of wake drift!)")
-    ax3.axvline(3.0, color="#F8FAFC", ls=":", lw=1.1, alpha=0.7, label="Standard .68\" (3.0 g → 2.29\" CEP50)")
+    ax3.axvline(3.0, color="#F8FAFC", ls=":", lw=1.1, alpha=0.7, label=f"Standard .68\" (3.0 g → {scaling['fixed_290fps']['68']['wake_cep50_100ft_in']:.2f}\" CEP50)")
     ax3.set_xlabel("Paintball Mass at .68\" Caliber [g]", fontsize=9.5)
     ax3.set_ylabel("100-ft Wake-Wandering CEP50 [in]", fontsize=9.2)
-    ax3.set_title("C. Exact Welch PSD Mass Scaling ($\\sigma_{\\perp} \\propto 1 / (\\rho_{\\text{ball}} D)$, Independent of $U_0$)", fontsize=9.4, fontweight="bold")
+    ax3.set_title("C. Exact 3D Drag-Coupled Scaling ($\\sigma_{\\perp} \\propto 1 / (\\rho_{\\text{ball}} \\sqrt{D})$, $U_0$- & $C_D$-Invariant!)", fontsize=9.1, fontweight="bold")
     ax3.legend(fontsize=7.6, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
 
     # Panel D: Ballistic Coefficient (BC) & Deceleration Length L_drag vs Caliber
@@ -352,7 +366,7 @@ def analyze_wave1() -> dict:
     ax4.legend(lines1 + lines2, labels1 + labels2, fontsize=7.5, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9", loc="upper center")
     ax4.set_ylim(95, 165)
 
-    fig.suptitle("Wave 1 (Audited Rev 2) — Size, Weight, Density & Exact Welch-PSD Wake-Wandering Scaling Laws", fontsize=12.0, fontweight="bold", color="#F8FAFC", y=0.97)
+    fig.suptitle("Wave 1 (Audited Rev 6) — Exact 3D Drag-Coupled Caliber, Mass & 7-Run Ensemble Wake-Wandering Scaling Laws", fontsize=11.8, fontweight="bold", color="#F8FAFC", y=0.97)
     out_png = FIGURES_DIR / "w1_scaling_laws_dashboard.png"
     fig.savefig(out_png, bbox_inches="tight", facecolor=fig.get_facecolor())
     plt.close(fig)

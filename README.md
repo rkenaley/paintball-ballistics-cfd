@@ -1,12 +1,12 @@
 # paintball-ballistics-cfd
 
-Critically audited 3D CFD & 6-DoF paintball ballistics campaign extending the classic *Have Blue / Automag* technical archive with dual-engine **OpenFOAM v2606** (`49` cases) and **NVIDIA Warp RTX 3060 D3Q27 RR-LBM-LES** (`55` long-horizon cases). Companion internal-ballistics repo: [`rkenaley/paragon-dls-cfd`](https://github.com/rkenaley/paragon-dls-cfd).
+Critically audited 3D CFD & 6-DoF paintball ballistics campaign extending the classic *Have Blue / Automag* technical archive with dual-engine **OpenFOAM v2606** (`57` cases) and **NVIDIA Warp RTX 3060 D3Q27 RR-LBM-LES** (`55` long-horizon cases). Companion internal-ballistics repo: [`rkenaley/paragon-dls-cfd`](https://github.com/rkenaley/paragon-dls-cfd).
 
-> **Status: Complete — Rev 3 (Living Audited Edition).** Full 15-page monograph: [`report/Solving_Paintball_CFD_Monograph.pdf`](report/Solving_Paintball_CFD_Monograph.pdf).
+> **Status: Complete — Rev 4 (Living Audited Edition).** Full 17-page monograph: [`report/Solving_Paintball_CFD_Monograph.pdf`](report/Solving_Paintball_CFD_Monograph.pdf).
 
 ---
 
-## Executive Verdict (Rev 3 — Living Audited Edition)
+## Executive Verdict (Rev 4 — Living Audited Edition)
 
 A forensic audit of Rev 1 exposed **seven numerical and modeling defects** (a porous-ball boundary condition in Wave 5B muzzle blast, unconverged stationary-bore runs in Wave 5A air bearing, a **4.2×** wake-wandering inflation in Wave 1/6, invented `4,000 RPM` random rub inputs in Wave 6, a `D = 38` vs. `D = 44` blockage kink on two Wave 3 points, `y+ = 8–11` prism collapse on Wave 2 seams, and frozen-geometry rotation in Wave 4). After repairing the broken physics via **15 Rev 2 re-runs**, the physically grounded 100-ft accuracy hierarchy is crystal clear:
 
@@ -15,7 +15,7 @@ A forensic audit of Rev 1 exposed **seven numerical and modeling defects** (a po
 3. **In-bore air bearing (`Wave 5A v2`, gap-resolved 3-prism-layer mesh, `0.00–1.20%` mass balance):** Including the physical `-88.4 m/s` backward moving-bore wall cuts Lomakin centering `6.5×` vs. a stationary bore (`-0.157 N` vs. `-1.021 N` at `ΔD = 0.50 mm, e = 0.15 mm`), yet **genuine self-centering survives across every tested geometry (`-0.157` to `-0.262 N` = `5.3×–8.9×` ball weight)**, with 6 straight air flutes boosting centering `+20.4%`.
 4. **Irreducible smooth-sphere wake wandering is only `2.23"–2.34"` CEP50 (`R95 = 4.8"`) at 100 ft — NOT `9.6"`:** Correcting Wave 1/6 to exact Welch zero-frequency PSD $S_{C_\perp}^{(1)}(St \to 0) = 0.01441$ proves that while `38.8 kRPM` axial spin (`Ω*_∥ = 0.40`, uniform `D = 44`: `Cd = 0.4792 [-4.2%]`, `LF = 4.8% [-70.6%]`) genuinely halves wake chaos to `~1.12"` CEP50, its maximum possible gain (`~1.1"`) is **wiped out if spin-axis tilt exceeds `~0.35°`** (`2.0°` tilt jumps CEP50 from `3.20" → 13.48"`!).
 5. **Two-regime internal liquid-fill Ekman coupling (`0.000%` conservation error, `50–1,200 cP`):** At `600 cP` and CFD-measured aerodynamic spin-down $\tau_{\text{aero}} = 7.5\text{ s}$, a `4 ms` curved Tippmann Flatline requires `6,844 RPM` (`84.1%` retained) for a 250-ft flat trajectory, whereas an impulsive Empire Apex tip ramp must spin `2.62×` faster at `17,960 RPM` (`32.0%` retained) — both operating downrange inside the `2–10 kRPM` knuckleball chaos spike.
-6. **Rev 3 Extensions (Section 8):** Quantifies (a) **partially filled / off-center CoM paintballs** (`2%–25%` air bubble → `20 g` Rayleigh–Taylor inversion, `~1,450 RPM` centrifugal crossover, and **Anti-Magnus Negative-Damping Hopf Flutter** above just `e > 0.13 mm` / `~2.5%` stuck bubble, whereas smooth centered spheres strictly damp spin in anti-Magnus); (b) **fastball horizontal vs. vertical distribution anisotropy**; and (c) **90°-tilted fastball ("hookshot") bunker-snapshot war trajectories** (`40–120 ft`, proving hookshots lose close `40–60 ft` duels & single-shot corner shaves due to `±10%` RPM jitter bunker-clips, but win `80–120 ft` mid-field/pinned-cover engagements).
+6. **Rev 3 & Rev 4 Extensions (Sections 8–9):** Quantifies (a) **partially filled / off-center CoM paintballs** (`2%–25%` air bubble → `20 g` Rayleigh–Taylor inversion, `~1,450 RPM` centrifugal crossover, and **Anti-Magnus Negative-Damping Hopf Flutter** above just `e > 0.13 mm` / `~2.5%` stuck bubble); (b) **90°-tilted fastball ("hookshot") bunker-snapshot war trajectories** (`40–120 ft`); and (c) **Wave 7 3D Hardware Optimization & 2×2 Engineering Matrix**: `12 × 0.20 mm` micro-flutes on a `+0.75 mm` (`+0.030"`) zero-pinch overbore (`-0.163 N`, `5.6 g`, `Q = 3.64 L/s`, beating smooth `+0.75` and `+1.00 mm`) + `45–65%` open 4-rib porting over the final `2–3 D` (`-97–99%` lateral blast kick, `-84%` axial shock) collapses 100-ft CEP50 across the 2×2 matrix from **`20.4"`** (Bad Paint + Bad Barrel) → **`8.8"`** (Bad Paint + Good Barrel) / **`4.6"`** (Good Paint + Bad Barrel) → **`2.56"`** (Good Paint + Good Barrel, within `0.23"` of the `2.33"` smooth-sphere 0-rpm wake floor!).
 
 ---
 
@@ -36,8 +36,8 @@ A forensic audit of Rev 1 exposed **seven numerical and modeling defects** (a po
 ## Repository Layout & Key Artifacts
 
 ```text
-report/   Solving_Paintball_CFD_Monograph.pdf (15-page Living Audited Rev 3 Monograph, 5.1 MB)
-data/     All audited Rev 2/3 JSON datasets (Waves 0–6, wave5a/5b_v2_status.json, hookshot bunker analysis)
+report/   Solving_Paintball_CFD_Monograph.pdf (17-page Living Audited Rev 4 Monograph, 6.2 MB)
+data/     All audited Rev 2–4 JSON datasets (Waves 0–7, wave7a/7b optimization, 2×2 matrix & hookshot)
 figures/  Publication dashboards (1:1 aspect ratio on spatial plots; Omega* & physical RPM duplicates)
 videos/   5 cinema TRUE 1:1 H.264 flow-field renders (4 dual-plane vortex/spin + 4-way 20 psig muzzle blast)
 scripts/  Complete reproducible OpenFOAM v2606, NVIDIA Warp GPU LBM, 2D/6-DoF, hookshot & PDF build pipeline

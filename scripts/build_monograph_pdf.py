@@ -39,7 +39,7 @@ def _header_footer(canvas, doc):
         canvas.line(0.65 * inch, h - 0.48 * inch, w - 0.65 * inch, h - 0.48 * inch)
         canvas.setFont("Helvetica", 7.5)
         canvas.setFillColor(colors.HexColor("#64748B"))
-        canvas.drawString(0.65 * inch, h - 0.42 * inch, "Solving Paintball — Critically Audited 3D CFD & 6-DoF Ballistics Monograph (Rev 3)")
+        canvas.drawString(0.65 * inch, h - 0.42 * inch, "Solving Paintball — Critically Audited 3D CFD & 6-DoF Ballistics Monograph (Rev 4)")
         canvas.drawRightString(w - 0.65 * inch, h - 0.42 * inch, "github.com/rkenaley/paintball-ballistics-cfd")
         canvas.line(0.65 * inch, 0.48 * inch, w - 0.65 * inch, 0.48 * inch)
         canvas.drawString(0.65 * inch, 0.34 * inch, "OpenFOAM v2606 + RTX 3060 D3Q27 RR-LBM-LES | Living Audited Edition")
@@ -132,6 +132,8 @@ def main():
     mc = json.loads((REPORT_DIR / "wave6_v2_mc_results.json").read_text(encoding="utf-8"))
     hook_path = REPORT_DIR / "w6_hookshot_bunker_analysis.json"
     hook = json.loads(hook_path.read_text(encoding="utf-8")) if hook_path.exists() else {}
+    w7_path = REPORT_DIR / "wave7_optimization_and_2x2_summary.json"
+    w7 = json.loads(w7_path.read_text(encoding="utf-8")) if w7_path.exists() else {}
 
     sc = mc["scenarios"]
     s_field = sc["1. Cheap Field\n(40psig+rub+seam)"]
@@ -155,7 +157,7 @@ def main():
         rightMargin=0.65 * inch,
         topMargin=0.62 * inch,
         bottomMargin=0.62 * inch,
-        title="Solving Paintball: Critically Audited 3D CFD & 6-DoF Ballistics Monograph (Rev 3)",
+        title="Solving Paintball: Critically Audited 3D CFD & 6-DoF Ballistics Monograph (Rev 4)",
         author="Ryan Kenaley / Antigravity CFD Campaign",
     )
 
@@ -167,16 +169,16 @@ def main():
     story.append(Spacer(1, 0.25 * inch))
     story.append(Paragraph("SOLVING PAINTBALL", styles["TitleBig"]))
     story.append(Paragraph(
-        "<b>A Critically Audited 3D CFD &amp; 6-DoF Ballistics Monograph (Rev 3 — Living Edition)</b><br/>"
+        "<b>A Critically Audited 3D CFD &amp; 6-DoF Ballistics Monograph (Rev 4 — Living Edition)</b><br/>"
         "Extending the <i>Have Blue / Automag</i> Technical Archive with Dual-Engine OpenFOAM v2606 &amp; "
-        "RTX 3060 D3Q27 RR-LBM-LES Simulations, Forensic Verification, Overbore/Sabot Reconciliation &amp; Tactical Ballistics",
+        "RTX 3060 D3Q27 RR-LBM-LES Simulations, Fluted Overbore/Porting Optimization &amp; 2×2 Engineering Matrix",
         styles["SubTitle"],
     ))
     story.append(HRFlowable(width="100%", thickness=1.2, color=colors.HexColor("#0F2942"), spaceAfter=9))
 
     summary_tbl = _styled_table([
-        ["Campaign Ledger", "Audited Rev 3 Scope &amp; Provenance"],
-        ["OpenFOAM v2606 3D Cases", Paragraph("49 audited cases (36 Rev 1 + 13 Wave 5A/5B v2 gap-resolved air-bearing &amp; zero-transpiration blast re-runs)", styles["Cell"])],
+        ["Campaign Ledger", "Audited Rev 4 Scope &amp; Provenance"],
+        ["OpenFOAM v2606 3D Cases", Paragraph("57 audited cases (36 Rev 1 + 13 Wave 5A/5B v2 + 8 Wave 7A/7B fluted overbore &amp; porting optimization runs)", styles["Cell"])],
         ["RTX 3060 D3Q27 RR-LBM-LES", Paragraph("55 long-horizon 3D runs (uniform D = 44, t* = 200 on all Wave 3 points after D = 38 de-confounding)", styles["Cell"])],
         ["Internal Liquid-Fill Cavity", Paragraph("10 OpenFOAM 5-deg spherical cavity runs (50–1,200 cP; 0.000% angular momentum conservation error)", styles["Cell"])],
         ["6-DoF MC, 2D Bench & Hookshot", Paragraph("100k exact-Welch-PSD trajectories + Flatline/Apex benchmark + 90-deg hookshot bunker-snapshot analysis", styles["Cell"])],
@@ -709,8 +711,78 @@ def main():
              "Figure 11. 90°-tilted fastball ('hookshot') bunker-snapshot analysis: (A) top-down 80-ft grazing trajectories with ±10% RPM jitter band; (B) TRUE 1:1 corner close-up; (C) behind-bunker reach vs. range (ideal 2\" shave vs. safe +1.5σ aim); (D) corner-clip probability &amp; Time-of-Flight.",
              styles, max_h_in=3.85)
 
+    # =========================================================================
+    # SECTION 9: WAVE 7 HARDWARE OPTIMIZATION & 2x2 ENGINEERING MATRIX
+    # =========================================================================
+    if w7:
+        story.append(PageBreak())
+        story.append(Paragraph("9. Optimized Zero-Spin Barrel Architecture &amp; 2×2 Engineering Matrix (Wave 7)", styles["H1"]))
+        story.append(Paragraph(
+            "Returning directly to the core accuracy pillars — <b>zero intentional spin, zero-pinch self-centering air bearing, massive downstream porting, "
+            "and paint quality</b> — eight additional converged 3D OpenFOAM runs (Wave 7A: 5 moving-bore -88.4 m/s air-bearing geometries at matched e = 0.15 mm, "
+            "0.001–0.016% mass balance; Wave 7B: 3 compressible 20 psig porting geometries, F<sub>x</sub>(t0) = 0.000 N) pin down exact barrel design specifications:",
+            styles["Body"],
+        ))
+        ab_rows = [["Moving-Bore Air Bearing (-88.4 m/s)", "Overbore ΔD", "Flutes (N × h)", "e [mm]", "F<sub>y</sub> [N] (g)", "Stiffness k<sub>r</sub>", "Blowby Q", "Mass Imb."]]
+        for p in w7["wave7a_air_bearing"]:
+            fl_s = f"{p['n_flutes']} × {p['flute_d_mm']:.2f} mm" if p["n_flutes"] > 0 else "Smooth"
+            ab_rows.append([
+                p["label"], f"+{p['dD_mm']:.2f} mm", fl_s, f"{p['ecc_mm']:.2f}",
+                f"{p['Fy_N']:+.3f} ({abs(p['Fy_N'])/0.0294:.1f}g)", f"{p['k_N_mm']:.2f} N/mm",
+                f"{p['Q_L_s']:.2f} L/s", f"{p['imb_pct']:.2f}%",
+            ])
+        story.append(Paragraph("9.1 Fluted Overbore Air-Bearing Optimization &amp; Massive Porting Knee", styles["H2"]))
+        story.append(_styled_table(ab_rows, col_widths=[1.62*inch, 0.72*inch, 0.90*inch, 0.52*inch, 1.00*inch, 0.84*inch, 0.74*inch, 0.76*inch], styles=styles, font_sz=6.9))
+        story.append(Spacer(1, 3))
+        story.append(Paragraph(
+            "• <b>Fluted Overbore Design Rule (Zero Pinch + High Stiffness per Blowby):</b> Widening a smooth overbore to +1.50 mm (+0.059\") decouples the ball "
+            "from backward moving-bore Couette drag and pushes centering to 7.4 g (-0.216 N), <i>but explodes blowby air loss 5× to 6.23 L/s</i>. Meanwhile, "
+            "6 shallow flutes (0.25 mm) on +0.75 mm actually <i>hurt</i> stiffness (0.89 N/mm, 3.91 L/s) by leaking pressure without partitioning the annulus. "
+            "The air-efficient zero-pinch optimum is <b>12 shallow micro-flutes (0.20 mm deep) on a +0.75 mm (+0.030\", ~.710\") land bore</b> — delivering "
+            "<b>-0.163 N (5.6 g, k<sub>r</sub> = 1.09 N/mm) at 3.64 L/s</b>, beating smooth +0.75 mm (+11%) and smooth +1.00 mm (with LESS blowby) while clearing "
+            "±0.008\" variable/oval/seamed paint with zero dry pinch! (For sorted match paint, 6 deep 0.45 mm flutes on +0.50 mm land achieves 6.4 g at 3.55 L/s.)<br/>"
+            "• <b>Massive Porting 'How Much?' Knee (45–65% Open over Final 2–3 D):</b> Moving from 25% circular ports (0.0100 fps) to <b>45% open 4-rib longitudinal "
+            "slotting over 2.0 D (35 mm)</b> already slashes lateral blast kick <b>-97.4% (0.0008 fps = 0.005\" @ 100 ft)</b> even under worst-case full-bore gas! "
+            "Stepping to <b>65% open 4-rib venting over 2.0–3.0 D (1.5–2.5\")</b> with physical upstream pre-venting drops lateral kick <b>-99.0% (0.0003 fps, 0.002\")</b> "
+            "AND axial shock <b>-84% (11.8 → 1.86 N)</b> — capturing 99% of an 85% 3-rail cage's benefit with a rigid, field-durable barrel tip behind 7–9\" of solid fluted control bore.",
+            styles["Body"],
+        ))
+        _add_fig(story, "w7_barrel_optimization_pareto.png",
+                 "Figure 12. Wave 7 hardware optimization &amp; 5-factor paint sensitivity: (A) moving-bore fluted overbore Pareto; (B) compressible porting knee curve (45–65% optimal); (C) size-variation pinch-winger bifurcation; (D) algebraic 5-factor paint sensitivity on the good fluted overbore.",
+                 styles, max_h_in=3.00)
+
+        story.append(PageBreak())
+        story.append(Paragraph("9.2 Algebraic 5-Factor Paint Deconstruction, 2×2 Matrix &amp; Master Engineering Waterfall", styles["H2"]))
+        m2 = w7["matrix_2x2"]
+        m_rows = [["2×2 Matrix Quadrant (100 ft, 25k shots)", "CEP50", "R95", "Pinch%", "Mean Rub", "Top 2 Variance Drivers (Exact Attribution)"]]
+        for k, nm in [
+            ("Q1_BadPaint_BadBarrel",   "Q1: Bad Paint + Bad Barrel"),
+            ("Q2_BadPaint_GoodBarrel",  "Q2: Bad Paint + Good Barrel"),
+            ("Q3_GoodPaint_BadBarrel",  "Q3: Good Paint + Bad Barrel"),
+            ("Q4_GoodPaint_GoodBarrel", "Q4: Good Paint + Good Barrel"),
+        ]:
+            r = m2[k]
+            top2 = sorted(r["var_share_pct"].items(), key=lambda kv: -kv[1])[:2]
+            t2_s = ", ".join(f"{a.replace('_', ' ')} ({b:.0f}%)" for a, b in top2)
+            m_rows.append([nm, f"{r['cep50_in']:.2f}\"", f"{r['r95_in']:.1f}\"", f"{r['pinch_rate_pct']:.1f}%", f"{r['mean_rub_rpm_eff']:.0f} RPM", t2_s])
+        story.append(_styled_table(m_rows, col_widths=[1.85*inch, 0.62*inch, 0.62*inch, 0.64*inch, 0.77*inch, 2.60*inch], styles=styles, font_sz=7.1))
+        story.append(Spacer(1, 3))
+        story.append(Paragraph(
+            "Coupling all five algebraic paint levers (<b>seam height, sphericity/dimples, size variation σ<sub>OD</sub>, mass/bubble headspace, and fill viscosity μ<sub>fill</sub></b>) "
+            "to the audited Wave 7A/7B barrel parameters yields a crystal-clear bifurcation: "
+            "<b>Bad Barrel + Bad Paint (Q1: 20.4\" CEP50)</b> is 91% destroyed by asymmetric dry-pinch wingers (97% pinch rate, 1,718 RPM mean rub, amplified by thick/cold 950 cP "
+            "Ekman spin retention). Upgrading <b>ONLY the barrel (Q2: 8.8\" CEP50, -57%)</b> eliminates pinch wingers and blast completely — exposing pure paint defects "
+            "(58% weld seam, 19% ovality/dimples, 14% partial-fill bubble × viscosity). Upgrading <b>ONLY the paint (Q3: 4.6\" CEP50, -77%)</b> delivers an even bigger single leap, "
+            "yet tight-bore rub still causes 66% of remaining variance. Combining <b>Good Paint + Good Fluted Overbore + 65% Ported Barrel (Q4: 2.56\" CEP50, R95 = 5.49\")</b> "
+            "hits 0.0% pinch and lands within <b>0.23 inches</b> of the absolute <b>2.33\"</b> smooth-sphere 0-rpm vortex-shedding floor (72% irreducible wake chaos)!",
+            styles["Body"],
+        ))
+        _add_fig(story, "w7_optimized_barrel_and_2x2_waterfall.png",
+                 "Figure 13. Master Accuracy Engineering Waterfall &amp; 2×2 Bifurcation Matrix (Good/Bad Paint × Good/Bad Barrel @ 100 ft): (A) cumulative upgrade waterfall from 20.2\" → 2.58\" → 2.33\" floor; (B) 2×2 scorecard; (C) 7-factor variance attribution; (D) TRUE 1:1 target clouds with 8\" mask reference.",
+                 styles, max_h_in=4.35)
+
     doc.build(story, onFirstPage=_header_footer, onLaterPages=_header_footer)
-    print(f"[MONOGRAPH REV3 POLISHED OK] {OUT_PDF} ({OUT_PDF.stat().st_size / 1e6:.2f} MB)", flush=True)
+    print(f"[MONOGRAPH REV4 POLISHED OK] {OUT_PDF} ({OUT_PDF.stat().st_size / 1e6:.2f} MB)", flush=True)
 
 
 if __name__ == "__main__":

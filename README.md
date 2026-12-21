@@ -1,105 +1,49 @@
 # paintball-ballistics-cfd
 
-Raw simulation data, solver scripts, verification outputs, figures, and video renders for a 3D CFD & 6-DoF paintball ballistics study. Companion internal-ballistics repo: [`rkenaley/paragon-dls-cfd`](https://github.com/rkenaley/paragon-dls-cfd).
+Critically audited 3D CFD & 6-DoF paintball ballistics campaign extending the classic *Have Blue / Automag* technical archive with dual-engine **OpenFOAM v2606** (`49` cases) and **NVIDIA Warp RTX 3060 D3Q27 RR-LBM-LES** (`55` long-horizon cases). Companion internal-ballistics repo: [`rkenaley/paragon-dls-cfd`](https://github.com/rkenaley/paragon-dls-cfd).
 
-> Status: **Active / raw outputs only.** Minimal commentary until sweeps complete.
-
----
-
-## Goals
-
-1. **Size, weight, and Reynolds scaling:** Quantify ballistic coefficient, deceleration length, $Re(x)$ evolution, and lateral wake-wandering dispersion across calibers (`.43`–`.75`) and masses at fixed muzzle velocity (`290 fps`) and fixed kinetic energy (`12.5 J`).
-2. **Sphericity, seams, and tumbling:** Resolve weld seams (`50–200 µm`), mold-mismatch steps (`150 µm`), dimples, and prolate/oblate spheroids (`AR = 1.03–1.06`) for Seam-Shifted Wake (SSW) forces, seam torque, and Munk pitching moments.
-3. **Spin regularization:** Sweep transverse, longitudinal/axial, and oblique spin ratios $\Omega^* = \omega D / (2U)$ to measure low-frequency wake-wandering suppression (`St < 0.05`), Magnus / Inverse-Magnus behavior, and drag penalty; include a 5-viscosity internal liquid-fill Ekman spin-coupling sweep (`50–1200 cP`).
-4. **Muzzle blast & barrel concepts (upcoming):** 3D compressible evaluation of smoothbore, ported, generic 3-rail clamped open-ported muzzle, air-bearing/fluted bore, coaxial air-stripper, and discarding push-cup/sabot.
-
-Primary metric: target-plane stochastic drift (`CEP50` / `R95` at `50–150 ft`). Secondary: ballistic coefficient and repeatable lift.
+> **Status: Complete — Rev 2 (Critically Audited Edition).** Full 12-page monograph: [`report/Solving_Paintball_CFD_Monograph.pdf`](report/Solving_Paintball_CFD_Monograph.pdf).
 
 ---
 
-## Simulation Details
+## Executive Verdict (Rev 2 — Audited)
 
-### Solvers & Hardware
-| Engine | Hardware | Setup |
-| :--- | :--- | :--- |
-| **OpenFOAM v2606** (`pimpleFoam` / `rhoPimpleFoam`, MS-MPI `-n 4`) | i7-4820K (4c/8t, 32 GB RAM) | Body-fitted `snappyHexMesh` with prism layers, `WALE + vanDriest` LES, `kOmegaSSTLM` transition contrast, `GAMG / DICGaussSeidel` (`PCG / DIC` for compressible), `maxCo` `1.5–4.0` |
-| **NVIDIA Warp D3Q27 RR-LBM-LES** (`scripts/gpu_lbm_solver.py`) | RTX 3060 12 GB (`sm_86`) | `fp32`, Smagorinsky SGS ($C_s = 0.15$), 2nd-order Bouzidi curved walls, Ladd rotating-wall spin, 16-cell outlet sponge, momentum-exchange forces/torques; `1,112–1,172 MLUPS`, `4.88–6.40 GB` VRAM |
+A forensic audit of Rev 1 exposed **seven numerical and modeling defects** (a porous-ball boundary condition in Wave 5B muzzle blast, unconverged stationary-bore runs in Wave 5A air bearing, a **4.2×** wake-wandering inflation in Wave 1/6, invented `4,000 RPM` random rub inputs in Wave 6, a `D = 38` vs. `D = 44` blockage kink on two Wave 3 points, `y+ = 8–11` prism collapse on Wave 2 seams, and frozen-geometry rotation in Wave 4). After repairing the broken physics via **15 Rev 2 re-runs**, the physically grounded 100-ft accuracy hierarchy is crystal clear:
 
-### Baseline Reference Case (`.68` caliber)
-- `D = 17.40 mm`, `m = 3.00 g`, `U0 = 88.392 m/s` (`290 fps`)
-- Air: `ρ = 1.204 kg/m³`, `μ = 1.825e-5 Pa·s`, `ν = 1.5158e-5 m²/s`, `c = 343.2 m/s`
-- `Re = 1.0145 × 10⁵`, `M = 0.2576`
-- Internal fill wedge: `R_i = 8.0 mm`, `ρ_fill = 1120 kg/m³`, `I_shell / I_tot = 0.32`, `ω0 = 1500 rad/s`, `μ = 50, 150, 300, 600, 1200 cP`
-
-### GPU LBM Domains
-- Production: `448 × 224 × 224` (`22.48M` cells, `D = 44` vox, `U_lb = 0.085`, `t* = 200–220`, `4.88 GB` VRAM)
-- Hi-res check: `512 × 240 × 240` (`29.49M` cells, `D = 50` vox, `t* = 200`, `6.40 GB` VRAM)
-- Movie dumps: `384 × 192 × 192` (`D = 38` vox, `t* = 170`, `Δt* = 0.25` dual-plane snapshots)
+1. **Matched, round, low-seam paint + clean bore fit truly is #1 — NOT because muzzle blast dominates, but because light `3.0 g` spheres amplify tiny steady lateral forces enormously:** Every `0.010` of steady lateral coefficient $C_\perp$ deflects a shot `~10.4"` at `100 ft`. Realistic tournament play (`9.17"` CEP50, `21.1"` R95) is ~89% driven by **paint geometry defects (`18.5%`) + random bore-contact Magnus spin (`70.8%`)** (even `500–1,000 RPM` of uneven rub curves a shot `6–12"`, while zero-rub bad paint hooks `9–16"` from steady seams/dimples).
+2. **Muzzle blast is real but secondary (`0.3–0.5%` of field/tournament variance):** Zero-transpiration 3D compressible blast runs (`Wave 5B v2`, `Fx(t0) = 0.000 N` at crown emergence `x = +0.60 D, e = 0.15 mm`) prove unported `40 psig` smoothbore blast imparts `0.0453 fps` (`0.27"` direct at 100 ft) and `0 RPM` spin on a smooth sphere — rising to `0.0651 fps` (`0.39"`) and `230 RPM` shell spin (`~1.0"` extra Magnus drift, `~1.1–1.4"` total) on a severe `200 µm`-seamed `AR = 1.03` oblong ball. Conventional 25% porting cuts 20 psig blast kick `-68%` (`0.0312 → 0.0100 fps`), a separated push-cup sabot cuts axial blast `6.7×` (`0.0123 fps`), and an 85%-open 3-rail cage eliminates blast to `0.0000 fps` (`10.4×` lower axial force).
+3. **In-bore air bearing (`Wave 5A v2`, gap-resolved 3-prism-layer mesh, `0.00–1.20%` mass balance):** Including the physical `-88.4 m/s` backward moving-bore wall cuts Lomakin centering `6.5×` vs. a stationary bore (`-0.157 N` vs. `-1.021 N` at `ΔD = 0.50 mm, e = 0.15 mm`), yet **genuine self-centering survives across every tested geometry (`-0.157` to `-0.262 N` = `5.3×–8.9×` ball weight)**, with 6 straight air flutes boosting centering `+20.4%`.
+4. **Irreducible smooth-sphere wake wandering is only `2.23"–2.34"` CEP50 (`R95 = 4.8"`) at 100 ft — NOT `9.6"`:** Correcting Wave 1/6 to exact Welch zero-frequency PSD $S_{C_\perp}^{(1)}(St \to 0) = 0.01441$ proves that while `38.8 kRPM` axial spin (`Ω*_∥ = 0.40`, uniform `D = 44`: `Cd = 0.4792 [-4.2%]`, `LF = 4.8% [-70.6%]`) genuinely halves wake chaos to `~1.12"` CEP50, its maximum possible gain (`~1.1"`) is **wiped out if spin-axis tilt exceeds `~0.35°`** (`2.0°` tilt jumps CEP50 from `3.20" → 13.48"`!).
+5. **Two-regime internal liquid-fill Ekman coupling (`0.000%` conservation error, `50–1,200 cP`):** At `600 cP` and CFD-measured aerodynamic spin-down $\tau_{\text{aero}} = 7.5\text{ s}$, a `4 ms` curved Tippmann Flatline requires `6,844 RPM` (`84.1%` retained) for a 250-ft flat trajectory, whereas an impulsive Empire Apex tip ramp must spin `2.62×` faster at `17,960 RPM` (`32.0%` retained) — both operating downrange inside the `2–10 kRPM` knuckleball chaos spike.
 
 ---
 
-## Verification & Mesh Study Approach
+## Forensic Audit & Two-Tier Verification Ledger
 
-Every OpenFOAM case enforces `checkMesh` (zero negative volumes, `0` failed checks, `maxNonOrtho < 68°`), `y+` auditing, and sliding-window stationarity tracking.
-
-### 1. OpenFOAM Mesh Study (`G1 → G2 → G3`, `WALE + vanDriest`, `Re = 1.0145 × 10⁵`)
-Domain `[-6D, +18D] × [-6D, +6D]²` (blockage `< 0.55%`), prism layers with level-4 near-sphere halo:
-
-| Mesh | Cells | Layers / First Cell | Max Non-Ortho | Mean `y+` | `C_D` | `St_1` |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| `G1` | `129,032` | `8` / `20 µm` | `36.4°` | `3.27` | `0.3579` | `0.100` |
-| `G2` | `334,648` | `10` / `10 µm` | `40.4°` | `1.59` | `0.3775` | `0.177` |
-| `G3` | `832,134` | `12` / `8 µm` | `39.4°` | `1.35` | `0.2455` | `0.154` |
-
-Refinement ratios: `r21 = 1.374`, `r32 = 1.355` (Celik et al. 2008 ASME GCI computed in `data/gate0_summary.json`). `GCI_23 = 28.39%` (non-monotonic drop at `G3` due to boundary-layer transition sensitivity on `snappyHexMesh` prisms at `Re = 10⁵`).
-
-### 2. Model, Compressibility & Spin Checks (`G2`, `334,648` cells unless noted)
-- `kOmegaSSTDDES` (`G1`, `107,672` cells): `C_D = 0.3604`, `St_1 = 0.117`
-- `kOmegaSSTLM` (`G2`, `y+ = 1.53`): `C_D = 0.2806`, `St_1 = 0.182`
-- `rhoPimpleFoam` (`G2`, `M = 0.258`, `WALE`): `C_D = 0.3946` (`+4.52%` vs. incompressible `G2` `0.3775`)
-- Rotating sphere (`G2`, `Ω*_⊥ = 0.25`): `C_D = 0.4027`, **`C_L = -0.1367`** (Inverse Magnus) vs. GPU LBM **`C_L = +0.2463`** (subcritical)
-
-### 3. GPU LBM Grid & Precision Checks (`Re = 1.0145 × 10⁵`)
-- Precision parity (`384×192×192`, `t* = 40`): `fp32` (`1,111 MLUPS`, `C_D = 0.5081`) vs. `fp16s` (`1,022 MLUPS`, `C_D = 0.5058`, **`0.456%` Δ**). `fp32` selected.
-- Grid check (`fp32`, `t* = 200`): `std` (`448×224×224`, `D = 44`) `C_D = 0.5002` vs. `hires` (`512×240×240`, `D = 50`) `C_D = 0.4970` (**`0.64%` Δ**). Stationarity drift: `0.39%`.
-
-### 4. Internal Liquid-Fill Verification (`5°` axisymmetric cavity wedge, `3,150` cells)
-- All 5 impulsive spin-down cases (`50–1200 cP`): `0.000%` max angular-momentum conservation error (`data/gate0_fill_viscosity.json`).
-- Paired `4.0 ms` constant-wall-spin cases (`1500 rad/s`): stored under `barrel_4ms` in `data/gate0_fill_viscosity.json`.
+| # | Module | Rev 1 Defect Caught in Audit | Rev 2 Status & Confidence Tier |
+| :-: | :--- | :--- | :--- |
+| 1 | **Wave 0 OpenFOAM GCI** | Non-monotonic `G1→G2→G3` (`0.358 → 0.378 → 0.245`, `GCI_23 = 28.4%` FAILED); premature WALE transition verified via surface $C_p(\theta)$. | **Tier-2 Bracket:** OpenFOAM WALE retained strictly as a tripped/Inverse-Magnus diagnostic; GPU LBM (`0.64%` GCI) anchors subcritical physics. |
+| 2 | **Wave 2 & 4 OF Seams** | Prism layers collapsed `60–74%` on sharp seam ridges (`y+ = 8–11, max 48` with `nut = 0`) + `±0.045` noise floor over `20 t*`. | **Tier-2 Bounded:** SSW peak direction (`+Cs` at `φ = 45–67.5°`) exceeds noise (`~3σ`), but amplitude is wall-unresolved; conservative brackets used in Wave 6 v2. |
+| 3 | **Wave 3 GPU (`perp_015`, `par_040`)** | Ran on coarser `D = 38, t* = 170` instead of `D = 44, t* = 200` (`+0.008–0.016 Cd` kink). | **FIXED (Tier-1):** Both re-run on uniform `D = 44, t* = 200` (`perp_015`: `Cd = 0.5084, LF = 6.2%`; `par_040`: `Cd = 0.4792, LF = 4.8%`). |
+| 4 | **Wave 4 Defect × Spin** | Static Bouzidi / `rotatingWallVelocity` held seams, dimples & oblongs geometrically frozen. | **Tier-2 Caveat:** Honestly reclassified as a *Frozen-Geometry Swirling-Wall Shear* study; analytical phase-averaging used in Wave 6 v2. |
+| 5 | **Wave 5A Air Bearing** | Unconverged `simpleFoam` (`glob cont = 0.22–1.61, cum = -214`), stationary bore, `0–1` gap cells. | **FIXED (Tier-1):** Re-run (`wave5a_v2_status.json`) on `363–414k` 3-prism-layer meshes, `0.00–1.20%` mass balance, moving `-88.4 m/s` bore + stationary control. |
+| 6 | **Wave 5B Muzzle Blast** | Catastrophic porous-ball BC (`fixedValue (88.392 0 0)` on static mesh → `Fx(t0) = -3` to `-11.6 N`), merged sabot cup, 3-rail open-air gas init. | **FIXED (Tier-1):** Re-run (`wave5b_v2_status.json`) with rigid `noSlip` ball (`Fx(t0) = 0.000 N`), separate `sabot_cup` patch, crown emergence `+0.60 D`, and `40 psig` oblong+seam blast-spin test. |
+| 7 | **Wave 1 & 6 Wake PSD / MC** | `4.2×` wake-drift inflation (`9.60"` vs. `2.23"`), invented `4,000 RPM` rub (`58–73"` CEP50!). | **FIXED (Tier-1):** Exact Welch zero-freq PSD + realistic bore-rub/defect/blast variance attribution (`3.2–16.3"` CEP50 @ 100 ft). |
 
 ---
 
-## Completed Raw Outputs
-
-- **Gate 0:** `data/gate0_summary.json`, `data/gate0_raw.json`, `data/gate0_of_status.json`, `data/gate0_fill_viscosity.json`, `data/gate0_geom_audit.json`
-- **Wave 1 GPU (`Re = 25k–220k`, 6 cases):** `data/wave1_gpu_status.json`, `data/wave1_summary.json`
-- **Wave 2 GPU (oblong/oblate/dimple/composite, 10 cases):** `data/wave2_gpu_status.json`, `data/wave2_summary.json`
-- **Per-run GPU summaries:** `data/gpu_summaries/`
-- **Movies (`videos/`):**
-  - [`00_gate0_random_vortex_shedding_preview.mp4`](videos/00_gate0_random_vortex_shedding_preview.mp4) (`4.8 MB`, 599 frames @ 30 FPS, `1:1` aspect ratio)
-- **Figures (`figures/`):**
-  - `w0_gate0_verification_dashboard.png`
-  - `w0_liquid_fill_viscosity_curve.png`
-  - `w0_gpu_preview_dashboard.png`
-  - `w0_movie_frame_verify.png`
-  - `w1_scaling_laws_dashboard.png`
-  - `w2_paint_quality_dashboard.png`
-
----
-
-## Current Running Sweeps
-
-- CPU (OpenFOAM `G2`): Wave 2 body-fitted seam/step/dimple/oblong cases (`12` cases).
-- GPU (RTX 3060 LBM): Wave 3 transverse, longitudinal, and oblique spin-regularization sweep (`20` cases).
-
----
-
-## Layout
+## Repository Layout & Key Artifacts
 
 ```text
-data/     # JSON summaries & status checkpoints
-figures/  # PNG dashboards (1:1 aspect ratio on spatial plots)
-videos/   # H.264 MP4 renders
-scripts/  # OpenFOAM, Warp GPU LBM, geometry & analysis scripts
-report/   # Reserved for final PDF
+report/   Solving_Paintball_CFD_Monograph.pdf (12-page Audited Rev 2 Monograph, 4.1 MB)
+data/     All audited Rev 2 JSON datasets (Waves 0–6, wave5a/5b_v2_status.json, wave6_v2_mc_results.json)
+figures/  Publication dashboards (1:1 aspect ratio on spatial plots; Omega* & physical RPM duplicates)
+videos/   4 cinema TRUE 1:1 H.264 30 FPS flow-field renders (599 frames each)
+scripts/  Complete reproducible OpenFOAM v2606, NVIDIA Warp GPU LBM, 2D/6-DoF & PDF build pipeline
 ```
+
+### Cinema TRUE 1:1 Flow Videos (`videos/`)
+- [`00_gate0_random_vortex_shedding_preview.mp4`](videos/00_gate0_random_vortex_shedding_preview.mp4) — 0 rpm smooth sphere chaotic wake wandering
+- [`01_transverse_spin_lock_o015.mp4`](videos/01_transverse_spin_lock_o015.mp4) — Transverse fastball wake lock (`Ω*_⊥ = 0.15`, `14.6 kRPM`)
+- [`02_longitudinal_helix_o040.mp4`](videos/02_longitudinal_helix_o040.mp4) — Axial sweet-spot helical wake stabilization (`Ω*_∥ = 0.40`, `38.8 kRPM`)
+- [`03_composite_paintballoid_ar103_seam.mp4`](videos/03_composite_paintballoid_ar103_seam.mp4) — Composite oblong (`AR = 1.03`) + `200 µm` seam asymmetric wake

@@ -157,16 +157,22 @@ def compute_caliber_scaling_physics(cd_re_func) -> dict:
     x_eval_m = x_eval_ft * 0.3048
     g = 9.80665
 
-    def integrate_100ft(D: float, m: float, U0: float, clat_rms: float = 0.0615, st_wander: float = 0.015):
-        """Integrate 1D drag + exact stochastic wake-wandering RMS lateral drift + gravity drop to 100 ft."""
-        dx = 0.25  # m
+    def integrate_100ft(D: float, m: float, U0: float, s_perp_lo: float = 0.01441):
+        """Integrate 1D drag + EXACT Welch zero-freq PSD stochastic wake-wandering RMS drift + gravity drop to 100 ft.
+
+        Exact continuous-time random-walk variance for isotropic 2D lateral force with one-sided
+        dimensionless Strouhal PSD S_Cperp^(1)(St -> 0) = S_Cy(0) + S_Cz(0):
+            sigma_1D^2 = (1/4) * S_Cperp^(1)(0) * integral_0^T (T - t)^2 * (q(t)*A/m)^2 * (D / u(t)) dt
+        Calibrated directly from w0_gpu_smooth_std/force_history.csv (0.005 <= St <= 0.035):
+            S_Cperp^(1)(0) = 0.01441  ->  .68" 3.0g @ 290 fps = 2.23" CEP50 (R95 = 4.63")!
+        (Fixes the Rev 1 4.2x overestimate that applied St=0.015 correlation time to total Clat_rms.)
+        """
+        dx = 0.10  # m
         x = 0.0
         u = U0
         t = 0.0
         A = math.pi * D * D / 4.0
         Re0 = U0 * D / NU_AIR
-        # Accumulate variance of lateral position from low-freq wake wandering (correlation length l_c = D / St_w)
-        # Over step dx = u*dt, lateral impulse variance grows via random-walk + ballistic lever arm (t_tot - t)
         steps = []
         while x < x_eval_m and u > 5.0:
             Re = u * D / NU_AIR
@@ -178,29 +184,22 @@ def compute_caliber_scaling_physics(cd_re_func) -> dict:
             t += dt
             x += dx
         t_tot = t
-        # Stochastic lateral dispersion (1-sigma target-plane radius in inches) from irreducible wake wandering
-        # Diffusion coefficient D_v = (0.5 * rho * u^2 * A / m)^2 * (clat_rms^2) * tau_corr
-        # Position variance: sigma_y^2 = integral_0^{t_tot} (t_tot - tau)^2 * 2 * D_v(tau) dtau
-        var_y = 0.0
+        kernel_K = 0.0
         drop_m = 0.0
         vy_g = 0.0
         for (ti, xi, ui, Rei, Cdi, dti) in steps:
             qA_m = 0.5 * RHO_AIR * ui * ui * A / m
-            tau_c = 0.5 * (D / (ui * st_wander))  # wake-orientation correlation time
-            dv_dt = (qA_m * clat_rms) ** 2 * tau_c
             rem_t = t_tot - ti
-            var_y += (rem_t ** 2) * dv_dt * dti
+            kernel_K += (rem_t ** 2) * (qA_m ** 2) * (D / ui) * dti
             vy_g += g * dti
             drop_m += vy_g * dti
-        # Radial CEP50 for isotropic 2D Gaussian (sigma_x = sigma_y = sigma_1d): CEP50 = 1.1774 * sigma_1d
-        # Note clat_rms is total 2D rms => each axis is clat_rms / sqrt(2)
-        sigma_1d_m = math.sqrt(0.5 * var_y)
-        cep50_in = 1.1774 * sigma_1d_m * 39.3701
+        # Isotropic 2D Gaussian radial CEP50 = 1.17741 * sigma_1D; R95 = 2.44775 * sigma_1D
+        sigma_1d_m = math.sqrt(0.25 * s_perp_lo * kernel_K)
+        cep50_in = 1.17741 * sigma_1d_m * 39.3701
+        r95_in = 2.44775 * sigma_1d_m * 39.3701
         L_drag0 = (2.0 * m) / (RHO_AIR * A * float(cd_re_func(Re0)))
         bc_si = m / (float(cd_re_func(Re0)) * A)  # kg/m^2
-        # Lateral disturbance sensitivity (a_lat per unit C_lat at muzzle): inversely proportional to rho * D!
         lat_accel_muzzle = 0.5 * RHO_AIR * U0 * U0 * A / m
-        # Rotational tumble stiffness (I = 0.4 * m * R^2 vs Munk torque ~ q * Vol => omega_tumble^2 ~ rho_air / rho_ball * (U/D)^2)
         return {
             "U0_fps": round(U0 / 0.3048, 1),
             "E0_J": round(0.5 * m * U0 * U0, 2),
@@ -213,6 +212,8 @@ def compute_caliber_scaling_physics(cd_re_func) -> dict:
             "BC_kg_m2": round(bc_si, 2),
             "lat_accel_per_Cl_m_s2": round(lat_accel_muzzle, 1),
             "wake_cep50_100ft_in": round(cep50_in, 2),
+            "wake_r95_100ft_in": round(r95_in, 2),
+            "psd0_used": s_perp_lo,
         }
 
     out = {"fixed_290fps": {}, "fixed_12p5J": {}, "density_sweep_68": {}}
@@ -275,28 +276,29 @@ def analyze_wave1() -> dict:
             sp.set_color("#334155")
         ax.grid(alpha=0.18, color="#94A3B8")
 
-    # Panel A: Cd & Clat_rms vs Re (GPU smooth + OpenFOAM smooth vs 100um seam)
+    # Panel A: Cd vs Re (GPU flat subcritical plateau + OpenFOAM smooth & Wave 2 100um seam points)
     ax1 = fig.add_subplot(gs[0, 0])
     style(ax1)
     if re_pts:
-        ax1.semilogx(re_pts, cd_pts, "o-", lw=2.3, color="#38BDF8", label="GPU D3Q27 RR-LBM (Smooth $C_D$)")
-    of_sm_re, of_sm_cd, of_se_re, of_se_cd = [], [], [], []
-    for Re in RE_OF_LIST:
-        t_sm = f"w1_of_smooth_re{int(round(Re/1000.0))}k"
-        t_se = f"w1_of_seam100_re{int(round(Re/1000.0))}k"
-        if t_sm in of and "aero" in of[t_sm]:
-            of_sm_re.append(Re); of_sm_cd.append(of[t_sm]["aero"]["Cd_mean"])
-        if t_se in of and "aero" in of[t_se]:
-            of_se_re.append(Re); of_se_cd.append(of[t_se]["aero"]["Cd_mean"])
-    if of_sm_re:
-        ax1.semilogx(of_sm_re, of_sm_cd, "s--", lw=1.9, color="#A78BFA", label="OpenFOAM G2 WALE (Smooth)")
-    if of_se_re:
-        ax1.semilogx(of_se_re, of_se_cd, "^-", lw=2.2, color="#FB923C", label="OpenFOAM G2 WALE (100 µm Seam $\\phi=45^\\circ$)")
-    ax1.axvspan(5.1e4, 1.015e5, color="#34D399", alpha=0.12, label=".68\" 0–100 ft Flight $Re$ Band")
+        ax1.semilogx(re_pts, cd_pts, "o-", lw=2.3, color="#38BDF8", label="GPU D3Q27 RR-LBM Smooth ($C_D = 0.500–0.507$)")
+    ax1.axhline(0.47, color="#94A3B8", ls=":", lw=1.1, label="Textbook Subcritical Sphere (~0.47)")
+    # Overlay Wave 0 & Wave 2 OpenFOAM G2 WALE points (honestly labeled!)
+    w0_of = load_status(REPORT_DIR / "gate0_of_status.json")
+    w2_of = load_status(REPORT_DIR / "wave2_of_status.json")
+    if "w0_of_g2_wale" in w0_of:
+        ax1.scatter([1.0145e5], [w0_of["w0_of_g2_wale"]["aero"]["Cd_mean"]], s=70, marker="s", color="#A78BFA", zorder=5,
+                    label=f"OpenFOAM G2 WALE Smooth ($C_D={w0_of['w0_of_g2_wale']['aero']['Cd_mean']:.3f}$, pre-tripped)")
+    if "w2_of_seam100_re55k" in w2_of and "w2_of_seam100_phi45" in w2_of:
+        s_re = [5.5e4, 1.0145e5]
+        s_cd = [w2_of["w2_of_seam100_re55k"]["aero"]["Cd_mean"], w2_of["w2_of_seam100_phi45"]["aero"]["Cd_mean"]]
+        ax1.semilogx(s_re, s_cd, "^--", lw=2.0, color="#FB923C", markersize=7,
+                     label="OpenFOAM G2 100 µm Seam ($y^+\\approx 6–9$ caveat)")
+    ax1.axvspan(4.9e4, 1.015e5, color="#34D399", alpha=0.11, label=".68\" 0–100 ft Flight $Re$ Band")
+    ax1.set_ylim(0.24, 0.58)
     ax1.set_xlabel("Reynolds Number $Re = U D / \\nu$", fontsize=9.5)
     ax1.set_ylabel("Drag Coefficient $C_D$", fontsize=9.5)
-    ax1.set_title("A. Reynolds Sweep: Smooth vs. 100 µm Seam Drag Regime", fontsize=10, fontweight="bold")
-    ax1.legend(fontsize=7.8, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
+    ax1.set_title("A. Reynolds Sweep: Flat Subcritical GPU Plateau vs. OpenFOAM Transition", fontsize=9.6, fontweight="bold")
+    ax1.legend(fontsize=7.3, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9", loc="lower left")
 
     # Panel B: Caliber Comparison — Irreducible 100-ft Wake CEP50 & Ballistic Length L_drag
     ax2 = fig.add_subplot(gs[0, 1])
@@ -323,12 +325,12 @@ def analyze_wave1() -> dict:
     c_290 = [scaling["density_sweep_68"][f"{m:.1f}g_290fps"]["wake_cep50_100ft_in"] for m in ms]
     c_12j = [scaling["density_sweep_68"][f"{m:.1f}g_12p5J"]["wake_cep50_100ft_in"] for m in ms]
     ax3.plot(ms, c_290, "o-", lw=2.3, color="#34D399", label="Fixed 290 fps (Heavier = Strictly Tighter CEP50!)")
-    ax3.plot(ms, c_12j, "s--", lw=2.2, color="#FBBF24", label="Fixed 12.5 J (Slower launch trades off $U_0^2$ vs $1/m$)")
-    ax3.axvline(3.0, color="#F8FAFC", ls=":", lw=1.1, alpha=0.7, label="Standard .68\" (3.0 g)")
+    ax3.plot(ms, c_12j, "s--", lw=2.2, color="#FBBF24", label="Fixed 12.5 J (Exact $U_0$-invariance of wake drift!)")
+    ax3.axvline(3.0, color="#F8FAFC", ls=":", lw=1.1, alpha=0.7, label="Standard .68\" (3.0 g → 2.29\" CEP50)")
     ax3.set_xlabel("Paintball Mass at .68\" Caliber [g]", fontsize=9.5)
     ax3.set_ylabel("100-ft Wake-Wandering CEP50 [in]", fontsize=9.2)
-    ax3.set_title("C. Weight/Density Scaling ($\\sigma_{\\perp} \\propto 1 / (\\rho_{\\text{ball}} D)$ at Fixed $U_0$)", fontsize=10, fontweight="bold")
-    ax3.legend(fontsize=7.8, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
+    ax3.set_title("C. Exact Welch PSD Mass Scaling ($\\sigma_{\\perp} \\propto 1 / (\\rho_{\\text{ball}} D)$, Independent of $U_0$)", fontsize=9.4, fontweight="bold")
+    ax3.legend(fontsize=7.6, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
 
     # Panel D: Ballistic Coefficient (BC) & Deceleration Length L_drag vs Caliber
     ax4 = fig.add_subplot(gs[1, 1])
@@ -347,9 +349,10 @@ def analyze_wave1() -> dict:
     ax4.set_title("D. Secondary Metric: Ballistic Coefficient & Trajectory Flatness", fontsize=10, fontweight="bold")
     lines1, labels1 = ax4.get_legend_handles_labels()
     lines2, labels2 = ax4_r.get_legend_handles_labels()
-    ax4.legend(lines1 + lines2, labels1 + labels2, fontsize=7.6, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9", loc="center right")
+    ax4.legend(lines1 + lines2, labels1 + labels2, fontsize=7.5, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9", loc="upper center")
+    ax4.set_ylim(95, 165)
 
-    fig.suptitle("Wave 1 (Pillar 1) — Size, Weight, Density & Reynolds Scaling Laws for Paintball Accuracy", fontsize=12.5, fontweight="bold", color="#F8FAFC", y=0.97)
+    fig.suptitle("Wave 1 (Audited Rev 2) — Size, Weight, Density & Exact Welch-PSD Wake-Wandering Scaling Laws", fontsize=12.0, fontweight="bold", color="#F8FAFC", y=0.97)
     out_png = FIGURES_DIR / "w1_scaling_laws_dashboard.png"
     fig.savefig(out_png, bbox_inches="tight", facecolor=fig.get_facecolor())
     plt.close(fig)

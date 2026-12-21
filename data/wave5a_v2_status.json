@@ -1,0 +1,222 @@
+{
+  "w5av2_smooth_d050_e10_mov": {
+    "dD_mm": 0.5,
+    "ecc_mm": 0.1,
+    "fluted": false,
+    "moving_bore": true,
+    "status": "done",
+    "wall_min": 13.1,
+    "checkMesh": {
+      "cells": 369117,
+      "max_non_ortho": 67.95272,
+      "avg_non_ortho": 11.65167,
+      "max_skewness": 2.120801,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": true
+    },
+    "convergence": {
+      "last_time": 500.0,
+      "p_init_res": 0.001083629,
+      "ux_init_res": 0.003932483,
+      "cont_local": 0.4225404,
+      "cont_global": 0.1157394,
+      "cont_cumulative": 21.94656
+    },
+    "flux": {
+      "inletFlux": -0.0011841271,
+      "outletFlux": 0.0011982777,
+      "mass_imbalance_pct": 1.195
+    },
+    "forces": {
+      "n_samples": 50,
+      "t_end": 500.0,
+      "Fx_t0_N": 3.3439836,
+      "Fx_end_N": 3.4910489,
+      "Fy_end_N": -0.18458966,
+      "Fz_end_N": -0.011686307,
+      "Fx_mean_N": 3.486717261538462,
+      "Fy_mean_N": -0.2039619046153846,
+      "Fz_mean_N": -0.016929252784615385,
+      "Fy_tail_mean_N": -0.20617177400000003,
+      "Fy_tail_std_N": 0.012523916452935319
+    },
+    "verdict": "CENTERING (Lomakin)"
+  },
+  "w5av2_smooth_d050_e15_mov": {
+    "dD_mm": 0.5,
+    "ecc_mm": 0.15,
+    "fluted": false,
+    "moving_bore": true,
+    "status": "done",
+    "wall_min": 12.43,
+    "checkMesh": {
+      "cells": 363266,
+      "max_non_ortho": 67.58903,
+      "avg_non_ortho": 11.62922,
+      "max_skewness": 1.737082,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": true
+    },
+    "convergence": {
+      "last_time": 500.0,
+      "p_init_res": 0.001050874,
+      "ux_init_res": 0.003563187,
+      "cont_local": 0.3873661,
+      "cont_global": -0.00772771,
+      "cont_cumulative": 20.58329
+    },
+    "flux": {
+      "inletFlux": -0.0012453141,
+      "outletFlux": 0.0012402921,
+      "mass_imbalance_pct": 0.403
+    },
+    "forces": {
+      "n_samples": 50,
+      "t_end": 500.0,
+      "Fx_t0_N": 3.2830634,
+      "Fx_end_N": 3.4804415,
+      "Fy_end_N": -0.16267192,
+      "Fz_end_N": 0.041771384,
+      "Fx_mean_N": 3.4860104461538457,
+      "Fy_mean_N": -0.15916573153846156,
+      "Fz_mean_N": 0.029160142923076927,
+      "Fy_tail_mean_N": -0.156500718,
+      "Fy_tail_std_N": 0.008226744871424909
+    },
+    "verdict": "CENTERING (Lomakin)"
+  },
+  "w5av2_smooth_d050_e15_stat": {
+    "dD_mm": 0.5,
+    "ecc_mm": 0.15,
+    "fluted": false,
+    "moving_bore": false,
+    "status": "done",
+    "wall_min": 12.22,
+    "checkMesh": {
+      "cells": 363266,
+      "max_non_ortho": 67.58903,
+      "avg_non_ortho": 11.62922,
+      "max_skewness": 1.737082,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": true
+    },
+    "convergence": {
+      "last_time": 500.0,
+      "p_init_res": 0.001005315,
+      "ux_init_res": 0.002942025,
+      "cont_local": 0.3268886,
+      "cont_global": -0.01505937,
+      "cont_cumulative": 38.14332
+    },
+    "flux": {
+      "inletFlux": -0.0020269819,
+      "outletFlux": 0.0020268265,
+      "mass_imbalance_pct": 0.008
+    },
+    "forces": {
+      "n_samples": 50,
+      "t_end": 500.0,
+      "Fx_t0_N": 3.33157,
+      "Fx_end_N": 3.4815156,
+      "Fy_end_N": -1.0266893,
+      "Fz_end_N": -0.0077708469,
+      "Fx_mean_N": 3.479442638461539,
+      "Fy_mean_N": -1.0213111846153844,
+      "Fz_mean_N": -0.0020089371592307693,
+      "Fy_tail_mean_N": -1.02103046,
+      "Fy_tail_std_N": 0.0052934132982792705
+    },
+    "verdict": "CENTERING (Lomakin)"
+  },
+  "w5av2_smooth_d100_e25_mov": {
+    "dD_mm": 1.0,
+    "ecc_mm": 0.25,
+    "fluted": false,
+    "moving_bore": true,
+    "status": "done",
+    "wall_min": 15.63,
+    "checkMesh": {
+      "cells": 413986,
+      "max_non_ortho": 64.03656,
+      "avg_non_ortho": 10.6372,
+      "max_skewness": 1.764481,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": false
+    },
+    "convergence": {
+      "last_time": 500.0,
+      "p_init_res": 0.00123587,
+      "ux_init_res": 0.001560401,
+      "cont_local": 0.2434281,
+      "cont_global": -0.0003165171,
+      "cont_cumulative": 8.985047
+    },
+    "flux": {
+      "inletFlux": -0.0037921822,
+      "outletFlux": 0.0037921787,
+      "mass_imbalance_pct": 0.0
+    },
+    "forces": {
+      "n_samples": 50,
+      "t_end": 500.0,
+      "Fx_t0_N": 3.1359264,
+      "Fx_end_N": 3.3883605,
+      "Fy_end_N": -0.26137028,
+      "Fz_end_N": -0.054527871,
+      "Fx_mean_N": 3.396675323076923,
+      "Fy_mean_N": -0.26105392000000005,
+      "Fz_mean_N": -0.017343583873076922,
+      "Fy_tail_mean_N": -0.262047749,
+      "Fy_tail_std_N": 0.010280506851427553
+    },
+    "verdict": "CENTERING (Lomakin)"
+  },
+  "w5av2_fluted6_d050_e15_mov": {
+    "dD_mm": 0.5,
+    "ecc_mm": 0.15,
+    "fluted": true,
+    "moving_bore": true,
+    "status": "done",
+    "wall_min": 15.08,
+    "checkMesh": {
+      "cells": 393203,
+      "max_non_ortho": 67.99134,
+      "avg_non_ortho": 10.64934,
+      "max_skewness": 2.522448,
+      "failed_checks": 0,
+      "mesh_ok": true,
+      "warn_non_ortho": true
+    },
+    "convergence": {
+      "last_time": 500.0,
+      "p_init_res": 0.003163052,
+      "ux_init_res": 0.006858879,
+      "cont_local": 0.664197,
+      "cont_global": 0.01020166,
+      "cont_cumulative": -0.2014774
+    },
+    "flux": {
+      "inletFlux": -0.0035421607,
+      "outletFlux": 0.0035511821,
+      "mass_imbalance_pct": 0.255
+    },
+    "forces": {
+      "n_samples": 50,
+      "t_end": 500.0,
+      "Fx_t0_N": 3.1815882,
+      "Fx_end_N": 3.5724135,
+      "Fy_end_N": -0.20401371,
+      "Fz_end_N": -0.016815546,
+      "Fx_mean_N": 3.5785604769230774,
+      "Fy_mean_N": -0.2029695815384615,
+      "Fz_mean_N": 0.014533307823076923,
+      "Fy_tail_mean_N": -0.18845557699999999,
+      "Fy_tail_std_N": 0.019191810963309866
+    },
+    "verdict": "CENTERING (Lomakin)"
+  }
+}

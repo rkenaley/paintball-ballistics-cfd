@@ -168,16 +168,25 @@ def analyze_wave2() -> dict:
     angs = [0.0, 22.5, 45.0, 67.5]
     keys = ["w2_gpu_oblong103_a00", "w2_gpu_oblong103_a22", "w2_gpu_oblong103_a45", "w2_gpu_oblong103_a67"]
     a_ok, cy_ok, cm_ok = [], [], []
+    def _get_cmz(case_k: str) -> float:
+        fh_p = RUNS_GPU_DIR / case_k / "force_history.csv"
+        if fh_p.exists():
+            fh = np.loadtxt(fh_p, delimiter=",", skiprows=1)
+            m = fh[:, 1] >= 40.0
+            return float(np.mean(fh[m, 7])) if np.any(m) else 0.0
+        return float(gpu.get(case_k, {}).get("Cmz_mean", 0.0))
     for a, k in zip(angs, keys):
         if k in gpu:
             a_ok.append(a)
             cy_ok.append(gpu[k].get("Cy_mean", 0.0))
-            cm_ok.append(gpu[k].get("Cmz_mean", 0.0) * 10.0)  # scaled x10 for visibility
+            cm_ok.append(_get_cmz(k))
     if a_ok:
-        ax1.plot(a_ok, cy_ok, "o-", lw=2.3, color="#38BDF8", label="AR=1.03 Side-Force $C_y(\\alpha)$")
-        ax1.plot(a_ok, cm_ok, "s--", lw=2.1, color="#FB923C", label="AR=1.03 Munk Torque $10 \\times C_{M,z}(\\alpha)$")
+        ax1.plot(a_ok, cy_ok, "o-", lw=2.2, color="#38BDF8", label="AR=1.03 Side-Force $C_y(\\alpha)$")
+        ax1.plot(a_ok, cm_ok, "s--", lw=2.2, color="#FB923C", label="AR=1.03 Munk Torque $C_{M,z}(\\alpha)$ (exact $\\sin 2\\alpha$!)")
     if "w2_gpu_oblong106_a45" in gpu:
-        ax1.scatter([45.0], [gpu["w2_gpu_oblong106_a45"]["Cy_mean"]], s=80, color="#F472B6", zorder=5, label="AR=1.06 @ 45° $C_y$")
+        ax1.scatter([45.0], [_get_cmz("w2_gpu_oblong106_a45")], s=75, color="#F472B6", marker="D", zorder=5, label="AR=1.06 @ 45° $C_{M,z}$ (1.98×)")
+    if "w2_gpu_oblate104_a45" in gpu:
+        ax1.scatter([45.0], [_get_cmz("w2_gpu_oblate104_a45")], s=75, color="#34D399", marker="^", zorder=5, label="Oblate 1.04 @ 45° $C_{M,z}$ (sign flip!)")
     ax1.axhline(0, color="#64748B", ls=":", lw=0.9)
     ax1.set_xlabel("Oblong Incidence Angle $\\alpha$ [deg]", fontsize=9.5)
     ax1.set_ylabel("Force / Scaled Moment Coefficient", fontsize=9.5)
@@ -196,16 +205,21 @@ def analyze_wave2() -> dict:
             cl_ok.append(math.hypot(of[k]["aero"]["Cl_mean"], of[k]["aero"]["Cs_mean"]))
             cd_ok.append(of[k]["aero"]["Cd_mean"])
     if p_ok:
-        ax2.plot(p_ok, cl_ok, "o-", lw=2.3, color="#34D399", label="100 µm Seam Mean SSW $|C_{\\perp}|$")
+        ax2.axhspan(0.0, 0.045, color="#EF4444", alpha=0.12, label="20 $t^*$ Finite-Window Noise Floor (±0.045)")
+        ax2.plot(p_ok, cl_ok, "o-", lw=2.3, color="#34D399", label="100 µm Seam $|C_{\\perp}|$ ($y^+\\approx 8–11$ caveat)")
         ax2_r = ax2.twinx()
         ax2_r.plot(p_ok, cd_ok, "s--", lw=1.8, color="#A78BFA", label="$C_D(\\phi)$")
         ax2_r.tick_params(colors="#CBD5E1", labelsize=8)
         ax2_r.set_ylabel("$C_D$", color="#A78BFA", fontsize=9)
+        l1, lb1 = ax2.get_legend_handles_labels()
+        l2, lb2 = ax2_r.get_legend_handles_labels()
+        ax2.legend(l1 + l2, lb1 + lb2, fontsize=7.2, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9", loc="upper left")
     else:
         ax2.text(0.5, 0.5, "Awaiting Wave 2 OpenFOAM\nSeam-Polar Runs", ha="center", va="center", color="#94A3B8", transform=ax2.transAxes)
+    ax2.set_ylim(0, 0.195)
     ax2.set_xlabel("Seam Tilt Angle $\\phi$ [deg]", fontsize=9.5)
     ax2.set_ylabel("Mean Seam-Shifted Wake $|C_{\\perp}|$", fontsize=9.2)
-    ax2.set_title("B. Seam-Shifted Wake (SSW) Lateral Force Polar (OpenFOAM G2)", fontsize=10, fontweight="bold")
+    ax2.set_title("B. Seam-Shifted Wake Polar (OpenFOAM G2; $y^+\\approx 8–11$, 20 $t^*$)", fontsize=9.5, fontweight="bold")
 
     # Panel C: Defect Comparison — Chaotic Wake RMS & Low-Freq Wandering Fraction
     ax3 = fig.add_subplot(gs[1, 0])
@@ -233,7 +247,8 @@ def analyze_wave2() -> dict:
         ax3.bar(x + w / 2, [c[2] for c in comp_items], width=w, color="#38BDF8", label="Unsteady RMS $C_{\\perp,\\text{rms}}$ (Chaos)")
         ax3.set_xticks(x)
         ax3.set_xticklabels([c[0] for c in comp_items], fontsize=8)
-        ax3.legend(fontsize=8, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
+        ax3.set_ylim(0, 0.082)
+        ax3.legend(fontsize=8, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9", loc="upper left")
     ax3.set_ylabel("Lateral Force Coefficient", fontsize=9.2)
     ax3.set_title("C. Steady Defect Hook vs. Chaotic Wake RMS Across Paintballoids", fontsize=10, fontweight="bold")
 
@@ -249,7 +264,10 @@ def analyze_wave2() -> dict:
         s_inf = gpu[snap_case]
         D_v = float(s_inf["D_vox"])
         u_lb = float(s_inf.get("U_lb", 0.085))
-        umag = np.ma.array(np.sqrt(u[0]**2 + u[1]**2 + u[2]**2).T / u_lb, mask=(sol.T == 1))
+        from scipy.ndimage import gaussian_filter
+        raw_u = np.sqrt(u[0]**2 + u[1]**2 + u[2]**2).T / u_lb
+        sm_u = gaussian_filter(raw_u, sigma=1.05)
+        umag = np.ma.array(sm_u, mask=(sol.T == 1))
         x_D = (np.arange(umag.shape[1]) - 2.5 * D_v) / D_v
         y_D = (np.arange(umag.shape[0]) - 0.5 * umag.shape[0]) / D_v
         im = ax4.imshow(umag, origin="lower", extent=[x_D[0], x_D[-1], y_D[0], y_D[-1]], cmap="turbo", vmin=0.0, vmax=1.40, aspect="equal")
@@ -258,7 +276,9 @@ def analyze_wave2() -> dict:
         ax4.set_xlabel("x / D", fontsize=9)
         ax4.set_ylabel("y / D", fontsize=9)
         ax4.set_title(f"D. TRUE 1:1 Asymmetric Wake Cutaway ({snap_case})", fontsize=10, fontweight="bold")
-        plt.colorbar(im, ax=ax4, fraction=0.03, pad=0.02, label="$|U|/U_0$")
+        cb = plt.colorbar(im, ax=ax4, fraction=0.03, pad=0.02)
+        cb.set_label("$|U|/U_0$", color="#E2E8F0", fontsize=9)
+        cb.ax.tick_params(colors="#CBD5E1", labelsize=8)
 
     fig.suptitle("Wave 2 (Pillar 2) — Paintballoid Sphericity, Seams, Dimples & Asymmetric Wake Deflection", fontsize=12.5, fontweight="bold", color="#F8FAFC", y=0.97)
     out_png = FIGURES_DIR / "w2_paint_quality_dashboard.png"

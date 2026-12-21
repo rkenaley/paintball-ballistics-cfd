@@ -1,0 +1,610 @@
+{
+  "air_bearing_5a_v2": {
+    "w5av2_smooth_d050_e10_mov": {
+      "dD_mm": 0.5,
+      "ecc_mm": 0.1,
+      "fluted": false,
+      "moving_bore": true,
+      "status": "done",
+      "wall_min": 13.1,
+      "checkMesh": {
+        "cells": 369117,
+        "max_non_ortho": 67.95272,
+        "avg_non_ortho": 11.65167,
+        "max_skewness": 2.120801,
+        "failed_checks": 0,
+        "mesh_ok": true,
+        "warn_non_ortho": true
+      },
+      "convergence": {
+        "last_time": 500.0,
+        "p_init_res": 0.001083629,
+        "ux_init_res": 0.003932483,
+        "cont_local": 0.4225404,
+        "cont_global": 0.1157394,
+        "cont_cumulative": 21.94656
+      },
+      "flux": {
+        "inletFlux": -0.0011841271,
+        "outletFlux": 0.0011982777,
+        "mass_imbalance_pct": 1.195
+      },
+      "forces": {
+        "n_samples": 50,
+        "t_end": 500.0,
+        "Fx_t0_N": 3.3439836,
+        "Fx_end_N": 3.4910489,
+        "Fy_end_N": -0.18458966,
+        "Fz_end_N": -0.011686307,
+        "Fx_mean_N": 3.486717261538462,
+        "Fy_mean_N": -0.2039619046153846,
+        "Fz_mean_N": -0.016929252784615385,
+        "Fy_tail_mean_N": -0.20617177400000003,
+        "Fy_tail_std_N": 0.012523916452935319
+      },
+      "verdict": "CENTERING (Lomakin)"
+    },
+    "w5av2_smooth_d050_e15_mov": {
+      "dD_mm": 0.5,
+      "ecc_mm": 0.15,
+      "fluted": false,
+      "moving_bore": true,
+      "status": "done",
+      "wall_min": 12.43,
+      "checkMesh": {
+        "cells": 363266,
+        "max_non_ortho": 67.58903,
+        "avg_non_ortho": 11.62922,
+        "max_skewness": 1.737082,
+        "failed_checks": 0,
+        "mesh_ok": true,
+        "warn_non_ortho": true
+      },
+      "convergence": {
+        "last_time": 500.0,
+        "p_init_res": 0.001050874,
+        "ux_init_res": 0.003563187,
+        "cont_local": 0.3873661,
+        "cont_global": -0.00772771,
+        "cont_cumulative": 20.58329
+      },
+      "flux": {
+        "inletFlux": -0.0012453141,
+        "outletFlux": 0.0012402921,
+        "mass_imbalance_pct": 0.403
+      },
+      "forces": {
+        "n_samples": 50,
+        "t_end": 500.0,
+        "Fx_t0_N": 3.2830634,
+        "Fx_end_N": 3.4804415,
+        "Fy_end_N": -0.16267192,
+        "Fz_end_N": 0.041771384,
+        "Fx_mean_N": 3.4860104461538457,
+        "Fy_mean_N": -0.15916573153846156,
+        "Fz_mean_N": 0.029160142923076927,
+        "Fy_tail_mean_N": -0.156500718,
+        "Fy_tail_std_N": 0.008226744871424909
+      },
+      "verdict": "CENTERING (Lomakin)"
+    },
+    "w5av2_smooth_d050_e15_stat": {
+      "dD_mm": 0.5,
+      "ecc_mm": 0.15,
+      "fluted": false,
+      "moving_bore": false,
+      "status": "done",
+      "wall_min": 12.22,
+      "checkMesh": {
+        "cells": 363266,
+        "max_non_ortho": 67.58903,
+        "avg_non_ortho": 11.62922,
+        "max_skewness": 1.737082,
+        "failed_checks": 0,
+        "mesh_ok": true,
+        "warn_non_ortho": true
+      },
+      "convergence": {
+        "last_time": 500.0,
+        "p_init_res": 0.001005315,
+        "ux_init_res": 0.002942025,
+        "cont_local": 0.3268886,
+        "cont_global": -0.01505937,
+        "cont_cumulative": 38.14332
+      },
+      "flux": {
+        "inletFlux": -0.0020269819,
+        "outletFlux": 0.0020268265,
+        "mass_imbalance_pct": 0.008
+      },
+      "forces": {
+        "n_samples": 50,
+        "t_end": 500.0,
+        "Fx_t0_N": 3.33157,
+        "Fx_end_N": 3.4815156,
+        "Fy_end_N": -1.0266893,
+        "Fz_end_N": -0.0077708469,
+        "Fx_mean_N": 3.479442638461539,
+        "Fy_mean_N": -1.0213111846153844,
+        "Fz_mean_N": -0.0020089371592307693,
+        "Fy_tail_mean_N": -1.02103046,
+        "Fy_tail_std_N": 0.0052934132982792705
+      },
+      "verdict": "CENTERING (Lomakin)"
+    },
+    "w5av2_smooth_d100_e25_mov": {
+      "dD_mm": 1.0,
+      "ecc_mm": 0.25,
+      "fluted": false,
+      "moving_bore": true,
+      "status": "done",
+      "wall_min": 15.63,
+      "checkMesh": {
+        "cells": 413986,
+        "max_non_ortho": 64.03656,
+        "avg_non_ortho": 10.6372,
+        "max_skewness": 1.764481,
+        "failed_checks": 0,
+        "mesh_ok": true,
+        "warn_non_ortho": false
+      },
+      "convergence": {
+        "last_time": 500.0,
+        "p_init_res": 0.00123587,
+        "ux_init_res": 0.001560401,
+        "cont_local": 0.2434281,
+        "cont_global": -0.0003165171,
+        "cont_cumulative": 8.985047
+      },
+      "flux": {
+        "inletFlux": -0.0037921822,
+        "outletFlux": 0.0037921787,
+        "mass_imbalance_pct": 0.0
+      },
+      "forces": {
+        "n_samples": 50,
+        "t_end": 500.0,
+        "Fx_t0_N": 3.1359264,
+        "Fx_end_N": 3.3883605,
+        "Fy_end_N": -0.26137028,
+        "Fz_end_N": -0.054527871,
+        "Fx_mean_N": 3.396675323076923,
+        "Fy_mean_N": -0.26105392000000005,
+        "Fz_mean_N": -0.017343583873076922,
+        "Fy_tail_mean_N": -0.262047749,
+        "Fy_tail_std_N": 0.010280506851427553
+      },
+      "verdict": "CENTERING (Lomakin)"
+    },
+    "w5av2_fluted6_d050_e15_mov": {
+      "dD_mm": 0.5,
+      "ecc_mm": 0.15,
+      "fluted": true,
+      "moving_bore": true,
+      "status": "done",
+      "wall_min": 15.08,
+      "checkMesh": {
+        "cells": 393203,
+        "max_non_ortho": 67.99134,
+        "avg_non_ortho": 10.64934,
+        "max_skewness": 2.522448,
+        "failed_checks": 0,
+        "mesh_ok": true,
+        "warn_non_ortho": true
+      },
+      "convergence": {
+        "last_time": 500.0,
+        "p_init_res": 0.003163052,
+        "ux_init_res": 0.006858879,
+        "cont_local": 0.664197,
+        "cont_global": 0.01020166,
+        "cont_cumulative": -0.2014774
+      },
+      "flux": {
+        "inletFlux": -0.0035421607,
+        "outletFlux": 0.0035511821,
+        "mass_imbalance_pct": 0.255
+      },
+      "forces": {
+        "n_samples": 50,
+        "t_end": 500.0,
+        "Fx_t0_N": 3.1815882,
+        "Fx_end_N": 3.5724135,
+        "Fy_end_N": -0.20401371,
+        "Fz_end_N": -0.016815546,
+        "Fx_mean_N": 3.5785604769230774,
+        "Fy_mean_N": -0.2029695815384615,
+        "Fz_mean_N": 0.014533307823076923,
+        "Fy_tail_mean_N": -0.18845557699999999,
+        "Fy_tail_std_N": 0.019191810963309866
+      },
+      "verdict": "CENTERING (Lomakin)"
+    }
+  },
+  "muzzle_blast_5b_v2": {
+    "w5bv2_smooth20_crown": {
+      "config": "smoothbore",
+      "p_res_psig": 20.0,
+      "ecc_mm": 0.15,
+      "x_ball_D": 0.6,
+      "imperfect_ball": false,
+      "status": "done",
+      "wall_min": 6.83,
+      "checkMesh": {
+        "cells": 108814,
+        "max_non_ortho": 42.17472,
+        "avg_non_ortho": 8.998472,
+        "max_skewness": 1.113674,
+        "failed_checks": 0,
+        "mesh_ok": true,
+        "warn_non_ortho": false
+      },
+      "convergence": {
+        "last_time": 0.00055,
+        "p_init_res": 1.548156e-06,
+        "ux_init_res": 0.0001449239,
+        "cont_local": 7.609308e-09,
+        "cont_global": 3.090834e-09,
+        "cont_cumulative": -0.02165014
+      },
+      "forces": {
+        "n_samples": 551,
+        "t_end": 0.00055,
+        "Fx_t0_N": 6.6001351e-06,
+        "Fx_end_N": 0.063215948,
+        "Fy_end_N": -0.010980613,
+        "Fz_end_N": -2.0634987e-05,
+        "t_end_ms": 0.55,
+        "Fx_peak_N": 11.804572,
+        "F_lat_peak_N": 0.12667070656712281,
+        "Fy_peak_N": 0.12666504,
+        "dv_x_fps": 0.921,
+        "dv_y_fps": -0.0312,
+        "dv_z_fps": 0.0004,
+        "dv_lat_vec_fps": 0.0312,
+        "dv_lat_abs_fps": 0.0407,
+        "M_peak_Nm": 1.9735175690491986e-06,
+        "dRPM_solid_perp": 0.0,
+        "dRPM_solid_tot": 0.0,
+        "dRPM_shell_perp": 0.1,
+        "dRPM_shell_tot": 0.1
+      }
+    },
+    "w5bv2_smooth40_crown": {
+      "config": "smoothbore",
+      "p_res_psig": 40.0,
+      "ecc_mm": 0.15,
+      "x_ball_D": 0.6,
+      "imperfect_ball": false,
+      "status": "done",
+      "wall_min": 7.55,
+      "checkMesh": {
+        "cells": 108814,
+        "max_non_ortho": 42.17472,
+        "avg_non_ortho": 8.998472,
+        "max_skewness": 1.113674,
+        "failed_checks": 0,
+        "mesh_ok": true,
+        "warn_non_ortho": false
+      },
+      "convergence": {
+        "last_time": 0.00055,
+        "p_init_res": 1.243905e-06,
+        "ux_init_res": 2.896662e-05,
+        "cont_local": 5.995274e-09,
+        "cont_global": 1.976938e-09,
+        "cont_cumulative": -0.03821827
+      },
+      "forces": {
+        "n_samples": 551,
+        "t_end": 0.00055,
+        "Fx_t0_N": 1.3352747e-05,
+        "Fx_end_N": 0.34858949,
+        "Fy_end_N": -0.023185577,
+        "Fz_end_N": -0.0014727653,
+        "t_end_ms": 0.55,
+        "Fx_peak_N": 22.617274,
+        "F_lat_peak_N": 0.241573057622949,
+        "Fy_peak_N": 0.24156355,
+        "dv_x_fps": 2.852,
+        "dv_y_fps": -0.0453,
+        "dv_z_fps": 0.0019,
+        "dv_lat_vec_fps": 0.0453,
+        "dv_lat_abs_fps": 0.0609,
+        "M_peak_Nm": 4.784572898047257e-06,
+        "dRPM_solid_perp": 0.0,
+        "dRPM_solid_tot": 0.0,
+        "dRPM_shell_perp": 0.0,
+        "dRPM_shell_tot": 0.0
+      }
+    },
+    "w5bv2_ported20_crown": {
+      "config": "ported_std",
+      "p_res_psig": 20.0,
+      "ecc_mm": 0.15,
+      "x_ball_D": 0.6,
+      "imperfect_ball": false,
+      "status": "done",
+      "wall_min": 6.66,
+      "checkMesh": {
+        "cells": 110054,
+        "max_non_ortho": 42.17518,
+        "avg_non_ortho": 9.787644,
+        "max_skewness": 2.582731,
+        "failed_checks": 0,
+        "mesh_ok": true,
+        "warn_non_ortho": false
+      },
+      "convergence": {
+        "last_time": 0.00055,
+        "p_init_res": 4.369875e-06,
+        "ux_init_res": 4.464186e-05,
+        "cont_local": 1.754234e-08,
+        "cont_global": 6.65502e-09,
+        "cont_cumulative": -0.01585944
+      },
+      "forces": {
+        "n_samples": 551,
+        "t_end": 0.00055,
+        "Fx_t0_N": 6.5321403e-06,
+        "Fx_end_N": 0.46885602,
+        "Fy_end_N": -0.015925231,
+        "Fz_end_N": -0.00021176628,
+        "t_end_ms": 0.55,
+        "Fx_peak_N": 11.741817,
+        "F_lat_peak_N": 0.12734461834765373,
+        "Fy_peak_N": 0.12734461,
+        "dv_x_fps": 0.229,
+        "dv_y_fps": -0.01,
+        "dv_z_fps": 0.0,
+        "dv_lat_vec_fps": 0.01,
+        "dv_lat_abs_fps": 0.0182,
+        "M_peak_Nm": 1.2599065788046812e-06,
+        "dRPM_solid_perp": 0.0,
+        "dRPM_solid_tot": 0.0,
+        "dRPM_shell_perp": 0.0,
+        "dRPM_shell_tot": 0.0
+      }
+    },
+    "w5bv2_3rail20_crown": {
+      "config": "generic_3rail",
+      "p_res_psig": 20.0,
+      "ecc_mm": 0.15,
+      "x_ball_D": 0.6,
+      "imperfect_ball": false,
+      "status": "done",
+      "wall_min": 4.71,
+      "checkMesh": {
+        "cells": 84248,
+        "max_non_ortho": 45.82833,
+        "avg_non_ortho": 9.176583,
+        "max_skewness": 1.669109,
+        "failed_checks": 0,
+        "mesh_ok": true,
+        "warn_non_ortho": false
+      },
+      "convergence": {
+        "last_time": 0.00055,
+        "p_init_res": 1.072448e-05,
+        "ux_init_res": 6.282744e-05,
+        "cont_local": 8.253528e-09,
+        "cont_global": -4.162466e-10,
+        "cont_cumulative": -0.001844119
+      },
+      "forces": {
+        "n_samples": 551,
+        "t_end": 0.00055,
+        "Fx_t0_N": 1.5987167e-14,
+        "Fx_end_N": 0.13102237,
+        "Fy_end_N": -0.0037584108,
+        "Fz_end_N": 9.4243862e-07,
+        "t_end_ms": 0.55,
+        "Fx_peak_N": 1.1447289,
+        "F_lat_peak_N": 0.0037584109181603856,
+        "Fy_peak_N": -0.0037584108,
+        "dv_x_fps": 0.001,
+        "dv_y_fps": -0.0,
+        "dv_z_fps": 0.0,
+        "dv_lat_vec_fps": 0.0,
+        "dv_lat_abs_fps": 0.0006,
+        "M_peak_Nm": 1.6932753212893958e-07,
+        "dRPM_solid_perp": 0.0,
+        "dRPM_solid_tot": 0.0,
+        "dRPM_shell_perp": 0.0,
+        "dRPM_shell_tot": 0.0
+      }
+    },
+    "w5bv2_stripper20_crown": {
+      "config": "coaxial_stripper",
+      "p_res_psig": 20.0,
+      "ecc_mm": 0.15,
+      "x_ball_D": 0.6,
+      "imperfect_ball": false,
+      "status": "done",
+      "wall_min": 6.56,
+      "checkMesh": {
+        "cells": 112178,
+        "max_non_ortho": 51.09321,
+        "avg_non_ortho": 10.11577,
+        "max_skewness": 2.345904,
+        "failed_checks": 0,
+        "mesh_ok": true,
+        "warn_non_ortho": false
+      },
+      "convergence": {
+        "last_time": 0.00055,
+        "p_init_res": 9.334068e-06,
+        "ux_init_res": 9.566285e-05,
+        "cont_local": 1.690241e-08,
+        "cont_global": 2.708531e-09,
+        "cont_cumulative": -0.01585248
+      },
+      "forces": {
+        "n_samples": 551,
+        "t_end": 0.00055,
+        "Fx_t0_N": 1.4450039e-15,
+        "Fx_end_N": 0.4922682,
+        "Fy_end_N": -0.019666644,
+        "Fz_end_N": -0.00012119476,
+        "t_end_ms": 0.55,
+        "Fx_peak_N": 5.4745299,
+        "F_lat_peak_N": 0.05724723133469122,
+        "Fy_peak_N": -0.057247024,
+        "dv_x_fps": 0.249,
+        "dv_y_fps": -0.0105,
+        "dv_z_fps": 0.0,
+        "dv_lat_vec_fps": 0.0105,
+        "dv_lat_abs_fps": 0.0152,
+        "M_peak_Nm": 1.0950437859633522e-06,
+        "dRPM_solid_perp": 0.0,
+        "dRPM_solid_tot": 0.0,
+        "dRPM_shell_perp": 0.0,
+        "dRPM_shell_tot": 0.0
+      }
+    },
+    "w5bv2_sabot20_crown": {
+      "config": "rear_push_cup",
+      "p_res_psig": 20.0,
+      "ecc_mm": 0.15,
+      "x_ball_D": 0.65,
+      "imperfect_ball": false,
+      "status": "done",
+      "wall_min": 6.55,
+      "checkMesh": {
+        "cells": 114140,
+        "max_non_ortho": 43.15166,
+        "avg_non_ortho": 9.109385,
+        "max_skewness": 2.457567,
+        "failed_checks": 0,
+        "mesh_ok": true,
+        "warn_non_ortho": false
+      },
+      "convergence": {
+        "last_time": 0.00055,
+        "p_init_res": 1.272584e-06,
+        "ux_init_res": 1.110278e-05,
+        "cont_local": 1.314735e-08,
+        "cont_global": -6.75763e-09,
+        "cont_cumulative": -0.01137731
+      },
+      "forces": {
+        "n_samples": 551,
+        "t_end": 0.00055,
+        "Fx_t0_N": 3.0132476e-07,
+        "Fx_end_N": -0.30214038,
+        "Fy_end_N": -0.020156386,
+        "Fz_end_N": -2.3286117e-05,
+        "t_end_ms": 0.55,
+        "Fx_peak_N": 1.7500409,
+        "F_lat_peak_N": 0.04488232160381522,
+        "Fy_peak_N": -0.044881029,
+        "dv_x_fps": -0.409,
+        "dv_y_fps": -0.0123,
+        "dv_z_fps": 0.0001,
+        "dv_lat_vec_fps": 0.0123,
+        "dv_lat_abs_fps": 0.0143,
+        "M_peak_Nm": 1.6111055464496463e-06,
+        "dRPM_solid_perp": 0.0,
+        "dRPM_solid_tot": 0.0,
+        "dRPM_shell_perp": 0.1,
+        "dRPM_shell_tot": 0.1
+      }
+    },
+    "w5bv2_smooth20_far125": {
+      "config": "smoothbore",
+      "p_res_psig": 20.0,
+      "ecc_mm": 0.15,
+      "x_ball_D": 1.25,
+      "imperfect_ball": false,
+      "status": "done",
+      "wall_min": 6.19,
+      "checkMesh": {
+        "cells": 109016,
+        "max_non_ortho": 41.66246,
+        "avg_non_ortho": 9.061928,
+        "max_skewness": 1.284357,
+        "failed_checks": 0,
+        "mesh_ok": true,
+        "warn_non_ortho": false
+      },
+      "convergence": {
+        "last_time": 0.00055,
+        "p_init_res": 1.673061e-06,
+        "ux_init_res": 5.325327e-05,
+        "cont_local": 1.022367e-08,
+        "cont_global": 2.768413e-09,
+        "cont_cumulative": -0.02324805
+      },
+      "forces": {
+        "n_samples": 551,
+        "t_end": 0.00055,
+        "Fx_t0_N": -5.7593613e-16,
+        "Fx_end_N": 0.91825933,
+        "Fy_end_N": -0.044785767,
+        "Fz_end_N": 0.00015010682,
+        "t_end_ms": 0.55,
+        "Fx_peak_N": 4.4768074,
+        "F_lat_peak_N": 0.09244841694923157,
+        "Fy_peak_N": -0.092447556,
+        "dv_x_fps": 0.345,
+        "dv_y_fps": -0.0188,
+        "dv_z_fps": 0.0001,
+        "dv_lat_vec_fps": 0.0188,
+        "dv_lat_abs_fps": 0.0236,
+        "M_peak_Nm": 1.2647950055663645e-06,
+        "dRPM_solid_perp": 0.0,
+        "dRPM_solid_tot": 0.0,
+        "dRPM_shell_perp": 0.0,
+        "dRPM_shell_tot": 0.0
+      }
+    },
+    "w5bv2_smooth40_imperf": {
+      "config": "smoothbore",
+      "p_res_psig": 40.0,
+      "ecc_mm": 0.15,
+      "x_ball_D": 0.6,
+      "imperfect_ball": true,
+      "status": "done",
+      "wall_min": 6.2,
+      "checkMesh": {
+        "cells": 108938,
+        "max_non_ortho": 41.40245,
+        "avg_non_ortho": 8.987866,
+        "max_skewness": 1.325105,
+        "failed_checks": 0,
+        "mesh_ok": true,
+        "warn_non_ortho": false
+      },
+      "convergence": {
+        "last_time": 0.00055,
+        "p_init_res": 1.302839e-06,
+        "ux_init_res": 2.902099e-05,
+        "cont_local": 6.049651e-09,
+        "cont_global": 1.996347e-09,
+        "cont_cumulative": -0.03819192
+      },
+      "forces": {
+        "n_samples": 551,
+        "t_end": 0.00055,
+        "Fx_t0_N": 1.6866336e-05,
+        "Fx_end_N": 0.40678065,
+        "Fy_end_N": 0.037296574,
+        "Fz_end_N": -0.00062395186,
+        "t_end_ms": 0.55,
+        "Fx_peak_N": 22.693234,
+        "F_lat_peak_N": 0.20586162732793797,
+        "Fy_peak_N": -0.20585624,
+        "dv_x_fps": 2.96,
+        "dv_y_fps": -0.0651,
+        "dv_z_fps": 0.0005,
+        "dv_lat_vec_fps": 0.0651,
+        "dv_lat_abs_fps": 0.0684,
+        "M_peak_Nm": 0.0027596989000591003,
+        "dRPM_solid_perp": 73.6,
+        "dRPM_solid_tot": 73.6,
+        "dRPM_shell_perp": 230.0,
+        "dRPM_shell_tot": 230.0
+      }
+    }
+  }
+}

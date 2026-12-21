@@ -77,7 +77,7 @@ def simulate_2d_rk4(
     y0_ft: float = 5.0,
     fill_mode: str = "solid",  # 'solid' | 'barrel_4ms' | 'impulsive'
     aero_mode: str = "lbm",    # 'lbm' (subcritical) | 'wale_inv' (Inverse Magnus)
-    spin_aero_decay_tau: float = 2.5,  # s, very slow aerodynamic spin-down on sphere
+    spin_aero_decay_tau: float = 7.5,  # s, CFD-measured OpenFOAM Wave 3 spin torque (6.4-9.4 s)
     dt: float = 0.001,
     t_max: float = 3.5,
 ) -> dict:
@@ -275,7 +275,7 @@ def main():
     ax2.plot(rpm_sweep / 1000.0, f_imp, lw=1.6, ls=":", color="#FDBA74", label="Apex: ±1.5 ft Flat Corridor")
     ax2.axvspan(2.0, 10.0, color="#F59E0B", alpha=0.14, label="Wave 3 Knuckleball Chaos Spike (2–10 kRPM)")
     ax2.axhline(250, color="#F8FAFC", ls=":", lw=0.9, alpha=0.6)
-    ax2.set_xlim(0, 20); ax2.set_ylim(0, 320)
+    ax2.set_xlim(0, 26); ax2.set_ylim(0, 320)
     ax2.set_xlabel("Muzzle Exit Outer-Shell Spin [kRPM]", fontsize=9.5)
     ax2.set_ylabel("Range / Flat Corridor [ft]", fontsize=9.5)
     ax2.set_title("B. Flatline vs. Apex Muzzle-RPM Requirement (2.6× Fill-Lag Penalty!)", fontsize=10, fontweight="bold")
@@ -305,7 +305,7 @@ def main():
     ax4.set_title("D. The Backspin Trap: Flatline/Apex Sit Right on the Knuckleball Spike!", fontsize=9.8, fontweight="bold")
     ax4.legend(fontsize=7.4, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
 
-    fig.suptitle("2D Magnus Trajectory Modeller — Tippmann Flatline vs. Empire Apex RPM Benchmark & Longitudinal Spin", fontsize=12.2, fontweight="bold", color="#F8FAFC", y=0.97)
+    fig.suptitle("2D Magnus Trajectory Modeller — Flatline vs. Apex RPM Benchmark (600 cP Newtonian Fill; CFD τ_aero = 7.5 s)", fontsize=11.8, fontweight="bold", color="#F8FAFC", y=0.97)
     out_png = FIGURES_DIR / "w6_2d_magnus_flatline_apex.png"
     fig.savefig(out_png, bbox_inches="tight", facecolor=fig.get_facecolor())
     plt.close(fig)

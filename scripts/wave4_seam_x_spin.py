@@ -166,7 +166,7 @@ def _render_pair(gpu: dict, of: dict, use_rpm: bool) -> Path:
             ax1.plot(xs, ys, sty, lw=2.2, color=col, label=lbl)
     ax1.set_xlabel(xlab_par, fontsize=9.5)
     ax1.set_ylabel("Low-Freq Wandering Power ($St < 0.05$) [%]", fontsize=9.2)
-    ax1.set_title("A. Defect Wake-Wandering Suppression Under Axial Spin", fontsize=10, fontweight="bold")
+    ax1.set_title("A. Static-Defect Wake Suppression Under Swirling-Wall Shear (Frozen Geometry)", fontsize=9.4, fontweight="bold")
     ax1.legend(fontsize=8, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9")
 
     # Panel B: Oblong Gyro/Aero Pitching Torque (Cmz) & Drag vs Axial Spin
@@ -181,9 +181,12 @@ def _render_pair(gpu: dict, of: dict, use_rpm: bool) -> Path:
         ax2r.plot(xs, cds, "s--", lw=2.0, color="#FBBF24", label="Oblong 1.03 $C_D$")
         ax2r.tick_params(colors="#CBD5E1", labelsize=8)
         ax2r.set_ylabel("$C_D$", color="#FBBF24", fontsize=9)
+        l1, lb1 = ax2.get_legend_handles_labels()
+        l2, lb2 = ax2r.get_legend_handles_labels()
+        ax2.legend(l1 + l2, lb1 + lb2, fontsize=7.8, facecolor="#0F172A", edgecolor="#334155", labelcolor="#F1F5F9", loc="upper center")
     ax2.set_xlabel(xlab_par, fontsize=9.5)
     ax2.set_ylabel("Unsteady Lateral RMS $C_{\\perp,\\text{rms}}$", fontsize=9.2)
-    ax2.set_title("B. Oblong Paintballoid (AR=1.03) Stabilization Under Axial Spin", fontsize=10, fontweight="bold")
+    ax2.set_title("B. Oblong AR=1.03 Swirling-Wall Check (Note: Geometry Not Dynamically Rotated)", fontsize=9.2, fontweight="bold")
 
     # Panel C: Seam x Transverse Spin — Mean Bias |C_perp| (GPU vs OpenFOAM)
     ax3 = fig.add_subplot(gs[1, 0]); style(ax3)
@@ -225,7 +228,7 @@ def _render_pair(gpu: dict, of: dict, use_rpm: bool) -> Path:
     ax4.set_title("D. Defect × Spin Drag Comparison (RTX 3060 D3Q27 RR-LBM)", fontsize=10, fontweight="bold")
 
     tag = "in Physical RPM (.68\" @ 290 fps)" if use_rpm else "(Dimensionless $\\Omega^*$)"
-    fig.suptitle(f"Wave 4 (Pillar 4B) — Seam × Spin & Oblong × Spin Coupling {tag}", fontsize=12.2, fontweight="bold", color="#F8FAFC", y=0.97)
+    fig.suptitle(f"Wave 4 (Audited Rev 2) — Defect × Swirling-Wall Shear {tag} [Frozen-Geometry Approximation]", fontsize=11.6, fontweight="bold", color="#F8FAFC", y=0.97)
     out_p = FIGURES_DIR / ("w4_seam_x_spin_dashboard_rpm.png" if use_rpm else "w4_seam_x_spin_dashboard.png")
     fig.savefig(out_p, bbox_inches="tight", facecolor=fig.get_facecolor())
     plt.close(fig)
